@@ -1,5 +1,13 @@
 # Use Case 1: Sovereign Early-Warning and Policy Shock Simulator
 
+Implementation update · December 1, 2026: the local map, scenario controls,
+country profiles, baseline/stress comparison, JSON export and citation-backed
+summary are implemented. A separate numerical + TF-IDF text prediction model is
+included as an experimental comparison; its current evaluation does not establish
+an accuracy improvement. See [the local demo guide](use-case-1-local-demo.md) for
+actual training counts, measured limitations and startup commands. Broader service
+descriptions below include future capabilities; they are not production status claims.
+
 ## 1) Summary
 This use case turns your current dashboard into an early-warning decision tool. Instead of only showing the latest country metrics, it lets a user ask: "If inflation rises, growth slows, or financing conditions worsen, how does sovereign default-onset risk change?" The user selects a country, applies one or more predefined stress shocks, and gets a baseline-versus-stressed comparison.
 
@@ -26,17 +34,20 @@ Decision makers do not have a consistent and evidence-grounded way to answer: "I
 ## 5) How SovereignRisk AI simplifies the issue
 - Converts many indicators into one guided scenario workflow.
 - Applies common shock templates so teams run comparable analyses.
-- Produces risk shifts plus confidence ranges instead of a single opaque value.
+- Produces baseline/stress estimates, explicit changes and data caveats. Validated
+  confidence ranges remain future work; the local demo does not invent intervals.
 - Links each scenario result to the same country fundamentals and report context already used in the app.
 
 ## 6) Detailed use-case flow
-1. Analyst selects country and base date (as-of year).
+1. Analyst selects a country. The local demo uses the configured frozen run's
+   as-of/reference/outcome dates; historical year selection needs versioned models.
 2. Analyst applies one or more shock templates:
-   - Commodity price shock
+   - Commodity price shock (future, requires a validated transmission mapping)
    - Growth slowdown
-   - Inflation and interest-rate spike
-   - FX/debt-service stress
-3. System validates plausibility boundaries by country profile/cluster.
+   - Inflation increase (interest-rate transmission remains future work)
+   - Debt-service pressure (FX transmission remains future work)
+3. System checks coverage and shows country-specific historical ranges. These are
+   extrapolation diagnostics; calibrated country/cluster plausibility limits are pending.
 4. System computes scenario feature set with bounded carry-forward rules.
 5. System produces:
    - Updated risk estimate
@@ -70,6 +81,9 @@ Platform services used in this use case:
 - Azure Key Vault: hold service configuration/secrets used by backend services.
 
 ## 9) How agentic flow will be used
+The local demo uses ordinary deterministic services and a supervised text model;
+it does not implement autonomous agent orchestration. The following agent roles
+describe a possible future architecture, not a current dependency.
 - Agent for scenario setup: converts user intent into structured scenario configs and validates constraints.
 - Agent for simulation execution: selects the right model artifact/version and runs baseline plus stress inference.
 - Agent for explanation drafting: summarizes key driver shifts and caveats in plain language.
@@ -101,6 +115,10 @@ Unstructured data used:
 
 Where unstructured data is used:
 - RAG explanation block that contextualizes scenario outputs with cited passages.
+- A separately trained numerical + TF-IDF report-text model produces its own
+  conditional estimate. Historical text availability is bounded by disclosure dates.
+  This model and its evaluation remain experimental; its score is not substituted
+  for the primary model or claimed to be improved by text without supporting results.
 
 Why this benefits the use case:
 - Structured data gives measurable, repeatable scenario estimates.
@@ -165,6 +183,9 @@ Testing and quality:
 - Use the existing lag policy and feature rules already in the repo (Y-2 style feature timing and bounded carry-forward).
 - Keep chronological evaluation discipline (train/validation/test by time, no leakage).
 - Reuse current candidate model family already tested in the project (baseline + logistic + histogram gradient boosting path).
+- Evaluate numerical + text logistic regression against a numerical-only logistic
+  comparator on the same eligible report-covered cohort. Fit vocabulary on training
+  text only and keep earlier evaluation separate from full-history refitting.
 - Treat outputs as historical/conditional research estimates, not guaranteed forecasts.
 - Require minimum data sufficiency before showing numeric output and mark insufficient-data cases explicitly.
 - Preserve reproducibility by versioning snapshots, model artifact references, and scenario parameters.
@@ -215,7 +236,8 @@ How they come together for the final result:
 - Risk: unrealistic user-defined shocks.
   - Control: enforce plausibility constraints and scenario validation rules.
 - Risk: overconfidence from point predictions.
-  - Control: expose uncertainty bands and explicit caveats.
+  - Control: expose calibration and uncertainty limitations. Show uncertainty bands
+    only after a defensible uncertainty method is implemented and evaluated.
 - Risk: misuse as a deterministic forecast.
   - Control: show research/assumption labels and policy-oriented interpretation notes.
 

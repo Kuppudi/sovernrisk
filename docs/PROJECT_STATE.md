@@ -1,6 +1,37 @@
-# Project state · 2026-11-24
+# Project state · 2026-12-01
 
-## Latest work · Use Case 1 local scenario integration
+## Latest work · Runnable minimal local simulator and text-enhanced research model
+
+The local simulator now has a map, three preset controls, baseline/stressed/delta,
+an expandable country input profile and a short summary with JSON download. Country
+changes reset results. It uses frozen local model data and does not require SQL,
+Azure or a live WDI download. A separate country-scoped PDF context index supplies
+dated physical-page citations. Local run records are atomically saved under ignored
+`data/scenario-runs/`. The ordinary hosted release still excludes ML artifacts and
+does not activate the local simulator without configuration.
+
+A separate local primary-model run uses the existing real 1990–2025 snapshot and
+BoC–BoE workbook: 1,510 fit rows, 101 issuers, 194/217 scored economies. Its ignored
+output is `ml/artifacts/local-simulator/`; the user's tracked Windows bundle and
+previous artifacts are preserved. The launcher configures matching models/data
+process-locally and serves loopback port 8000. Both existing snapshot-hash exporter
+formats are now validated, with an additional full manifest hash recorded.
+
+The user requested an actual second prediction model trained on text. The local
+pipeline collects dated official country-report OCR text and fits numerical +
+TF-IDF logistic regression. The final 1,180-report corpus matches 334 eligible
+country-years across 70 issuers (32 onsets), after publication/disclosure recency
+checks. Its earlier training/validation/test splits have 145/40/149 rows and
+14/7/11 onsets. Test Brier is 0.07278 versus 0.07215 for numerical-only logistic
+regression on the same cohort. It has not demonstrated improved probability
+accuracy and is displayed as experimental. These metrics describe the earlier fit,
+not independent validation of the full-history refit used by the demo.
+
+No production calibration, uncertainty intervals, causal shock transmission,
+additional fiscal/debt-structure predictors or cloud persistence are claimed.
+See `docs/use-cases/use-case-1-local-demo.md` for preparation and restart commands.
+
+## Previous work · Use Case 1 local scenario integration
 
 The user selected Use Case 1, India plus two researched demo countries, integration
 before supplying Windows artifacts, and a local engine before Azure adapters.

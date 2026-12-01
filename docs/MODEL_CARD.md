@@ -1,6 +1,32 @@
 # Model card · production models unavailable
 
-## Local scenario research integration · 2026-11-24
+## Runnable local simulator and second text model · 2026-12-01
+
+A separately prepared local gradient-boosting research run uses the existing real
+1990–2025 snapshot and official label workbook (1,510 eligible full-history rows,
+101 issuers). It is stored outside Git and does not replace the Windows bundle.
+The minimal local UI exposes actual country inputs/source years, baseline/stress
+results, JSON export and cited report context. Historical-range flags do not
+establish valid causal stress scenarios or calibrated country limits.
+
+The second supervised model combines nine numerical inputs with TF-IDF report text
+and logistic regression. It uses 334 eligible country-year examples across 70
+issuers, including 32 onsets, from a corpus of 1,180 official country reports.
+Historical document/disclosure dates and publication recency constrain selection.
+Original historical text versions are not independently verified. A numerical-only
+logistic comparator is evaluated on the same cohort and splits. Test Brier is
+0.07215 for that comparator versus 0.07278 for numerical + text: text has not
+demonstrated improved probability accuracy. Only 11 onsets occur in the test split.
+
+The model is refitted on the full eligible history after evaluation for local
+research scoring. The earlier metrics do not independently validate this refit.
+It returns a separate experimental estimate, holds report text fixed during
+numeric shocks, and reports unavailable if a recent country report is absent.
+Calibration and vintage-aware/prospective validation remain incomplete. Report
+retrieval supplies context, not verified feature attribution. See
+`use-cases/use-case-1-local-demo.md` for the current run and its limitations.
+
+## Original local scenario research integration · 2026-11-24
 
 An optional local engine can score fixed growth/inflation/debt-service input
 perturbations with a supplied latest-research artifact and matching frozen input

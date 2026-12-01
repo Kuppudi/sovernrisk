@@ -23,18 +23,29 @@ PostgreSQL, Docker, dashboard-tab and automatic-merge instructions.
 - Production risk models remain unavailable. GDP growth is an economic
   measurement. A future default probability needs a defined event, horizon,
   model version and as-of date. Never fabricate ratings, scores or explanations.
+- The configured local demo now shows a minimal map, simulator, expandable
+  indicators and summary at `/simulator` and `/`. It uses frozen model data,
+  not live WDI reads. See `docs/use-cases/use-case-1-local-demo.md`. Keep the
+  ordinary unconfigured/hosted UI behavior and manual deployment boundaries.
 
 ## ML beginnings and intended outcome
 
-- Use Case 1 now has an optional local scenario API and engine; see
-  `docs/use-cases/use-case-1-phase-1.md`. The user will supply matching Windows
-  artifacts later and chose local verification before Azure adapters. India,
+- Use Case 1 has a runnable local simulator; see the local demo guide. A separate
+  ignored local research run is allowed; do not overwrite Windows outputs. India,
   Kenya and Pakistan are demo examples, not an asserted risk ranking. Require a
   trusted hash-pinned latest model, matching frozen snapshot/bundle and baseline
   reproduction. Growth/inflation/debt-service presets are provisional. Preserve
-  flat/decreasing responses and frame results as conditional sensitivity. UI,
-  Azure persistence and page-cited narrative are subsequent work; Foundry is
-  undecided. Keep ML loading optional and outside ordinary hosted packaging.
+  flat/decreasing responses and frame results as conditional sensitivity. Minimal
+  UI, JSON export, audit records and page-cited extractive context are implemented.
+  Azure persistence, richer fiscal/debt features and Foundry remain future work.
+  Keep ML loading optional and outside ordinary hosted packaging.
+- The summary includes a separate supervised numerical + TF-IDF report-text model,
+  not an LLM-generated probability. It uses dated country reports and a matched
+  numerical-only comparator. The measured experiment has not improved test Brier
+  score; keep its experimental label and calibration/selection limits explicit.
+  The primary and text model are separate fits/cohorts, so score differences are
+  not a clean attribution to text. Use training-time vocabulary only, date-aware
+  report selection, trusted artifact hashes and matching snapshot/corpus versions.
 
 - Start with `notebooks/default_training.ipynb` and `ml/default_training.py`.
   The notebook calls the shared offline training pipeline. It has no saved

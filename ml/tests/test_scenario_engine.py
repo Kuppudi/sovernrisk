@@ -191,6 +191,7 @@ def test_configured_api_runs_without_database_or_cloud(frozen_run, monkeypatch):
     for key, value in dict(scenario_model_file=str(model), scenario_model_sha256=digest,
                            scenario_snapshot_file=str(snapshot), scenario_bundle_file=str(bundle)).items():
         monkeypatch.setattr(settings, key, value)
+    monkeypatch.setattr(settings, "scenario_runs_dir", str(bundle.parent / "runs"))
     from backend.app.db.session import get_db
     def no_database():
         pytest.fail("Scenario endpoint opened SQL")
@@ -198,9 +199,27 @@ def test_configured_api_runs_without_database_or_cloud(frozen_run, monkeypatch):
     _load_engine.cache_clear()
     try:
         with TestClient(app) as client:
+            assert client.get("/api/scenarios/status").json()["ready"] is True
+            profile = client.get("/api/scenarios/countries/AAA").json()
+            assert profile["features"][0]["historical_maximum"] == 0.5
+            assert profile["features"][0]["source_year"] == 2023
+            assert profile["unmodeled_factors"]
+            assert len(client.get("/api/scenarios/countries").json()) == 3
+            assert client.get("/api/scenarios/map").json()["year"] == 2027
+            growth = client.get("/api/scenarios/map?indicator=NY.GDP.MKTP.KD.ZG").json()
+            assert growth["countries"][0]["value"] == 0.5
+            assert growth["countries"][0]["observation_year"] == 2023
             response = client.post("/api/scenarios", json={"country_iso3": "AAA", "presets": ["growth_slowdown"]})
             assert response.status_code == 200, response.text
             assert response.json()["baseline_reproduced"] is True
+            result = response.json()
+            assert result["text_enhanced"]["status"] == "unavailable"
+            export = client.get(f"/api/scenarios/runs/{result['run_id']}/export")
+            assert export.status_code == 200 and export.json() == result
+            assert "attachment" in export.headers["content-disposition"]
+            assert client.get("/api/scenarios/history?country=BBB").json() == []
+            assert client.get("/api/scenarios/history?country=AAA").json()[0]["run_id"] == result["run_id"]
+            assert client.get("/api/scenarios/runs/invalid/export").status_code == 422
             assert client.post("/api/scenarios", json={"country_iso3": "BBB", "presets": ["debt_service_pressure"]}).status_code == 422
             assert client.post("/api/scenarios", json={"country_iso3": "XXX", "presets": ["growth_slowdown"]}).status_code == 404
     finally:

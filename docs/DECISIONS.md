@@ -1,5 +1,33 @@
 # Architecture decisions
 
+## 2026-12-01 · Local demo with separate numerical and text-enhanced models
+
+Keep the frontend minimal: map, simulator controls, indicators in expandable
+details, and a short summary. Use the configured frozen snapshot for the local
+map/profile, keeping source years and model baseline consistent and allowing an
+offline local flow. Additional country-specific fiscal/debt-structure predictors
+remain explicitly unmodeled rather than being inserted into an untrained schema.
+Country historical ranges are diagnostics, not calibrated plausibility rules.
+
+Prepare a separate local research run from existing real files to make the app
+runnable without the missing Windows artifact. Preserve the user's Windows JSON
+and previous model outputs. Keep models, corpora and PDFs ignored; pin trusted model
+hashes and validate both existing snapshot-hash formats. Serve only on loopback,
+configure process-local settings and keep deployment manual.
+
+The text-enhanced model is an actual supervised numerical + TF-IDF logistic model,
+separate from extractive report context and from Foundry generation. Evaluate it
+against numerical-only logistic regression on the same report-covered cohort.
+Respect publication and disclosure cutoffs and reject stale publication text even
+when disclosed recently. Keep vocabulary fitting inside the training split. Record
+small event counts, selection/revision limits, and measured lack of improvement;
+never present the second score as a calibrated production estimate or a causal
+explanation of the primary model. The full-history refit has separate provenance.
+
+Persist complete local audit records atomically and export the actual stored inputs,
+results and citations. A missing optional text artifact/report corpus remains an
+explicit unavailable result; the primary model still requires baseline reproduction.
+
 ## 2026-11-24 · Local Use Case 1 before Azure integration
 
 Build one-country conditional scenario inference locally, with India and two

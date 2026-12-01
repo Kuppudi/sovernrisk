@@ -21,6 +21,12 @@ class Settings(BaseSettings):
     scenario_model_sha256: str = ""
     scenario_snapshot_file: str = ""
     scenario_bundle_file: str = ""
+    scenario_evidence_file: str = ""
+    scenario_runs_dir: str = ""
+    scenario_run_label: str = "Research model"
+    scenario_text_model_file: str = ""
+    scenario_text_model_sha256: str = ""
+    scenario_text_corpus_file: str = ""
     azure_openai_endpoint: str = ""
     azure_openai_deployment: str = ""
     azure_openai_api_key: SecretStr = SecretStr("")

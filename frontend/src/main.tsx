@@ -13,6 +13,7 @@ import {
 import { ErrorBoundary } from './components/UI'
 import { Layout } from './components/Layout'
 import { Dashboard } from './pages/Dashboard'
+import { Simulator } from './pages/Simulator'
 import './styles.css'
 
 const client = new QueryClient({
@@ -41,6 +42,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           <Routes>
             <Route element={<Layout />}>
               <Route index element={<Dashboard />} />
+              <Route path="simulator" element={<Simulator />} />
               <Route
                 path="countries/:iso3?"
                 element={<DashboardRedirect section="fundamentals" />}

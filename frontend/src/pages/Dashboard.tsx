@@ -4,11 +4,17 @@ import { ErrorState, Loading } from '../components/UI'
 import { useCountries } from '../hooks/useData'
 import { CountryAnalysis } from './CountryAnalysis'
 import { MapExplorer } from './MapExplorer'
+import { useQuery } from '@tanstack/react-query'
+import { request } from '../services/api'
+import type { ScenarioStatus } from '../types/scenarios'
+import { Simulator } from './Simulator'
 
 export function Dashboard() {
   const [params, setParams] = useSearchParams()
   const country = (params.get('country') || '').toUpperCase()
-  const countries = useCountries()
+  const scenario = useQuery({ queryKey: ['scenario-status'],
+    queryFn: () => request<ScenarioStatus>('/api/scenarios/status') })
+  const countries = useCountries(scenario.isSuccess && !scenario.data.ready)
   const selectedCountry = countries.data?.items.find(
     (item) => item.iso3 === country,
   )
@@ -41,6 +47,7 @@ export function Dashboard() {
     return content
   }
 
+  if (scenario.data?.ready) return <Simulator />
   return (
     <>
       <div className="dashboard-overview">

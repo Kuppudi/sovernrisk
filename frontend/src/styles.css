@@ -1187,6 +1187,54 @@ td a {
   }
 }
 
+.simulator-page { max-width: 1200px; margin: 0 auto; }
+.scenario-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.scenario-heading h1 { font-size: 26px; }
+.scenario-caption { color: #71818e; font-size: 12px; line-height: 1.6; }
+.scenario-map { margin: 20px 0 24px; overflow: hidden; }
+.scenario-map .world-map { min-height: 260px; padding-top: 4px; }
+.scenario-map .map-viewport { max-height: 340px; }
+.scenario-map-toolbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px 0; gap: 14px; }
+.scenario-map-toolbar .map-mode-switch { margin: 0; }
+.scenario-country-shortcuts { display: flex; gap: 6px; }
+.scenario-country-shortcuts button { padding: 7px 12px; border: 0; border-radius: 5px; background: transparent; color: #657989; }
+.scenario-country-shortcuts button[aria-pressed='true'] { background: #edf5fa; color: #24658c; }
+.scenario-map-source { padding: 0 20px 12px; font-size: 10px; color: #8795a0; }
+.scenario-panel { border-top: 1px solid #e4eaf0; padding-top: 22px; }
+.scenario-shocks { border: 0; padding: 0; margin: 0; display: flex; align-items: stretch; flex-wrap: wrap; gap: 10px; }
+.scenario-shock { display: flex; align-items: center; gap: 10px; flex: 1 1 180px; padding: 12px 14px; background: #fff; border: 1px solid #e1e8ee; border-radius: 7px; cursor: pointer; }
+.scenario-shock.selected { border-color: #6b9fbc; background: #f5fafc; }
+.scenario-shock input { width: 15px; min-width: 15px; height: 15px; accent-color: #24658c; }
+.scenario-shock strong { display: block; font-size: 12px; font-weight: 550; }
+.scenario-shock small { display: block; font-size: 11px; color: #748592; margin-top: 4px; }
+.scenario-comparison { display: grid; grid-template-columns: repeat(3, 1fr); padding: 24px 0; border-bottom: 1px solid #e4eaf0; margin-bottom: 10px; }
+.scenario-comparison > div { padding-left: 20px; border-left: 1px solid #e4eaf0; }
+.scenario-comparison > div:first-child { padding-left: 0; border: 0; }
+.scenario-comparison span { display: block; font-size: 11px; color: #7d8d99; margin-bottom: 6px; }
+.scenario-comparison strong { font-size: 27px; font-weight: 550; letter-spacing: -0.8px; }
+.scenario-details { padding: 12px 0; border-bottom: 1px solid #e4eaf0; font-size: 12px; }
+.scenario-details summary { cursor: pointer; color: #526b7e; }
+.scenario-details summary span { float: right; color: #8695a1; font-size: 11px; }
+.scenario-details[open] summary { margin-bottom: 14px; }
+.scenario-details p { margin: 10px 0; }
+.scenario-details ul { padding-left: 18px; line-height: 1.8; }
+.scenario-summary { margin-top: 22px; }
+.scenario-summary > p { margin-top: 10px; }
+.scenario-summary h3 { font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+.scenario-summary p { font-size: 13px; }
+.scenario-text-model, .scenario-evidence { margin-top: 20px; }
+.scenario-evidence blockquote { border-left: 2px solid #c8dce8; margin: 12px 0; padding-left: 14px; }
+.scenario-evidence blockquote a { display: block; margin-top: 5px; color: #527f9b; font-size: 11px; }
+.scenario-error { color: #a33d38; margin-top: 12px; }
+@media (max-width: 600px) {
+  .scenario-heading, .scenario-map-toolbar { align-items: flex-start; flex-direction: column; }
+  .scenario-shock { flex-basis: 100%; }
+  .scenario-shocks > button { width: 100%; }
+  .scenario-comparison strong { font-size: 21px; }
+  .scenario-map .map-viewport { max-height: 260px; }
+  .scenario-map-toolbar { padding: 12px; }
+}
+
 @media print {
   @page {
     margin: 16mm;

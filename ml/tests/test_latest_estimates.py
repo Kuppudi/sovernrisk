@@ -32,7 +32,8 @@ def test_features_do_not_backfill_or_carry_values_more_than_two_years():
     assert pd.isna(earlier.loc[("AAA", 2024), FEATURES[0]])
 
 
-def test_latest_scoring_covers_unlabeled_countries_and_marks_missing_data(tmp_path):
+@pytest.mark.parametrize("export_format", ["ingestion", "downloader"])
+def test_latest_scoring_covers_unlabeled_countries_and_marks_missing_data(tmp_path, export_format):
     codes = ["AAA", "BBB", "CCC", "DDD", "EEE", "FFF", "GGG", "HHH"]
     records, labels = [], []
     for index, code in enumerate(codes):
@@ -53,6 +54,10 @@ def test_latest_scoring_covers_unlabeled_countries_and_marks_missing_data(tmp_pa
         ]},
     }
     snapshot_data["dataset_version"] = content_hash(snapshot_data["manifest"])
+    if export_format == "downloader":
+        from ml.azureml_run_default_training import build_snapshot
+        snapshot_data = build_snapshot({"source": "synthetic", "indicators": [],
+                                       **snapshot_data["manifest"]}, 1990, 2025)
     snapshot.write_text(json.dumps(snapshot_data))
     workbook = tmp_path / "synthetic-labels.xlsx"
     write_workbook(workbook, labels)

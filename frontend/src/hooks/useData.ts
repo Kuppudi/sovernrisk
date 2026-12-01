@@ -10,9 +10,10 @@ import type {
   ObservationPage,
 } from '../types/api'
 
-export const useCountries = () =>
+export const useCountries = (enabled = true) =>
   useQuery({
     queryKey: ['countries'],
+    enabled,
     queryFn: async () => {
       const first = await request<CountryPage>('/api/live/world-bank/countries?limit=250')
       const items = [...first.items]

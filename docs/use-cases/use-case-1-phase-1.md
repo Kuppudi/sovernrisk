@@ -1,9 +1,10 @@
 # Use Case 1 · Local Phase 1 implementation
 
-Updated November 24, 2026. This implements the local engine and API portion of
+Original Phase 1 guide, updated December 1, 2026. This describes the engine and API portion of
 [Use Case 1](use-case-1.md). Real-country numerical verification is pending the
-user's matching Windows model and input snapshot. Azure adapters are next;
-UI/export and cited narratives remain Phases 2 and 3.
+user's matching Windows model and input snapshot for Windows parity. A separate
+local research run, minimal UI, export, country profiles and report/text-model
+summary are now available: see [the current local demo guide](use-case-1-local-demo.md).
 
 ## Demo countries and evidence
 
@@ -52,8 +53,8 @@ The links above are research references, not an implemented page-cited RAG block
 
 Outputs are deterministic for identical frozen inputs and presets. Preset order
 does not matter; duplicates are rejected. A stable scenario ID includes the model,
-dataset, bundle and complete preset definitions. No scenario history is persisted
-yet. File contents are cached in memory after validation; use immutable paths and
+dataset, bundle and complete preset definitions. Configured local audit storage
+now persists complete runs atomically. File contents are cached in memory after validation; use immutable paths and
 restart the local API whenever replacing files.
 
 ## Provisional presets, pending user agreement
@@ -142,15 +143,14 @@ actual `train` → `latest_estimates` export pipeline with isolated synthetic da
 .\.venv\Scripts\python.exe -m pytest -q ml/tests backend/tests/test_scenarios.py
 ```
 
-Local real-country acceptance remains pending artifacts: reproduce IND, KEN and
+Windows-parity acceptance remains pending its artifacts: reproduce IND, KEN and
 PAK baselines, run the three presets, and inspect the actual response, including
 unchanged or counterintuitive results. Do not claim this check passed from bundle
 coverage or synthetic tests alone.
 
-Next: agree preset assumptions, supply artifacts and verify local real-country
-results, then connect existing Azure storage. Phase 2 adds minimal UI and one
-export format. Phase 3 adds deterministic explanation plus retrieved page citations
-or Foundry narrative, with the generation approach still undecided. Foundry would
-write text from model results and retrieved evidence; it would not calculate or
-change the probabilities. No model artifacts or ML runtime have been added to the
-App Service ZIP, and no Azure resources, settings or deployment are changed here.
+The current local demo now adds minimal UI, JSON export, deterministic explanation,
+retrieved page citations and a separately trained experimental text-enhanced model.
+Windows parity, extra fiscal/debt predictors, production calibration, country-specific
+shock transmission and Azure integration remain pending. No model artifacts or ML
+runtime have been added to the App Service ZIP, and no Azure resources, settings
+or deployment are changed here.
