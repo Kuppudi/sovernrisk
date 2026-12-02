@@ -1,5 +1,16 @@
 # VEGA Azure implementation handoff
 
+Access-method update, December 1, 2026: the user uses service access keys/connection
+strings and private endpoints, without data-plane role assignments. This
+supersedes older Azure Identity/RBAC plans. Reuse existing server-side credentials
+and private network paths; do not request role assignments or change deployment
+authentication. The current Copilot execution scope is local setup followed by a
+read-only Azure assessment in
+[`.github/COPILOT_LOCAL_SETUP.md`](../.github/COPILOT_LOCAL_SETUP.md), not the broader
+migration described below. The existing Blob prediction adapter uses Azure
+Identity and needs explicit key-authentication support; this document does not
+implement it.
+
 Prepared November 17, 2026. This is an implementation handoff for Windows VS Code
 with Azure CLI authentication and GitHub over SSH. The current request is for
 instructions. Resource changes and deployment are separate user-controlled steps.
@@ -12,8 +23,8 @@ later training environment; the broader storage migration below is still planned
 Confirmed storage mapping: `sovernriskai` is the data lake, and `sovernriskaiv1`
 is Blob storage. Use `sovernriskaiv1` for the prediction result bundle.
 
-The user currently lacks Blob Contributor access. The immediate delivery path
-packages the local prediction JSON with the App Service release using
+The existing delivery path avoids a Blob upload by packaging the local prediction
+JSON with the App Service release using
 `--predictions-file`, as described in `LOCAL_TRAINING.md`. It uses the existing
 authorized deployment channel and needs no storage role assignment.
 
@@ -32,7 +43,8 @@ generated artifacts remain excluded, and Azure deployment remains manual.
 | Azure Machine Learning | Run structured-data training and evaluation on managed Azure compute. Batch data/PDF preparation can also run as Python jobs there. Export versioned model artifacts into Blob Storage. Discover and reuse a workspace if one exists. | ML phase |
 | Azure OpenAI | Generate cited explanations from retrieved report passages and actual model outputs. An embedding deployment can support semantic retrieval later. Discover existing resources/deployments first. | RAG phase |
 
-Azure ML supports Blob-backed data assets and identity-based storage access. Its
+Azure ML supports Blob-backed data assets; verify the existing key-based datastore
+configuration and private connectivity before proposing managed jobs. Its
 curated environments provide managed runtime options for cloud jobs.
 [Azure ML data](https://learn.microsoft.com/azure/machine-learning/concept-data),
 [curated environments](https://learn.microsoft.com/azure/machine-learning/concept-environments).
@@ -125,7 +137,8 @@ explicit instruction.
 ### 1. Discover the existing resources
 
 Verify the active subscription, App Service, storage account and Cosmos account
-with Azure CLI. Discover their real resource groups, endpoints, identities,
+with available management metadata and key-authenticated data checks. Discover
+their real resource groups, endpoints, credential setting names,
 network configuration and existing logical containers. Inspect metadata before
 reading application data. Ask which resource to use only if discovery leaves
 multiple plausible choices.
@@ -138,30 +151,31 @@ report the detected API and any required design adjustment.
 Inspect existing Azure ML workspaces and Azure OpenAI resources as part of the
 later service inventory. Record what already exists and what remains planned.
 
-### 2. Authentication and permissions
+### 2. Key authentication and private connectivity
 
-Use Azure Identity credentials backed by Azure CLI during Windows development
-and the App Service managed identity when hosted. Reuse SDK clients and
-credentials through the app lifecycle. Git operations use the configured SSH
-remote.
+Use the existing account-specific keys/connection strings for Blob/ADLS and Cosmos,
+and API keys for optional AI services. Reuse SDK clients through the app lifecycle.
+Load credentials through ignored local configuration during development and
+server-side settings when hosted. Never print secrets, embed them in command
+arguments/source, request them in chat, or expose them to the frontend. Do not
+retrieve/regenerate keys or require/assign data-plane roles for this setup.
 
-List required data-plane role assignments for the developer identity, App Service
-identity and later Azure ML compute identity. Show exact resource scopes and
-proposed commands for permissions that are missing.
+Record credential setting names and whether each client actually consumes them.
+The current prediction Blob reader's `DefaultAzureCredential` is an implementation
+gap for key-based access, not evidence that a key setting is already supported.
+Choose the Cosmos SDK for the verified API. Key Vault is not a prerequisite unless
+an existing accessible secret-delivery mechanism already uses it.
 
-- Blob readers need Storage Blob Data Reader. Writers need Storage Blob Data
-  Contributor on the relevant VEGA containers.
-- Cosmos DB for NoSQL uses its native Cosmos DB Built-in Data Reader or
-  Cosmos DB Built-in Data Contributor roles. Match permissions to the operations
-  and scope them to the application's data where supported.
-- Azure OpenAI callers need Cognitive Services OpenAI User when Entra
-  authentication is used.
+Verify normal service hostnames resolve to expected private endpoint addresses and
+that Windows has the existing VPN/private route. Inspect Blob and DFS connectivity
+when both APIs are used. Verify App Service outbound VNet integration/private DNS
+separately; a private endpoint on the app itself does not provide outbound routing.
+Distinguish DNS/route/TLS failures from invalid credentials and missing adapters.
+Do not enable public access as a workaround. Management-plane CLI discovery can be
+unavailable while key-based data access works; report that limitation separately.
 
-The developer identity, App Service identity and ML compute identity are separate
-principals. Verify each principal's access to its required data paths.
-[Python Azure authentication](https://learn.microsoft.com/en-us/azure/developer/python/sdk/authentication/local-development-dev-accounts),
-[Cosmos data-plane roles](https://learn.microsoft.com/en-us/azure/cosmos-db/reference-data-plane-security),
-[Azure OpenAI keyless access](https://learn.microsoft.com/en-us/azure/developer/ai/keyless-connections).
+[Storage connection strings](https://learn.microsoft.com/en-us/azure/storage/common/storage-configure-connection-string),
+[Storage private endpoints](https://learn.microsoft.com/en-us/azure/storage/common/storage-private-endpoints).
 
 ### 3. Blob Storage responsibilities
 
@@ -280,14 +294,14 @@ structured-data context and their dates. Return concise explanations with valid
 page citations. Model feature contributions and report evidence have separate
 provenance. Handle missing reports and model outputs explicitly.
 
-Replace the prototype's API-key-only generation configuration with Azure Identity
-authentication for the selected Azure OpenAI endpoint and deployment. Determine
-generation readiness from the intended configuration and authenticated access.
-[Azure OpenAI v1 and Entra authentication](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle).
+Retain server-side API-key authentication for the selected Azure OpenAI endpoint
+and deployment over its configured private network path. Determine generation
+readiness from actual configuration and access. This optional generation service
+is separate from the local numerical + TF-IDF prediction model.
 
 ### 8. Required deliverables and acceptance criteria
 
-1. Report the discovered Azure resource names, Cosmos API, endpoints, identities
+1. Report the discovered Azure resource names, Cosmos API, endpoints, key-setting names
    and proposed container mapping, with credentials omitted.
 2. Show the code diff for Blob/Cosmos persistence and manual deployment control.
 3. Verify startup, health, country data, history, metric toggles and map controls
@@ -297,7 +311,7 @@ generation readiness from the intended configuration and authenticated access.
 5. Run Windows-native Python checks and the frontend production build. Use
    mocked SDKs for ordinary unit tests. Identify any real Azure integration
    checks and their isolated test namespaces before running them.
-6. Provide exact remaining resource/RBAC configuration commands and a separate
+6. Provide remaining key-setting/network/adapter requirements and a separate
    manual deployment procedure for user review.
 7. Update `.github/copilot-instructions.md`, `.env.example`, `docs/PROJECT_STATE.md`
    and `docs/DECISIONS.md` to reflect the current Blob/Cosmos architecture.
@@ -350,16 +364,19 @@ the storage port and need matching code changes.
 
 ```dotenv
 AZURE_STORAGE_ACCOUNT_URL=https://<existing-storage-account>.blob.core.windows.net
+AZURE_STORAGE_CONNECTION_STRING=<server-side key-bearing connection string; never commit a real value>
 BLOB_DATA_CONTAINER=vega-data
 BLOB_REPORTS_CONTAINER=vega-reports
 BLOB_MODELS_CONTAINER=vega-models
 COSMOS_ENDPOINT=https://<existing-cosmos-account>.documents.azure.com:443/
+COSMOS_KEY=<server-side account key; never commit a real value>
 COSMOS_DATABASE=vega
 COSMOS_CATALOG_CONTAINER=catalog
 COSMOS_COUNTRY_CONTAINER=country-state
 COSMOS_CHUNKS_CONTAINER=report-chunks
 WORLD_BANK_BASE_URL=https://api.worldbank.org/v2
 AZURE_OPENAI_ENDPOINT=https://<existing-openai-resource>.openai.azure.com
+AZURE_OPENAI_API_KEY=<server-side API key; never commit a real value>
 AZURE_OPENAI_DEPLOYMENT=<chat-deployment-name>
 AZURE_OPENAI_EMBEDDING_DEPLOYMENT=<embedding-deployment-name>
 ```

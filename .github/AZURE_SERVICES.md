@@ -4,6 +4,31 @@ This README records the Azure services known to belong to SovereignRisk AI and w
 role each service currently has. It is intended as an operational inventory, not
 as authorization to change resources or deploy code.
 
+## Current access method · user clarification, December 1, 2026
+
+Azure service data access uses **access keys/connection strings over private
+endpoints**, without data-plane role assignments. This replaces older
+managed-identity/RBAC proposals for storage/Cosmos/optional AI data access; it does
+not change the separate existing GitHub deployment authentication. Inventory names
+below are documented candidates until checked in the current environment.
+
+Use credentials already supplied through ignored local configuration or server-side
+app settings. Record credential setting names/presence, never values. Do not ask for
+keys in chat, retrieve/regenerate keys through management APIs, or require role
+assignments. Optional CLI management discovery may be unavailable even when
+key-authenticated data access works.
+
+Verify normal service hostnames resolve to the expected private endpoint and that
+Windows has the existing private route/VPN. Check hosted outbound VNet integration
+and private DNS separately. An access key does not create a network route; a private
+endpoint does not authenticate a request. Follow
+[`COPILOT_LOCAL_SETUP.md`](COPILOT_LOCAL_SETUP.md) for the assessment.
+
+The existing `backend/app/services/prediction_blobs.py` uses
+`DefaultAzureCredential`. Key-based Blob client configuration is still a code gap;
+the current reader is not enabled merely by adding a connection string setting.
+The broader Blob/Cosmos adapters and hosted scenario packaging remain future work.
+
 ## Current subscription and hosting
 
 - **Subscription:** `cb5580632a-iotcsazure-az`
@@ -134,7 +159,7 @@ The recommended RAG split is:
 The current FastAPI and ingestion implementation still uses SQLAlchemy/PostgreSQL
 and local report files. Cosmos DB SDK support is not currently wired into the
 repository. Before implementation, confirm database API, throughput, containers,
-partition keys and data-plane role assignments.
+partition keys, configured key-based client access and private connectivity.
 
 ## Azure Machine Learning
 

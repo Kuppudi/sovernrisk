@@ -1,5 +1,12 @@
 # Project state · 2026-12-01
 
+The user clarified that Azure data access uses service keys/connection strings and
+private endpoints, without data-plane role assignments. Copilot setup/inventory/
+handoff guidance now follows that method, checking private DNS/routing and actual
+client credential support. No cloud connectivity is newly verified. The existing
+prediction Blob adapter still uses Azure Identity; key-auth support remains a code
+gap, not a feature implemented by this documentation update.
+
 `.github/COPILOT_LOCAL_SETUP.md` is the executable handoff for Copilot in Windows
 VS Code: prepare inputs/reports, train both local models, verify the simulator,
 then perform read-only Azure discovery and report resource/access/code gaps.

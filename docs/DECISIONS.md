@@ -1,5 +1,20 @@
 # Architecture decisions
 
+## 2026-12-01 · Key-based Azure access over private endpoints
+
+The user clarified that Azure services are accessed with access keys/connection
+strings and private endpoints, without data-plane role assignments. This replaces
+earlier managed-identity/RBAC proposals for data access. Keep existing GitHub
+deployment authentication separate. Reuse ignored local/server-side credential
+settings, report only names/presence, and verify private DNS/routing from each
+runtime. Do not ask for keys in chat or change public access as a workaround.
+
+The Copilot runbook performs local setup and then read-only Azure assessment.
+It must distinguish key availability, client support and network reachability.
+The existing prediction Blob client uses `DefaultAzureCredential` and needs an
+explicit key-auth change; storage/scenario adapter work and hosted packaging are
+still gaps. This documentation change does not implement or deploy those adapters.
+
 ## 2026-12-01 · Local demo with separate numerical and text-enhanced models
 
 Keep the frontend minimal: map, simulator controls, indicators in expandable

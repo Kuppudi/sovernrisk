@@ -61,8 +61,10 @@ tasks or treat that assessment as authorization to change or deploy Azure resour
   results in the existing Azure-hosted frontend. Use `ml.run_training` to
   download inputs/train/export locally. Follow
   `docs/LOCAL_TRAINING.md`. No Azure ML job is needed for this path.
-- The user lacks Blob Contributor access and GitHub Releases are disallowed.
-  The user explicitly authorized committing the Windows prediction JSON at
+- GitHub Releases are disallowed. The existing delivery path packages the
+  reviewed Windows prediction JSON without a Blob upload; key-based private
+  storage access is the current cloud integration direction. The user explicitly
+  authorized committing the Windows prediction JSON at
   `deploy/frontend_predictions.json`. This is the single exception to generated
   result exclusion. The package builder validates and automatically includes
   that file. The app discovers it with no Blob access or extra setting. Keep
@@ -132,12 +134,19 @@ tasks or treat that assessment as authorization to change or deploy Azure resour
 ## Azure and Windows direction
 
 - The user has an App Service, Blob Storage and Cosmos DB already. Discover
-  their actual names, endpoints, Cosmos API and identities using Azure CLI.
+  their actual names, endpoints and Cosmos API using available read-only metadata.
   Target Blob for PDFs/datasets/models and Cosmos for metadata/chunks/predictions.
   Read `docs/AZURE_HANDOFF.md` for the implementation plan.
+- The user confirmed Azure data access uses **access keys/connection strings and
+  private endpoints**, with no data-plane role assignments. This supersedes older
+  managed-identity/RBAC plans. Reuse keys supplied through ignored local settings
+  or server-side app settings; never print them or request them in chat. Verify
+  private DNS and connectivity from Windows and the future hosted runtime. Azure
+  CLI management discovery is optional where permitted, not data authentication.
+  Do not require/assign roles or change the existing GitHub deployment identity.
 - Confirmed account mapping: `sovernriskai` is the data lake;
   `sovernriskaiv1` is Blob storage. Use `sovernriskaiv1` for the hosted
-  prediction JSON and its container-scoped access roles. Verify Azure ML
+  prediction JSON with its configured key and private network path. Verify Azure ML
   datastore bindings independently before cloud training.
 - SQLAlchemy/PostgreSQL, local PDF archives and SQL-backed health/report paths
   still exist in the code. The Blob/Cosmos migration is planned, not implemented.
@@ -148,8 +157,11 @@ tasks or treat that assessment as authorization to change or deploy Azure resour
   Do not introduce Docker, database emulators or PostgreSQL Flexible Server.
   Azure ML and Azure OpenAI are planned services; discover existing resources
   before proposing additions. OCR is optional if scanned PDFs require it.
-- Use Azure Identity locally and managed identity in Azure. Scope Blob/Cosmos
-  data-plane permissions to each caller. Keep credentials server-side and out
+- Use the configured service keys/connection strings for Blob/Cosmos and API keys
+  for optional AI services over their private network paths. Inspect client code:
+  the existing prediction Blob adapter uses Azure Identity and needs an explicit
+  key-authentication change before it supports this setup. Do not claim adding a
+  key setting alone changes that adapter. Keep credentials server-side and out
   of Git, notebooks, logs and frontend bundles. Reuse SDK clients. Blob/Cosmos
   writes need explicit version completion and recovery, since they span stores.
 
