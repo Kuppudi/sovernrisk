@@ -62,12 +62,28 @@ function requireEnvironment() {
   if (!existsSync(python)) throw new Error('Python environment missing. Run npm run setup first.')
 }
 
+export function requireInactiveLegacyEnvironment(active = process.env.VIRTUAL_ENV || '') {
+  const normalized = value => path.resolve(value).toLowerCase()
+  if (active && ['.venv', '.deployvenv'].some(name => normalized(active) === normalized(path.join(root, name)))) {
+    throw new Error('Your old root environment is active. Run deactivate in PowerShell, stop local apps/notebook kernels, then retry this command.')
+  }
+}
+
+async function ensureEnvironment() {
+  mkdirSync(path.join(root, 'backend', '.build'), { recursive: true })
+  if (!existsSync(python)) {
+    const bootstrap = bootstrapPython()
+    await run(bootstrap[0], [...bootstrap.slice(1), '-m', 'venv', path.join(root, 'backend', '.venv')])
+  }
+}
+
 const py = (module, args = []) => run(python, ['-m', module, ...args])
 
 export async function main(command, args = []) {
   if (command === 'help' || args.includes('--help')) {
     console.log(`From the repository root:
   npm run setup    Install Python/frontend dependencies and build the frontend
+  npm run clean    Move old local folders/exports safely; no downloads or training
   npm run prepare  Download numerical inputs, citation PDFs and historical reports
   npm run train    Train both local models; do not start the server
   npm start        Build and serve the prepared simulator at http://127.0.0.1:8000
@@ -77,12 +93,15 @@ export async function main(command, args = []) {
 Use npm start -- --port 8001 for another API port. No automatic downloads or training occur at startup.`)
     return
   }
+  if (command === 'clean') {
+    requireInactiveLegacyEnvironment()
+    await ensureEnvironment()
+    await py('app.scripts.migrate_local_layout', ['--archive-environment'])
+    return
+  }
   if (command === 'setup') {
-    mkdirSync(path.join(root, 'backend', '.build'), { recursive: true })
-    if (!existsSync(python)) {
-      const bootstrap = bootstrapPython()
-      await run(bootstrap[0], [...bootstrap.slice(1), '-m', 'venv', path.join(root, 'backend', '.venv')])
-    }
+    requireInactiveLegacyEnvironment()
+    await ensureEnvironment()
     await py('app.scripts.migrate_local_layout')
     await py('pip', ['install', '-r', 'requirements.lock', '-e', '.[dev,scenario]'])
     await py('pip', ['check'])

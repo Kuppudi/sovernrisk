@@ -1,6 +1,8 @@
 """Exercise relocation using isolated files, never actual datasets or models."""
 
 import json
+import sqlite3
+from contextlib import closing
 
 import pytest
 
@@ -61,3 +63,77 @@ def test_git_move_leftovers_are_archived_without_becoming_importable_source(tmp_
     migrate(tmp_path)
     assert not (tmp_path / "scripts").exists()
     assert (tmp_path / "test_junk/generated/legacy-scripts/__pycache__/old.pyc").read_bytes() == b"synthetic obsolete cache"
+
+
+def test_windows_pull_leftovers_are_preserved_and_only_requested_folders_remain(tmp_path):
+    allowed = {"frontend", "backend", ".github", "docs", "app", "ml", "test_junk"}
+    for name in allowed | {".venv", ".deployvenv", ".pytest_cache", "dist", "ingestion", "scripts", "sovereign_risk_platform.egg-info"}:
+        (tmp_path / name).mkdir()
+    old = tmp_path / "data/raw/old.json"
+    old.parent.mkdir(parents=True)
+    old.write_bytes(b"synthetic older input")
+    current = tmp_path / "app/data/raw/current.json"
+    current.parent.mkdir(parents=True)
+    current.write_bytes(b"synthetic current input")
+    existing_archive = tmp_path / "test_junk/generated/dist/keep.txt"
+    existing_archive.parent.mkdir(parents=True)
+    existing_archive.write_text("previous archive")
+    (tmp_path / "dist/new.txt").write_text("new leftover")
+    exports = ["frontend_predictions.json", "reports-from-wbg.txt", "wbgpoc-cosmosdb_wbg-reports.txt", "wbgpoc-cosmosdb_wgi_wdi_risk_scores"]
+    for name in exports:
+        (tmp_path / name).write_bytes(b"synthetic export")
+    reviewed = tmp_path / "app/deploy/frontend_predictions.json"
+    reviewed.parent.mkdir()
+    reviewed.write_bytes(b"reviewed deployment file must stay unchanged")
+    with closing(sqlite3.connect(tmp_path / "sovereign_risk.db")) as database:
+        database.execute("CREATE TABLE preserved (value TEXT)")
+        database.execute("INSERT INTO preserved VALUES ('synthetic record')")
+        database.commit()
+    migrate(tmp_path, archive_environment=True)
+    assert {p.name for p in tmp_path.iterdir() if p.is_dir()} == allowed
+    assert (tmp_path / "app/data/raw/old.json").read_bytes() == b"synthetic older input"
+    assert current.read_bytes() == b"synthetic current input"
+    assert existing_archive.read_text() == "previous archive"
+    assert (tmp_path / "test_junk/generated/dist.2/new.txt").read_text() == "new leftover"
+    for name in exports:
+        assert (tmp_path / "test_junk/local-artifacts/root-exports" / name).read_bytes() == b"synthetic export"
+    assert reviewed.read_bytes() == b"reviewed deployment file must stay unchanged"
+    with closing(sqlite3.connect(tmp_path / "app/data/databases/sovereign_risk.db")) as database:
+        assert database.execute("SELECT value FROM preserved").fetchone() == ("synthetic record",)
+    assert migrate(tmp_path, archive_environment=True) == []
+
+
+def test_identical_duplicate_inputs_are_archived_instead_of_overwritten(tmp_path):
+    for name in ["data/raw/snapshot.json", "app/data/raw/snapshot.json"]:
+        p = tmp_path / name
+        p.parent.mkdir(parents=True)
+        p.write_bytes(b"same frozen snapshot")
+    migrate(tmp_path)
+    assert not (tmp_path / "data").exists()
+    assert (tmp_path / "app/data/raw/snapshot.json").read_bytes() == b"same frozen snapshot"
+    assert (tmp_path / "test_junk/local-data/duplicate-inputs/data/raw/snapshot.json").read_bytes() == b"same frozen snapshot"
+
+
+def test_active_deploy_environment_blocks_cleanup_before_any_move(tmp_path, monkeypatch):
+    (tmp_path / ".deployvenv").mkdir()
+    (tmp_path / "data").mkdir()
+    monkeypatch.setenv("VIRTUAL_ENV", str(tmp_path / ".deployvenv"))
+    with pytest.raises(ValueError, match="deactivate"):
+        migrate(tmp_path, archive_environment=True)
+    assert (tmp_path / ".deployvenv").exists() and (tmp_path / "data").exists()
+
+
+def test_database_sidecars_block_moves_and_legacy_database_urls_follow_new_paths(tmp_path):
+    (tmp_path / "sovereign_risk.db").write_bytes(b"synthetic database")
+    (tmp_path / "sovereign_risk.db-wal").write_bytes(b"synthetic uncheckpointed WAL")
+    with pytest.raises(ValueError, match="sidecars"):
+        migrate(tmp_path)
+    assert (tmp_path / "sovereign_risk.db-wal").read_bytes() == b"synthetic uncheckpointed WAL"
+    for before, after in [
+        ("sqlite:///sovereign_risk.db", "sqlite:///app/data/databases/sovereign_risk.db"),
+        ("sqlite:///data/research.db", "sqlite:///app/data/research.db"),
+        ("sqlite://", "sqlite://"),
+        ("sqlite:///:memory:", "sqlite:///:memory:"),
+        (f"sqlite:///{tmp_path}/outside.db", f"sqlite:///{tmp_path}/outside.db"),
+    ]:
+        assert Settings(database_url=before, _env_file=None).database_url == after

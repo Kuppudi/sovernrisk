@@ -1,8 +1,9 @@
 from functools import lru_cache
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import SecretStr, field_validator
+from sqlalchemy.engine import make_url
 
 
 class Settings(BaseSettings):
@@ -41,6 +42,25 @@ class Settings(BaseSettings):
         if not path.is_absolute() and path.parts and path.parts[0] == "data":
             return Path("app") / path
         return path
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def relocated_sqlite_database(cls, value):
+        if not isinstance(value, str) or not value.startswith("sqlite"):
+            return value
+        url = make_url(value)
+        if not url.database or url.database == ":memory:" or url.database.startswith("file:"):
+            return value
+        path = Path(url.database)
+        if path.is_absolute() or PureWindowsPath(url.database).is_absolute():
+            return value
+        if path.parts[0] == "data":
+            path = Path("app") / path
+        elif path.parent == Path(".") and path.suffix.lower() in {".db", ".sqlite", ".sqlite3"}:
+            path = Path("app/data/databases") / path
+        else:
+            return value
+        return url.set(database=path.as_posix()).render_as_string(hide_password=False)
 
 
 @lru_cache

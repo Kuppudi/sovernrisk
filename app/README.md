@@ -9,6 +9,10 @@ npm run train
 npm start
 ```
 
+For local leftovers after a Git pull, stop apps/notebook kernels, deactivate an
+active root environment, then run `npm run clean`. It creates the new Python
+environment if needed but installs no app dependencies and downloads/trains nothing.
+
 Setup installs Python dependencies into `backend/.venv`, installs the frontend and
 builds it. Preparation downloads the real numerical inputs, default-history labels,
 reviewed citation PDFs and historical report corpus. Training fits both models and
@@ -34,7 +38,10 @@ Model binaries and evaluation outputs remain under `ml/artifacts/`. `local-run.j
 and `text-run.json` now prefer repository-relative paths. Setup converts this
 checkout's old `data/` paths and preserves original manifests under
 `test_junk/local-artifacts/`. It does not rewrite downloaded data or trusted hashes.
-Conflicting old/new inputs stop setup with an explanation instead of overwriting.
+Nonconflicting old/new data directories merge safely; identical duplicate inputs
+are preserved in the archive. Differing overlapping files stop with an explanation
+instead of overwriting. Root SQLite files move into `app/data/databases` with legacy
+relative URL support; root exports and both old environments are preserved separately.
 
 The root Python manifests, lockfile, Alembic configuration and `startup.sh` are
 active build/runtime files. Keep them at the root. Do not import or serve anything

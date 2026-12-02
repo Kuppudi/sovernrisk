@@ -1,4 +1,5 @@
 .venv/
+.deployvenv/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -11,6 +12,11 @@ dist/
 *.tsbuildinfo
 data/
 *.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
 .DS_Store
 /.ruff_cache/
 backend/.build/*

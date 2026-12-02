@@ -15,7 +15,9 @@ moved rather than deleted. Local datasets/credentials are not published with it.
 | `generated/` (ignored) | Previous release ZIP, caches and old package metadata |
 | `local-data/` (ignored) | Previous screenshots, downloaded development tools and standalone local PostgreSQL files |
 | `local-artifacts/` (ignored) | Earlier default-onset research output and backups of relocated run manifests |
-| `local-environments/` (ignored) | Previous root `.venv`, retained after `backend/.venv` was successfully prepared |
+| `local-artifacts/root-exports/` (ignored) | Loose prediction JSON, report and Cosmos export files; never substituted for the reviewed deployment predictions |
+| `local-data/duplicate-inputs/` (ignored) | Original copies of identical inputs found during safe data-folder consolidation |
+| `local-environments/` (ignored) | Previous root `.venv` and `.deployvenv`, preserved only after they are inactive and the new Python environment exists |
 
 Active code was relocated to the retained folders rather than archived:
 `ingestion/` → `backend/ingestion/`, `scripts/` → `app/scripts/`,
@@ -26,3 +28,9 @@ Do not restore archived files into active source without reviewing their imports
 and configuration. Old PostgreSQL files and the archived virtual environment have
 location-dependent configuration; this archive is preservation, not a runnable
 database/environment backup. New setup does not start PostgreSQL.
+
+Run `npm run clean` after pulling to migrate ignored/untracked Windows leftovers.
+Deactivate old environments and stop apps/notebook kernels first. Root SQLite
+databases are retained under `app/data/databases`, not discarded into this archive.
+Existing archive destinations are preserved and subsequent copies get numbered
+names. No archived file is automatically loaded as a model or published.

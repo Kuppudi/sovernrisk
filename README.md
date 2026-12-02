@@ -21,7 +21,16 @@ Open <http://127.0.0.1:8000/simulator?country=IND>. Keep the terminal open; Ctrl
 stops it. On subsequent runs, use **`npm start`**. Existing prepared models are
 reused; datasets are not downloaded and models are not retrained at startup.
 
+If an existing Windows checkout still shows old folders after pulling, stop local
+apps/notebook kernels, run `deactivate` if `.venv` or `.deployvenv` is active, then
+run **`npm run clean`** from the root. Git does not move ignored/untracked local
+files. Cleanup preserves old environments, caches and loose exports in `test_junk`,
+moves a root SQLite database under `app/data/databases`, and combines nonconflicting
+old/new data folders. It does not download, train or replace reviewed predictions.
+Then use `npm run setup` to install the new environment's dependencies.
+
 - `setup`: install Python into `backend/.venv`, install frontend dependencies/build.
+- `clean`: migrate local leftovers after a pull without downloading or training.
 - `prepare`: obtain numerical inputs, default labels, citation PDFs and report corpus.
 - `train`: evaluate/refit both models locally, save artifacts, then exit.
 - `start`: build and serve the frontend/API together.

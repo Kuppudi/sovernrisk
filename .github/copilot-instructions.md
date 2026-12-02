@@ -17,6 +17,10 @@ Keep only `frontend`, `backend`, `.github`, `docs`, `app`, `ml`, and `test_junk`
 visible top-level directories. Git metadata and necessary root manifests remain.
 Use root commands `npm run setup`, `npm run prepare`, `npm run train`, `npm start`;
 `npm run dev` enables Vite/API reload and `npm run check` verifies the whole change.
+After a pull, use `npm run clean` for ignored/untracked Windows leftovers; deactivate
+old root environments and stop apps/kernels first. Consolidate only nonconflicting
+inputs, preserve exports separately and never delete database sidecars to bypass a
+migration check. This local cleanup does not install dependencies or retrain models.
 Python lives in `backend/.venv`; ingestion is `backend.ingestion`; orchestration is
 `app.scripts`; local data is `app/data`; tested notebooks are `ml/notebooks`.
 Archive only inactive files under `test_junk`; do not import or package them.

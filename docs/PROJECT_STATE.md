@@ -1,4 +1,16 @@
-# Project state · 2026-12-01
+# Project state · 2026-12-02
+
+## Windows local leftovers · 2026-12-02
+
+`npm run clean` now handles ignored/untracked files left after pulling on Windows,
+including `.deployvenv`, root caches/source remnants, loose prediction/report/Cosmos
+exports and root SQLite files. It creates the backend-local Python environment if
+needed without installing app dependencies, downloading or training. Active old
+environments must be deactivated. Disjoint data roots merge; identical duplicates
+are archived; conflicting inputs and database sidecars block moves. Existing
+exports never replace reviewed deployment predictions. Tests reproduced the reported
+Windows folder layout using isolated files; native Windows execution remains to be
+verified. Legacy relative SQLite URLs follow the relocated database paths.
 
 ## Current cleanup · Local npm workflow and retained folders
 

@@ -66,10 +66,41 @@ to Python's path or TypeScript's source tree.
 
 ## Existing checkouts and saved models
 
+`git pull` updates tracked code; it leaves local environments, caches, downloads,
+database files and exports behind. For the Windows Explorer view with both old
+and new folders, stop local apps and notebook kernels, then run in PowerShell:
+
+```powershell
+deactivate
+git pull --ff-only
+npm run clean
+npm run setup
+```
+
+Use `deactivate` only when an old `.venv`/`.deployvenv` is active; the screenshot's
+`(.deployvenv)` prompt indicates it is. Cleanup refuses to move the active old
+environment. It can create `backend/.venv` and run its standard-library migration
+before app dependencies are installed. Use that environment for future VS Code
+Python selection. Archived environments are preservation copies, not portable
+environments to reactivate.
+
+`npm run clean` handles `.deployvenv`, `.venv`, root caches, old source/checkpoint
+leftovers, build directories and package metadata. Root prediction/report/Cosmos
+export files are preserved in ignored `test_junk/local-artifacts/root-exports`;
+they do not replace `app/deploy/frontend_predictions.json`. Root SQLite files move
+to `app/data/databases`; legacy relative SQLite settings follow the new paths.
+External database URLs/paths remain unchanged. Stop database users first; detected
+WAL/journal sidecars block cleanup until checkpointed. The script does not delete
+database sidecars. Unknown root folders are reported for review rather than moved
+blindly. Necessary root manifests and `.env` remain.
+
 Setup recognizes the old root `data/` directory and migrates it to `app/data/`.
 It converts saved run paths without changing model, snapshot, corpus or baseline
 prediction bytes, and archives the original manifests. Two conflicting data roots
-are reported for reconciliation; setup does not merge/overwrite them blindly.
+are merged only when paths are disjoint or the overlapping files have identical
+bytes. Duplicate originals are archived; differing files stop all data moves for
+reconciliation. Existing archive directories are preserved with numbered new
+destinations on repeated cleanup.
 Explicit external file paths stay external. Foreign machine paths are not inferred.
 Existing relative `RAW_DATA_DIR=data/raw` and `REPORT_DATA_DIR=data/reports` settings
 are recognized at runtime; `.env` is not rewritten.

@@ -1,5 +1,16 @@
 # Architecture decisions
 
+## 2026-12-02 · Explicit cleanup for Windows local leftovers
+
+Git delivery moves tracked source but leaves ignored/untracked environments,
+caches and datasets on existing computers. Provide `npm run clean` independently
+of dependency installation/training. Guard active root `.venv`/`.deployvenv` before
+moves, preserve exports separately, and relocate root SQLite databases with URL
+compatibility. Merge only disjoint or byte-identical data; archive duplicate
+originals and repeated archive destinations without overwriting. Differing data
+and database WAL/journal sidecars require reconciliation, not deletion. Preserve
+unknown folders for review. This does not activate Azure or change model semantics.
+
 ## 2026-12-01 · Clean layout and root npm commands
 
 Active source is grouped under frontend/backend/.github/docs/app/ml. Ingestion

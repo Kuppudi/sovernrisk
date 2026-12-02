@@ -50,6 +50,15 @@ switch/discard user work or force a pull. Record the commit used.
 
 ## 2. Set up Python/frontend with one command
 
+An old Windows checkout can still show `.deployvenv`, `.venv`, `data`, `scripts`,
+`ingestion`, caches and exports after pulling: Git does not move ignored/untracked
+local files. Stop local apps/notebook kernels and run `deactivate` in the terminal
+if a root virtual environment is active. Then `npm run clean` performs just the
+local migration; it needs no installed app dependencies, downloads or training.
+Preserve exported predictions; cleanup archives them separately from the reviewed
+deployment JSON. Never manually delete a data folder or an SQLite WAL/journal to
+make cleanup pass.
+
 ```powershell
 npm run setup
 ```
@@ -58,8 +67,11 @@ This creates/reuses `backend/.venv`, installs locked backend + scenario dependen
 installs/builds the frontend and migrates older local paths. The old root virtual
 environment is archived only after successful setup. Root `data/` moves to
 `app/data/`; original run manifests are backed up before path conversion. Model,
-corpus and numerical snapshot bytes/hashes are preserved. Conflicting roots stop
-with an explanation. Do not delete files to resolve conflicts blindly.
+corpus and numerical snapshot bytes/hashes are preserved. Disjoint data merges and
+identical overlaps are supported; differing files stop with an explanation. Old
+`.venv` and `.deployvenv` are archived only when inactive. Do not delete inputs to
+resolve a conflict blindly. A root SQLite database moves under `app/data/databases`
+with legacy relative URL compatibility; external database paths are unchanged.
 
 Check the new environment, successful dependency check, and
 `frontend/dist/index.html`. No Docker, SQL or Azure service is required.
