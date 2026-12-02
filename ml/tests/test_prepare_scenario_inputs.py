@@ -6,7 +6,7 @@ import pytest
 
 from ml.scenarios import content_hash
 from ml.tests.test_default_training import write_workbook
-from scripts.prepare_scenario_inputs import prepare_inputs
+from app.scripts.prepare_scenario_inputs import prepare_inputs
 
 
 def downloader(calls, fail=False):

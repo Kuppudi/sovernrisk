@@ -18,8 +18,8 @@ from pathlib import Path
 
 import httpx
 
-from ingestion.connectors.world_bank import WorldBankClient
-from ingestion.pipelines.global_world_bank import download_global_dataset
+from backend.ingestion.connectors.world_bank import WorldBankClient
+from backend.ingestion.pipelines.global_world_bank import download_global_dataset
 from ml.default_training import save_run, train
 
 DEFAULT_WORKBOOK_URL = (
@@ -121,7 +121,7 @@ def main() -> None:
     parser.add_argument("--train-through", type=int, default=2013)
     parser.add_argument("--validate-through", type=int, default=2018)
     parser.add_argument("--workbook-url", default=DEFAULT_WORKBOOK_URL)
-    parser.add_argument("--input-root", type=Path, default=Path("./data/raw"))
+    parser.add_argument("--input-root", type=Path, default=Path("./app/data/raw"))
     parser.add_argument(
         "--output-root", type=Path, default=Path("./outputs/default-onset")
     )

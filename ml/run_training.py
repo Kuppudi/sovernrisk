@@ -17,7 +17,7 @@ def main():
     parser.add_argument("--download-inputs", action="store_true")
     parser.add_argument("--start-year", type=int, default=1960)
     parser.add_argument("--snapshot", type=Path)
-    parser.add_argument("--default-workbook", type=Path, default=Path("data/raw/global-default/BoC-BoE-Database-2026.xlsx"))
+    parser.add_argument("--default-workbook", type=Path, default=Path("app/data/raw/global-default/BoC-BoE-Database-2026.xlsx"))
     parser.add_argument("--output", type=Path, default=Path("ml/artifacts/default-onset"))
     parser.add_argument("--as-of-date", type=date.fromisoformat, default=date.today())
     parser.add_argument("--historical-results", action="store_true", help="Export held-out historical rows instead of latest-data estimates")
@@ -26,7 +26,7 @@ def main():
     if not 1960 <= args.start_year <= feature_year:
         parser.error("Start year must be between 1960 and the feature reference year")
     if args.snapshot is None:
-        args.snapshot = Path(f"data/raw/global-wdi-{args.start_year}-{feature_year}.json")
+        args.snapshot = Path(f"app/data/raw/global-wdi-{args.start_year}-{feature_year}.json")
     if args.download_inputs:
         args.snapshot.parent.mkdir(parents=True, exist_ok=True)
         args.default_workbook.parent.mkdir(parents=True, exist_ok=True)

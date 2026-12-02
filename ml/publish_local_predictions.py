@@ -33,9 +33,9 @@ def load_report(output_dir: Path) -> tuple[dict, pd.DataFrame]:
 
 
 def find_snapshot_file(snapshot_id: str) -> Path:
-    root = Path("data/raw")
+    root = Path("app/data/raw")
     if not root.is_dir():
-        raise FileNotFoundError("data/raw is missing. Run training first.")
+        raise FileNotFoundError("app/data/raw is missing. Run training first.")
     for path in root.glob("global-wdi-*.json"):
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
@@ -44,7 +44,7 @@ def find_snapshot_file(snapshot_id: str) -> Path:
         if payload.get("dataset_version") == snapshot_id:
             return path
     raise FileNotFoundError(
-        "Could not find a matching global WDI snapshot JSON in data/raw for the model snapshot version."
+        "Could not find a matching global WDI snapshot JSON in app/data/raw for the model snapshot version."
     )
 
 

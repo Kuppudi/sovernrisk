@@ -3,7 +3,7 @@
 from datetime import date, datetime, UTC
 
 from backend.app.schemas.api import CountryOut, IndicatorOut, ObservationOut
-from ingestion.indicators import WORLD_BANK_INDICATORS
+from backend.ingestion.indicators import WORLD_BANK_INDICATORS
 
 
 def test_live_frontend_reads_work_without_imported_observations(client, monkeypatch):

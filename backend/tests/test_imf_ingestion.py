@@ -15,9 +15,9 @@ from backend.app.models import (
     IngestionRun,
     Observation,
 )
-from ingestion.connectors.http import SourceError, SourceHTTP
-from ingestion.connectors.imf import ImfClient, SERIES
-from ingestion.pipelines.additional_sources import ingest_source
+from backend.ingestion.connectors.http import SourceError, SourceHTTP
+from backend.ingestion.connectors.imf import ImfClient, SERIES
+from backend.ingestion.pipelines.additional_sources import ingest_source
 
 
 def imf_response(request, problem=None, changed=False):
@@ -164,7 +164,7 @@ def test_source_http_retries_transient_errors_and_rejects_permanent_errors(monke
     async def no_wait(_):
         pass
 
-    monkeypatch.setattr("ingestion.connectors.http.asyncio.sleep", no_wait)
+    monkeypatch.setattr("backend.ingestion.connectors.http.asyncio.sleep", no_wait)
 
     def handler(request):
         calls.append(request)

@@ -27,7 +27,7 @@ from backend.app.services.predictions import get_default_risk_map
 from backend.app.services.reports import write_summary
 from backend.app.services import live_world_bank as live
 from backend.app.services.exports import protect_spreadsheet_text
-from ingestion.indicators import WORLD_BANK_INDICATORS
+from backend.ingestion.indicators import WORLD_BANK_INDICATORS
 
 router = APIRouter(prefix="/api/live/world-bank", tags=["World Bank live data"])
 

@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from ingestion.indicators import GLOBAL_INDICATORS
+from backend.ingestion.indicators import GLOBAL_INDICATORS
 
 FEATURES = list(GLOBAL_INDICATORS)
 MAX_FEATURE_AGE = 2

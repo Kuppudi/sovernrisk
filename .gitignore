@@ -12,5 +12,12 @@ dist/
 data/
 *.db
 .DS_Store
+/.ruff_cache/
+backend/.build/*
+!backend/.build/.gitkeep
+test_junk/generated/
+test_junk/local-data/
+test_junk/local-artifacts/
+test_junk/local-environments/
 ml/artifacts/*
 !ml/artifacts/.gitkeep

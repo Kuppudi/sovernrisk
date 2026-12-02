@@ -5,7 +5,7 @@ from contextlib import nullcontext
 
 import pytest
 
-from ingestion.indicators import GLOBAL_INDICATORS
+from backend.ingestion.indicators import GLOBAL_INDICATORS
 from ml import prediction_bundle
 
 

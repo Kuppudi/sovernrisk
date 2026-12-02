@@ -1,5 +1,16 @@
 # Project state · 2026-12-01
 
+## Current cleanup · Local npm workflow and retained folders
+
+The visible root directories are frontend, backend, .github, docs, app, ml and
+`test_junk`. Root dependency/build manifests remain active. Ingestion moved under
+backend; local tooling/data/release files under app; tested notebooks under ml.
+The new root npm commands cover setup, preparation, both training stages, serving,
+live development, checks and packaging. Existing artifacts and the reviewed Windows
+prediction JSON are preserved; old manifests are backed up before path conversion.
+Inactive pages and older local tools are archived, not imported or deployed.
+See `docs/REPOSITORY_LAYOUT.md` and `test_junk/README.md` for the inventory.
+
 The user clarified that Azure data access uses service keys/connection strings and
 private endpoints, without data-plane role assignments. Copilot setup/inventory/
 handoff guidance now follows that method, checking private DNS/routing and actual
@@ -11,11 +22,11 @@ gap, not a feature implemented by this documentation update.
 VS Code: prepare inputs/reports, train both local models, verify the simulator,
 then perform read-only Azure discovery and report resource/access/code gaps.
 It does not authorize cloud changes or deployment; execution results are recorded
-locally under ignored `data/scenario-verification/`.
+locally under ignored `app/data/scenario-verification/`.
 
 Windows setup now has a numbered walkthrough covering source checkout, dependencies,
 dataset/label preparation, citation PDFs, historical corpus, both training steps
-and later restarts. `scripts.prepare_scenario_inputs` adds the previously missing
+and later restarts. `app.scripts.prepare_scenario_inputs` adds the previously missing
 download-only preparation step using the shared official-source downloader. It
 stages and validates files before publishing and preserves existing inputs.
 
@@ -26,7 +37,7 @@ an expandable country input profile and a short summary with JSON download. Coun
 changes reset results. It uses frozen local model data and does not require SQL,
 Azure or a live WDI download. A separate country-scoped PDF context index supplies
 dated physical-page citations. Local run records are atomically saved under ignored
-`data/scenario-runs/`. The ordinary hosted release still excludes ML artifacts and
+`app/data/scenario-runs/`. The ordinary hosted release still excludes ML artifacts and
 does not activate the local simulator without configuration.
 
 A separate local primary-model run uses the existing real 1990–2025 snapshot and
@@ -106,8 +117,8 @@ why no silent IMF-to-WDI substitution is performed.
 ## Latest fix · Include the Windows prediction file in the deployment
 
 The user's main push `d52c6ca` supplied valid Windows results under the singular
-filename `deploy/frontend_prediction.json`. Packaging expects
-`deploy/frontend_predictions.json`, so the successful release omitted the
+filename `app/deploy/frontend_prediction.json`. Packaging expects
+`app/deploy/frontend_predictions.json`, so the successful release omitted the
 results. The live API reported zero available predictions and MODEL_NOT_TRAINED
 for the risk map, while health and the World Bank country catalog succeeded.
 
@@ -121,7 +132,7 @@ of the corrected main commit remains a manual user action.
 
 GitHub Releases are not permitted in the user's environment. The user authorized
 committing their Windows-generated result JSON to
-`deploy/frontend_predictions.json`. The packager automatically validates and
+`app/deploy/frontend_predictions.json`. The packager automatically validates and
 includes that one file in the App Service ZIP. The manual deployment workflow
 no longer asks for or downloads a GitHub Release asset. Both packaging workflows
 use the same file discovery, with no Blob upload role required.
@@ -130,7 +141,7 @@ No prediction file is supplied from the Mac checkout. The Windows user must copy
 their own `ml/artifacts/default-onset/frontend_predictions.json` to the tracked
 path, commit and push it, then manually deploy the new commit. Other generated
 files, raw datasets, labels, model binaries and credentials remain excluded.
-`deploy/README.md` and `docs/LOCAL_TRAINING.md` contain the commands. Existing
+`app/deploy/README.md` and `docs/LOCAL_TRAINING.md` contain the commands. Existing
 research labels, outcome years and missing-country handling remain unchanged.
 Source work does not deploy Azure or change data in an Azure storage account.
 
@@ -145,7 +156,7 @@ committed prediction values. Windows/Linux CI also checks this discovery path.
 The user's Windows training succeeded, but Blob publishing failed and the user
 does not have Contributor access. The current alternative explicitly includes
 the existing validated JSON in a locally built deployment ZIP using
-`scripts.package_app_service --predictions-file`. App Service discovers the file
+`app.scripts.package_app_service --predictions-file`. App Service discovers the file
 at `backend/app/data/frontend_predictions.json` before attempting Blob access.
 An optional `PREDICTIONS_FILE` setting supports an explicit local file override.
 The result loader validates/caches file contents and reports missing/invalid
@@ -234,7 +245,7 @@ Python/Node, Azure CLI and GitHub SSH. Docker and PostgreSQL Flexible Server
 are outside this plan. See `AZURE_HANDOFF.md` for the service inventory,
 implementation prompt and commands.
 
-`ml/default_training.py` and `notebooks/default_training.ipynb` implement an
+`ml/default_training.py` and `ml/notebooks/default_training.ipynb` implement an
 offline country-level default-onset experiment. It uses nine WDI features lagged
 two years from outcome year, the 2026 BoC–BoE conventional-debt labels, explicit
 prior-year zero debt in default, chronological train/validation/test partitions,
@@ -326,7 +337,7 @@ Delivery uses separate feature branches, each pushed and checked before merging 
 
 ## Latest feature · World Bank extraction notebook
 
-`notebooks/data_extract.ipynb` implements the user-approved World Bank-only data-engineering plan, with explanations before code cells. It teaches parameterization, API pagination/retries, source metadata, raw/Bronze archives, validation and missingness, cleaned/Silver observations, country-year/Gold tables, content hashes, atomic file writes, revision overlap, checkpoints, and optional PostgreSQL loading. Default runs are files-only; both database switches are false and saved execution outputs/counts are empty.
+`ml/notebooks/data_extract.ipynb` implements the user-approved World Bank-only data-engineering plan, with explanations before code cells. It teaches parameterization, API pagination/retries, source metadata, raw/Bronze archives, validation and missingness, cleaned/Silver observations, country-year/Gold tables, content hashes, atomic file writes, revision overlap, checkpoints, and optional PostgreSQL loading. Default runs are files-only; both database switches are false and saved execution outputs/counts are empty.
 
 The optional load section explains what loading means, previews host/port/database without credentials, then requires a separate explicit load switch. It reuses the extracted dataset and existing atomic snapshot/audit storage. No API fetch is repeated. A failed database load leaves successful file exports available. Notebook dependencies remain outside the App Service package.
 
@@ -354,9 +365,9 @@ The conversion branch is `feature/single-app-service`, based on refreshed main `
 
 `backend/app/frontend.py` contains the small frontend-serving function. Known React URLs return index.html so direct links and refreshes work. `/api`, `/docs`, assets, and map files retain their own routes; missing API routes/assets stay 404s. Backend development still runs without a built frontend, while `startup.sh` refuses an incomplete production deployment.
 
-`scripts/package_app_service.py` creates `dist/app-service.zip` with app code, migrations, requirements, the startup script, and built frontend. It excludes local data, credentials, node_modules, caches, and tests. The generated Static Web Apps workflow is removed; the new App Service workflow builds/packages on pushes and deploys only on an explicit manual run from main. No Azure resource, secret, or existing Static Web App is modified by this code change.
+`app/scripts/package_app_service.py` creates `dist/app-service.zip` with app code, migrations, requirements, the startup script, and built frontend. It excludes local data, credentials, node_modules, caches, and tests. The generated Static Web Apps workflow is removed; the new App Service workflow builds/packages on pushes and deploys only on an explicit manual run from main. No Azure resource, secret, or existing Static Web App is modified by this code change.
 
-Local validation: 56 tests passed on SQLite and PostgreSQL 17.11, including shared hosting, direct links, missing assets/API routes, packaging exclusions, missing build rejection, and a fresh-process smoke test from an extracted real deployment ZIP. Production TypeScript/Vite build and shell syntax check passed; Alembic found no schema drift. The browser verified the whole app on Python port 8000, indicator history, country/report refreshes, and same-origin CSV links, with no console errors or warnings. No Vite server was running. Azure deployment remains unverified until the user configures an existing App Service and manually deploys. See `infrastructure/azure/README.md` for exact settings and steps.
+Local validation: 56 tests passed on SQLite and PostgreSQL 17.11, including shared hosting, direct links, missing assets/API routes, packaging exclusions, missing build rejection, and a fresh-process smoke test from an extracted real deployment ZIP. Production TypeScript/Vite build and shell syntax check passed; Alembic found no schema drift. The browser verified the whole app on Python port 8000, indicator history, country/report refreshes, and same-origin CSV links, with no console errors or warnings. No Vite server was running. Azure deployment remains unverified until the user configures an existing App Service and manually deploys. See `app/infrastructure/azure/README.md` for exact settings and steps.
 
 The user requested ML training in `.ipynb` notebooks as the next separate feature, followed by RAG. No notebook or new ML training code is claimed by this hosting conversion; models remain explicitly unavailable.
 
@@ -370,7 +381,7 @@ Intended use is sovereign lending/repayment-risk analysis for development-financ
 
 1. `feature/ml-risk-homepage`: frontend, minimal ML homepage, indicator view, country selection, reports/data pages, frontend CI. Commit `dfc484a`; GitHub frontend build passed and the branch was merged/pushed to main first.
 2. `feature/backend-api`: FastAPI, PostgreSQL schema/migrations, environment/Compose configuration, API services, backend CI. Commit `2bee0e7`; frontend/backend GitHub jobs and PostgreSQL migration cycle passed before main merge.
-3. `feature/world-bank-ingestion`: official WDI connector, validation, source archives, snapshots, CLI, and data/API integration tests. Commit `878f415`; local full suite passed on SQLite/PostgreSQL. Both GitHub jobs also passed, including the PostgreSQL migration cycle, before main merge.
+3. `feature/world-bank-ingestion`: official WDI connector, validation, source archives, snapshots, CLI, and app/data/API integration tests. Commit `878f415`; local full suite passed on SQLite/PostgreSQL. Both GitHub jobs also passed, including the PostgreSQL migration cycle, before main merge.
 4. Project documentation, model limitations, and Azure planning notes are delivered separately after the functional features. These notes do not provision resources or implement model training.
 
 ## Code structure
@@ -379,7 +390,7 @@ Intended use is sovereign lending/repayment-risk analysis for development-financ
 
 The world map bundles public-domain Natural Earth v5.1.2 outlines locally. Economic coverage remains six imported countries. `GET /api/data/map` returns latest-vintage observations for the exact selected year, with no older-value fallback.
 
-Validation: 35 tests passed on SQLite and PostgreSQL 17.11; strict TypeScript/production build passed; schema check found no drift. Browser checks verified default unavailable risk state, country selection, indicator/risk separation, year changes, keyboard interaction, phone layout, and no page-level horizontal overflow. The compiled frontend had no browser warnings/errors. Current screenshot: ignored `data/ml-risk-homepage.jpg`. Verification services are stopped after checks; source and imported data remain available for restart.
+Validation: 35 tests passed on SQLite and PostgreSQL 17.11; strict TypeScript/production build passed; schema check found no drift. Browser checks verified default unavailable risk state, country selection, indicator/risk separation, year changes, keyboard interaction, phone layout, and no page-level horizontal overflow. The compiled frontend had no browser warnings/errors. Current screenshot: ignored `app/data/ml-risk-homepage.jpg`. Verification services are stopped after checks; source and imported data remain available for restart.
 
 ## Milestone 1 · Implemented
 
@@ -412,11 +423,11 @@ React/FastAPI shared hosting, startup script, a source ZIP packager, deployment 
 - Live frontend/proxy/API checks: HTTP 200 frontend/health/report; real-data freshness showed 6 countries and 396 records; prediction returned the expected HTTP 503.
 - Browser checks passed for overview, country search, India analysis, India/USA comparison chart and tables, explorer country/year filters, CSV download, deterministic India report, print/save-PDF control, and explicit missing-data/model limitations. Print-to-PDF output itself was not generated or visually verified.
 - Compiled production frontend preview: loaded and connected to the API with no browser console errors. Mobile/default and desktop layouts were inspected; checked viewport/content widths matched, with no page-level horizontal overflow. Comprehensive accessibility/device regression testing remains incomplete.
-- A local preview screenshot is saved at ignored `data/dashboard-desktop.jpg`. Verification frontend/API/database services are stopped after checks; source, database, and raw downloads are retained for restart.
+- A local preview screenshot is saved at ignored `app/data/dashboard-desktop.jpg`. Verification frontend/API/database services are stopped after checks; source, database, and raw downloads are retained for restart.
 - Remote GitHub CI: frontend, backend, and ingestion feature checks verified passing before their main merges. Both workflows also run on main pushes.
 
 ## Known limitations and next steps
 
 Complete milestone 3 QA/coverage first, then expand milestone 4 reports. Data availability and annual vintage limitations must remain visible. Ingestion supports a single writer; concurrent snapshot insert coordination and abandoned-run recovery are deferred. Current metadata can evolve; original metadata is recoverable in the raw manifest. Archive files must be backed up with database rows. No historical knowledge-at-time inference can be made from newly downloaded WDI history alone. Production authentication, rate limits, and deployment hardening are not yet implemented. Current test dependencies emit an upstream Starlette/httpx deprecation warning without test failures.
 
-Use README for Docker setup or `docs/LOCAL_VERIFICATION.md` to reuse this session's downloaded PostgreSQL runtime. Do not confuse local build/runtime verification with Azure deployment.
+Use README for Docker setup or `test_junk/legacy/docs/LOCAL_VERIFICATION.md` to reuse this session's downloaded PostgreSQL runtime. Do not confuse local build/runtime verification with Azure deployment.

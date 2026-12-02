@@ -11,7 +11,7 @@ from sqlalchemy import create_engine
 
 from backend.app.db.session import Base
 
-from scripts.package_app_service import (
+from app.scripts.package_app_service import (
     APP_FILES,
     APP_FOLDERS,
     BUNDLED_PREDICTIONS_PATH,
@@ -42,7 +42,7 @@ def project(tmp_path):
 def test_package_contains_the_whole_app_but_not_local_secrets(project):
     for name in [
         ".env",
-        "data/raw/download.json",
+        "app/data/raw/download.json",
         "frontend/node_modules/example/index.js",
         "backend/app/__pycache__/main.pyc",
         "backend/app/.env",
@@ -65,7 +65,7 @@ def test_package_contains_the_whole_app_but_not_local_secrets(project):
         ".env" in name
         or "node_modules" in name
         or "__pycache__" in name
-        or name.startswith("data/")
+        or name.startswith("app/data/")
         or name == BUNDLED_PREDICTIONS_PATH
         for name in names
     )
@@ -73,7 +73,7 @@ def test_package_contains_the_whole_app_but_not_local_secrets(project):
 
 def test_package_can_include_only_vetted_results(project, bundle_data):
     path = project / "data" / "results.json"
-    path.parent.mkdir()
+    path.parent.mkdir(parents=True)
     bundle_data["predictions"][0]["unrecognized_field"] = "Must not ship"
     path.write_text(json.dumps(bundle_data))
     (path.parent / "research_model.joblib").write_bytes(b"Synthetic binary, not for deployment")
@@ -83,12 +83,12 @@ def test_package_can_include_only_vetted_results(project, bundle_data):
         included = json.loads(archive.read(BUNDLED_PREDICTIONS_PATH))
         assert included["predictions"][0]["risk_score"] == 0.125
         assert "unrecognized_field" not in included["predictions"][0]
-        assert not any(name.endswith(".joblib") or name.startswith("data/") for name in archive.namelist())
+        assert not any(name.endswith(".joblib") or name.startswith("app/data/") for name in archive.namelist())
 
 
 def test_package_auto_includes_committed_results(project, bundle_data):
     path = project / REPOSITORY_PREDICTIONS_PATH
-    path.parent.mkdir()
+    path.parent.mkdir(parents=True)
     path.write_text(json.dumps(bundle_data))
     (path.parent / "other-local-file.json").write_text('{"must_not_ship": true}')
     output = project / "dist" / "app-service.zip"
@@ -97,17 +97,17 @@ def test_package_auto_includes_committed_results(project, bundle_data):
         included = json.loads(archive.read(BUNDLED_PREDICTIONS_PATH))
         assert included["model_version"] == "synthetic-model"
         assert included["predictions"][0]["risk_score"] == 0.125
-        assert not any(name.startswith("deploy/") for name in archive.namelist())
+        assert not any(name.startswith("app/deploy/") for name in archive.namelist())
     path.write_text('{"invalid": true}')
     with pytest.raises(ValueError):
         create_package(project, output)
 
 
 def test_invalid_prediction_filename_is_rejected(project, bundle_data):
-    path = project / "deploy" / "frontend_prediction.json"
-    path.parent.mkdir()
+    path = project / "app" / "deploy" / "frontend_prediction.json"
+    path.parent.mkdir(parents=True)
     path.write_text(json.dumps(bundle_data))
-    with pytest.raises(ValueError, match="Rename deploy/frontend_prediction.json"):
+    with pytest.raises(ValueError, match="Rename app/deploy/frontend_prediction.json"):
         create_package(project, project / "dist" / "app-service.zip")
 
 
@@ -168,7 +168,7 @@ def test_real_frontend_and_api_run_from_the_extracted_package(tmp_path, bundle_d
     if results is not None:
         results.write_text(json.dumps(bundle_data))
     # Ignore any actual committed research data; this check uses synthetic inputs.
-    monkeypatch.setattr("scripts.package_app_service.REPOSITORY_PREDICTIONS_PATH", "deploy/no-test-results.json")
+    monkeypatch.setattr("app.scripts.package_app_service.REPOSITORY_PREDICTIONS_PATH", "app/deploy/no-test-results.json")
     create_package(PROJECT_ROOT, output, results)
     unpacked = tmp_path / "unpacked"
     with ZipFile(output) as archive:

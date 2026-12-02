@@ -85,7 +85,7 @@ scikit-learn version and compatible NumPy/pandas/joblib dependencies. If using
 a fresh local environment, install the repo's normal and optional ML dependencies:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.lock -e ".[dev,ml]"
+.\backend\.venv\Scripts\python.exe -m pip install -r requirements.lock -e ".[dev,ml]"
 ```
 
 Supply these files privately, outside tracked source:
@@ -107,7 +107,7 @@ $env:SCENARIO_MODEL_FILE = "C:\vega-inputs\latest_research_model.joblib"
 $env:SCENARIO_MODEL_SHA256 = (Get-FileHash $env:SCENARIO_MODEL_FILE -Algorithm SHA256).Hash.ToLowerInvariant()
 $env:SCENARIO_SNAPSHOT_FILE = "C:\vega-inputs\wdi-snapshot.json"
 $env:SCENARIO_BUNDLE_FILE = "C:\vega-inputs\frontend_predictions.json"
-.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+.\backend\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 ```
 
 Computing a digest above is appropriate only after verifying the artifact's source.
@@ -140,7 +140,7 @@ outputs, and the API without database/cloud calls. An integration check uses the
 actual `train` → `latest_estimates` export pipeline with isolated synthetic data.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q ml/tests backend/tests/test_scenarios.py
+.\backend\.venv\Scripts\python.exe -m pytest -q ml/tests backend/tests/test_scenarios.py
 ```
 
 Windows-parity acceptance remains pending its artifacts: reproduce IND, KEN and

@@ -23,7 +23,7 @@ from sklearn.metrics import (
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import RobustScaler
 
-from ingestion.indicators import GLOBAL_INDICATORS
+from backend.ingestion.indicators import GLOBAL_INDICATORS
 from ml.features import MAX_FEATURE_AGE, feature_panel
 
 FEATURES = list(GLOBAL_INDICATORS)

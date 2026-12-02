@@ -111,8 +111,8 @@ def synthetic_handler(*, changed=False, invalid=False, missing=False, fail=False
 
 
 def ingest_fixture(db, tmp_path, **options):
-    from ingestion.connectors.world_bank import WorldBankClient
-    from ingestion.pipelines.world_bank import ingest_world_bank
+    from backend.ingestion.connectors.world_bank import WorldBankClient
+    from backend.ingestion.pipelines.world_bank import ingest_world_bank
 
     async def run():
         async with httpx.AsyncClient(

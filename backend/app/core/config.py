@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import SecretStr
+from pydantic import SecretStr, field_validator
 
 
 class Settings(BaseSettings):
@@ -13,8 +13,8 @@ class Settings(BaseSettings):
     )
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
     world_bank_base_url: str = "https://api.worldbank.org/v2"
-    raw_data_dir: Path = Path("data/raw")
-    report_data_dir: Path = Path("data/reports")
+    raw_data_dir: Path = Path("app/data/raw")
+    report_data_dir: Path = Path("app/data/reports")
     predictions_blob_url: str = ""
     predictions_file: str = ""
     scenario_model_file: str = ""
@@ -31,6 +31,16 @@ class Settings(BaseSettings):
     azure_openai_deployment: str = ""
     azure_openai_api_key: SecretStr = SecretStr("")
     frontend_dir: Path = Path(__file__).resolve().parents[3] / "frontend" / "dist"
+
+    @field_validator("raw_data_dir", "report_data_dir", mode="before")
+    @classmethod
+    def relocated_local_data(cls, value):
+        # Existing ignored .env files can retain the previous relative data path.
+        # Explicit external locations remain operator-controlled and unchanged.
+        path = Path(value)
+        if not path.is_absolute() and path.parts and path.parts[0] == "data":
+            return Path("app") / path
+        return path
 
 
 @lru_cache

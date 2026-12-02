@@ -13,10 +13,10 @@ from fastapi import HTTPException
 
 from backend.app.core.config import get_settings
 from backend.app.schemas.api import CountryOut, IndicatorOut, ObservationOut
-from ingestion.connectors.http import SourceError
-from ingestion.connectors.world_bank import WorldBankClient
-from ingestion.indicators import WORLD_BANK_INDICATORS
-from ingestion.pipelines.global_world_bank import read_archive
+from backend.ingestion.connectors.http import SourceError
+from backend.ingestion.connectors.world_bank import WorldBankClient
+from backend.ingestion.indicators import WORLD_BANK_INDICATORS
+from backend.ingestion.pipelines.global_world_bank import read_archive
 
 CACHE_SECONDS = 300
 START_YEAR = 2015

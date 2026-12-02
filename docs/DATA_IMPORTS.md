@@ -7,7 +7,7 @@ Run commands from the project root with its Python environment active. `DATABASE
 World Bank registers country names, regions, and income groups. Register each country before importing it from another provider:
 
 ```sh
-python -m ingestion.cli --countries USA IND BRA DEU JPN ZAF --start-year 2015 --end-year 2025
+python -m backend.ingestion.cli --countries USA IND BRA DEU JPN ZAF --start-year 2015 --end-year 2025
 ```
 
 This command remains unchanged. `--source world-bank` is optional.
@@ -15,7 +15,7 @@ This command remains unchanged. `--source world-bank` is optional.
 For the global WDI panel, omit `--countries` and pass `--all-countries`:
 
 ```sh
-python -m ingestion.cli --all-countries --start-year 2015 --end-year 2025
+python -m backend.ingestion.cli --all-countries --start-year 2015 --end-year 2025
 ```
 
 The global import covers all country/economy entries, excludes regional aggregates,
@@ -46,7 +46,7 @@ database migration required for report research.
 ## IMF fiscal indicators
 
 ```sh
-python -m ingestion.cli --source imf --countries USA IND BRA DEU JPN ZAF --start-year 2015 --end-year 2025
+python -m backend.ingestion.cli --source imf --countries USA IND BRA DEU JPN ZAF --start-year 2015 --end-year 2025
 ```
 
 Four annual series come from the official [IMF DataMapper v2 API](https://www.imf.org/external/datamapper/api/):
@@ -69,7 +69,7 @@ No added API key is needed for this connector. Follow [IMF statistical-data term
 ## Asian Development Bank
 
 ```sh
-python -m ingestion.cli --source adb --countries IND JPN --start-year 2015 --end-year 2025
+python -m backend.ingestion.cli --source adb --countries IND JPN --start-year 2015 --end-year 2025
 ```
 
 ADB covers Asia/Pacific economies, not all countries. Of the initial six imported countries, use India and Japan. An unsupported country fails with an explanation; it is never silently skipped. Register other economies with the World Bank command first. The connector maps ADB's country codes to ISO3 explicitly (for example `PHI` to `PHL`). It excludes subnational areas.

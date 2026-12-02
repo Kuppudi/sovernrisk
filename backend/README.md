@@ -1,26 +1,27 @@
 # SovereignRisk AI backend
 
-FastAPI, SQLAlchemy, Alembic, and PostgreSQL.
+FastAPI, optional model inference, ingestion, SQLAlchemy and Alembic.
 
-From the repository root, with Docker Compose installed:
+From the repository root:
 
-```sh
-cp .env.example .env
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.lock -e '.[dev]'
-docker compose up -d --wait db
-python -m alembic upgrade head
-python -m uvicorn backend.app.main:app --reload
+```powershell
+npm run setup
+npm run prepare
+npm run train
+npm start
 ```
 
-API docs: `http://127.0.0.1:8000/docs`. For production-style local use, build React with `npm --prefix frontend ci` and `npm --prefix frontend run build`, then run `bash startup.sh` from the activated Python environment. The complete app uses `http://127.0.0.1:8000`. For frontend development only, Vite can still run separately.
+The configured local simulator uses frozen files and requires no database or
+Azure connection. API documentation is at <http://127.0.0.1:8000/docs>.
+Use `npm run dev` for Vite/API reload and `npm run check` for isolated checks.
+Python is installed under `backend/.venv`; ingestion modules are
+`backend.ingestion.*`. Use `python -m backend.ingestion.cli --help` from that
+Python environment for the separate data-ingestion interface.
 
-The API supports an empty database. Data collection is a separate feature. Model status and prediction endpoints explicitly report unavailable models; no score or probability is invented.
+Existing stored-data/report routes and `/health` retain their PostgreSQL
+requirements. Do not start a database merely to run the local simulator; its
+readiness endpoint is `/api/scenarios/status`. Migrations remain an explicit
+`python -m alembic upgrade head` operation in an appropriately configured environment.
+Tests use SQLite by default, or isolated schemas when `TEST_DATABASE_URL` is set.
 
-```sh
-python -m pytest -q
-python -m alembic check
-```
-
-Set `TEST_DATABASE_URL` to run tests against PostgreSQL. Tests create and remove their own temporary schemas. Keep credentials out of Git; `.env` is ignored.
+See [the layout/command guide](../docs/REPOSITORY_LAYOUT.md).

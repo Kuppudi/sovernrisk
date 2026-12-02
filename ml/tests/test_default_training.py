@@ -118,7 +118,7 @@ def test_notebook_trains_and_exports_only_research_outputs(tmp_path, monkeypatch
     monkeypatch.setenv("DEFAULT_WORKBOOK", str(workbook))
     monkeypatch.setenv("DEFAULT_MODEL_OUTPUT", str(output))
     monkeypatch.chdir(repo)
-    notebook = json.loads((repo / "notebooks/default_training.ipynb").read_text())
+    notebook = json.loads((repo / "ml/notebooks/default_training.ipynb").read_text())
     namespace = {}
     for index, cell in enumerate(notebook["cells"]):
         if cell["cell_type"] == "code":

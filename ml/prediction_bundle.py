@@ -15,7 +15,7 @@ from azure.storage.blob import BlobClient, ContentSettings
 from backend.app.schemas.api import CountryOut, PredictionOut
 from backend.app.schemas.prediction_bundle import PredictionBundle
 from backend.app.services.prediction_blobs import MAX_BUNDLE_BYTES, validate_blob_url
-from ingestion.indicators import GLOBAL_INDICATORS
+from backend.ingestion.indicators import GLOBAL_INDICATORS
 
 
 def export_bundle(snapshot_path: Path, output_dir: Path) -> Path:

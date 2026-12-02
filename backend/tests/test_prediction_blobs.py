@@ -11,7 +11,7 @@ from pydantic import ValidationError
 from backend.app.core.config import get_settings
 from backend.app.schemas.prediction_bundle import PredictionBundle
 from backend.app.services import prediction_blobs
-from ingestion.indicators import GLOBAL_INDICATORS
+from backend.ingestion.indicators import GLOBAL_INDICATORS
 
 
 def test_blob_mode_serves_status_map_and_country_without_sql(client, db, bundle_data, monkeypatch):

@@ -1,35 +1,32 @@
 # SovereignRisk AI frontend
 
-React, TypeScript, Vite, and Tailwind.
+React, TypeScript, Vite and Tailwind. The configured local interface contains a
+map, simulator, expandable country indicators and summary with both estimates
+and report citations. The ordinary unconfigured dashboard remains available.
 
-The dashboard shows the economic indicator map alongside the sovereign risk assessment. Scores stay unavailable until a validated model is connected. The country filter also drives the fundamentals, reports, and data explorer sections. Country comparison has its own multi-country selector.
+Use the repository-root commands:
 
-## Run
-
-From this directory:
-
-```sh
-npm ci
+```powershell
+npm run setup
+npm run prepare
+npm run train
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173`. The development server expects a FastAPI backend at `http://127.0.0.1:8000`. Set `API_PROXY_TARGET` in the repository-root `.env` to change the development proxy.
+Vite opens at <http://127.0.0.1:5173> and proxies to the model API on port 8000.
+For the built frontend/API together on port 8000 use `npm start` instead.
+`npm run dev -- --port 8001` changes the API port and proxy together.
 
-```sh
-npm run build
-cd ..
-source .venv/bin/activate
-bash startup.sh
-```
+Frontend-only commands inside this folder remain `npm ci`, `npm run dev`,
+`npm test` and `npm run build`; that separate dev command requires an API already
+running. `API_PROXY_TARGET` can configure its target.
 
-## Files
+`src/main.tsx` defines routes; `Simulator.tsx`/`ScenarioPanel.tsx` implement the
+local flow; `Dashboard.tsx`, `MapExplorer.tsx` and `CountryAnalysis.tsx` provide the
+unconfigured dashboard; `WorldMap.tsx` handles interaction and outlines. Old
+unimported comparison/explorer/report pages and CountryPreview are preserved in
+`test_junk/legacy/frontend/`, outside TypeScript's source/build tree.
 
-- `src/pages/Dashboard.tsx`: shared country selection and dashboard sections.
-- `src/pages/MapExplorer.tsx`: map filters, indicator values, and the selected country summary.
-- `src/components/RiskAssessment.tsx`: model status and unavailable score state.
-- `src/components/WorldMap.tsx`: country outlines and map interaction.
-- `src/components/CountryPreview.tsx`: selected economic indicator and history.
-- `src/hooks/useData.ts`: API queries.
-- `src/services/`: requests, labels, and map helpers.
-
-The production app opens at `http://127.0.0.1:8000`. FastAPI serves `frontend/dist` and the API together, including refreshed country/report links. API requests and CSV downloads are relative to the page origin; no `VITE_API_BASE_URL` or separate frontend host is needed. Country outlines are bundled locally; their source is documented in `public/maps/README.md`.
+API requests are same-origin and world outlines are bundled locally. See
+[map source details](public/maps/README.md) and
+[the root command guide](../docs/REPOSITORY_LAYOUT.md).

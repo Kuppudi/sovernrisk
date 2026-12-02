@@ -1,0 +1,44 @@
+# Local application tooling
+
+Run commands from the repository root, not this directory:
+
+```powershell
+npm run setup
+npm run prepare
+npm run train
+npm start
+```
+
+Setup installs Python dependencies into `backend/.venv`, installs the frontend and
+builds it. Preparation downloads the real numerical inputs, default-history labels,
+reviewed citation PDFs and historical report corpus. Training fits both models and
+exits. Startup builds and serves the prepared app at <http://127.0.0.1:8000> without
+downloading datasets or retraining. Prepared checkouts only need `npm start`.
+
+`npm run dev` runs Vite at <http://127.0.0.1:5173> and the API on port 8000 with
+source reload. `npm run check` runs the local runner, frontend, backend and ML checks.
+`npm run package` creates `app/dist/app-service.zip`; it does not deploy.
+
+| Location | Purpose |
+| --- | --- |
+| `local.mjs` | Cross-platform npm command coordinator |
+| `paths.py` | Shared local paths and old saved-path compatibility |
+| `scripts/` | Preparation, migration, training/serve launcher and packaging modules |
+| `data/` | Ignored numerical inputs, historical corpus, citation index, reports and scenario records |
+| `deploy/frontend_predictions.json` | Existing reviewed Windows prediction JSON; preserved during setup/training |
+| `infrastructure/azure/` | Existing Azure deployment guidance and optional ML job definition |
+| `dist/` | Ignored generated release ZIPs |
+| `tests/` | Command-runner checks |
+
+Model binaries and evaluation outputs remain under `ml/artifacts/`. `local-run.json`
+and `text-run.json` now prefer repository-relative paths. Setup converts this
+checkout's old `data/` paths and preserves original manifests under
+`test_junk/local-artifacts/`. It does not rewrite downloaded data or trusted hashes.
+Conflicting old/new inputs stop setup with an explanation instead of overwriting.
+
+The root Python manifests, lockfile, Alembic configuration and `startup.sh` are
+active build/runtime files. Keep them at the root. Do not import or serve anything
+from `test_junk`; that directory is excluded from active builds and deployment.
+
+See [the layout guide](../docs/REPOSITORY_LAYOUT.md) and
+[the Copilot runbook](../.github/COPILOT_LOCAL_SETUP.md).

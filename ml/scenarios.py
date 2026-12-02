@@ -22,7 +22,7 @@ from backend.app.schemas.prediction_bundle import PredictionBundle
 from backend.app.schemas.scenarios import (
     POLICY_VERSION, PRESETS, CountryScenarioProfile, ScenarioFeature, ScenarioRequest, ScenarioResult,
 )
-from ingestion.indicators import GLOBAL_INDICATORS
+from backend.ingestion.indicators import GLOBAL_INDICATORS
 from ml.features import FEATURES, MAX_FEATURE_AGE, feature_panel
 
 

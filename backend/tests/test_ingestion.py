@@ -8,10 +8,10 @@ import pytest
 from sqlalchemy import func, select
 
 from backend.app.models import Country, DataSnapshot, IngestionRun, Observation
-from ingestion.connectors.world_bank import SourceError, WorldBankClient
-from ingestion.indicators import WORLD_BANK_INDICATORS
-from ingestion.pipelines.world_bank import ingest_world_bank
-from ingestion.validation.records import ValidatedObservation, normalize_iso3
+from backend.ingestion.connectors.world_bank import SourceError, WorldBankClient
+from backend.ingestion.indicators import WORLD_BANK_INDICATORS
+from backend.ingestion.pipelines.world_bank import ingest_world_bank
+from backend.ingestion.validation.records import ValidatedObservation, normalize_iso3
 from backend.tests.conftest import ingest_fixture
 
 
@@ -166,7 +166,7 @@ def test_connector_retries_rate_limit(monkeypatch):
     async def no_wait(_):
         pass
 
-    monkeypatch.setattr("ingestion.connectors.world_bank.asyncio.sleep", no_wait)
+    monkeypatch.setattr("backend.ingestion.connectors.world_bank.asyncio.sleep", no_wait)
 
     def handler(request):
         attempts.append(request)

@@ -11,6 +11,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+from app.paths import manifest_path
 import warnings
 
 import joblib
@@ -136,8 +137,8 @@ def train_text_model(snapshot: Path, workbook: Path, corpus_path: Path, output: 
     digest = hashlib.sha256(artifact.read_bytes()).hexdigest()
     (output / "text_metrics.json").write_text(json.dumps(metadata, indent=2, allow_nan=False) + "\n")
     (output / "text-run.json").write_text(json.dumps({
-        "SCENARIO_TEXT_MODEL_FILE": str(artifact.resolve()), "SCENARIO_TEXT_MODEL_SHA256": digest,
-        "SCENARIO_TEXT_CORPUS_FILE": str(corpus_path.resolve()),
+        "SCENARIO_TEXT_MODEL_FILE": manifest_path(artifact), "SCENARIO_TEXT_MODEL_SHA256": digest,
+        "SCENARIO_TEXT_CORPUS_FILE": manifest_path(corpus_path),
     }, indent=2) + "\n")
     return artifact
 
@@ -194,7 +195,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", required=True, type=Path)
     parser.add_argument("--default-workbook", required=True, type=Path)
-    parser.add_argument("--corpus", type=Path, default=Path("data/scenario-corpus/reports.json"))
+    parser.add_argument("--corpus", type=Path, default=Path("app/data/scenario-corpus/reports.json"))
     parser.add_argument("--output", type=Path, default=Path("ml/artifacts/local-simulator"))
     args = parser.parse_args()
     print(train_text_model(args.snapshot, args.default_workbook, args.corpus, args.output))

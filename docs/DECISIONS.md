@@ -1,5 +1,17 @@
 # Architecture decisions
 
+## 2026-12-01 · Clean layout and root npm commands
+
+Active source is grouped under frontend/backend/.github/docs/app/ml. Ingestion
+moved into backend, orchestration and local data into app, and tested notebooks
+into ml. Inactive pages, placeholders and old local tooling are preserved under
+`test_junk`, excluded from imports/builds/releases. Necessary root manifests remain.
+Use `npm run setup`, `npm run prepare`, `npm run train`, then `npm start`;
+`npm run dev` supports live reload. Existing data/model/bundle bytes are preserved,
+with path-manifest backups and explicit migration-conflict errors. Model semantics,
+reviewed deployment predictions and manual Azure release boundaries are unchanged.
+See `docs/REPOSITORY_LAYOUT.md` for the movement inventory and commands.
+
 ## 2026-12-01 · Key-based Azure access over private endpoints
 
 The user clarified that Azure services are accessed with access keys/connection
@@ -87,7 +99,7 @@ when unsupported. Labels describe model estimates, not guaranteed default/safety
 
 The user cannot use GitHub Releases and explicitly requested putting the local
 prediction JSON in the repository. Allow exactly
-`deploy/frontend_predictions.json` as the reviewed generated-result exception.
+`app/deploy/frontend_predictions.json` as the reviewed generated-result exception.
 Use the Windows-generated file; do not substitute a different machine's output.
 Automatically validate and package this path, while retaining the explicit
 `--predictions-file` override for local packaging. Keep other generated data,
@@ -198,7 +210,7 @@ failure. No Azure resources are provisioned by the implementation.
 
 ## 2026-11-10 · World Bank data engineering notebook
 
-After approving a section-by-section plan, the user authorized a World Bank-only `notebooks/data_extract.ipynb` for learning data engineering before ML and RAG. Keep readable Python/pandas logic visible in cells and reuse the existing official connector, validators, hashing, and transactional storage. Notebook extras are development dependencies, not App Service dependencies; backend CI installs them to exercise the notebook tests.
+After approving a section-by-section plan, the user authorized a World Bank-only `ml/notebooks/data_extract.ipynb` for learning data engineering before ML and RAG. Keep readable Python/pandas logic visible in cells and reuse the existing official connector, validators, hashing, and transactional storage. Notebook extras are development dependencies, not App Service dependencies; backend CI installs them to exercise the notebook tests.
 
 Default execution writes versioned raw/Bronze, cleaned/Silver, and country-year/Gold files without reading a database URL. A scope-specific checkpoint advances only after successful publication. Overlapping refreshes replace recent values, including explicit null revisions; preserve earlier immutable versions and archive lineage. Incremental history combines retrieval vintages and does not establish knowledge at the historical prediction date.
 
@@ -256,7 +268,7 @@ Favor descriptive names, direct loops, and functions with one task. Split downlo
 
 The user clarified that the main purpose is sovereign lending/repayment-risk analysis for development-finance institutions, other lenders, and insurers. Use the app name SovereignRisk AI and main headline Sovereign Credit Risk. Remove marketing copy and instructional paragraphs from the first page. Default to ML risk assessment, with a separate Indicators view. An economic growth or inflation value must never color a risk map or populate the risk score card. Until validated models exist, show a dash and a concise Not trained/Unavailable state. Keep detailed limitations in an expandable section; do not relabel downgrade probability as repayment probability.
 
-The user authorized GitHub delivery feature by feature: frontend first, then backend foundation, then ingestion/integration. Each feature gets its own branch, local validation, push, CI verification, and main merge before the next starts. Do not publish all local work as one oversized change. Paid Azure provisioning remains unauthorized.
+The user authorized GitHub delivery feature by feature: frontend first, then backend foundation, then backend/ingestion/integration. Each feature gets its own branch, local validation, push, CI verification, and main merge before the next starts. Do not publish all local work as one oversized change. Paid Azure provisioning remains unauthorized.
 
 ## 2026-11-10 · One App Service for React and FastAPI
 

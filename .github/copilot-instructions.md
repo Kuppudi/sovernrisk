@@ -11,6 +11,18 @@ preparation, both local model training stages, simulator verification and a fina
 read-only Azure resource/gap report. Do not run setup automatically for unrelated
 tasks or treat that assessment as authorization to change or deploy Azure resources.
 
+## Current layout and local commands
+
+Keep only `frontend`, `backend`, `.github`, `docs`, `app`, `ml`, and `test_junk` as
+visible top-level directories. Git metadata and necessary root manifests remain.
+Use root commands `npm run setup`, `npm run prepare`, `npm run train`, `npm start`;
+`npm run dev` enables Vite/API reload and `npm run check` verifies the whole change.
+Python lives in `backend/.venv`; ingestion is `backend.ingestion`; orchestration is
+`app.scripts`; local data is `app/data`; tested notebooks are `ml/notebooks`.
+Archive only inactive files under `test_junk`; do not import or package them.
+Preserve prior models/data and the reviewed `app/deploy/frontend_predictions.json`.
+See `docs/REPOSITORY_LAYOUT.md` before changing paths or saved-run configuration.
+
 ## Product and current implementation
 
 - Goal: help users understand a country's economic fundamentals and, after
@@ -53,7 +65,7 @@ tasks or treat that assessment as authorization to change or deploy Azure resour
   not a clean attribution to text. Use training-time vocabulary only, date-aware
   report selection, trusted artifact hashes and matching snapshot/corpus versions.
 
-- Start with `notebooks/default_training.ipynb` and `ml/default_training.py`.
+- Start with `ml/notebooks/default_training.ipynb` and `ml/default_training.py`.
   The notebook calls the shared offline training pipeline. It has no saved
   outputs. Install optional dependencies with `python -m pip install -e '.[ml]'`.
   See `ml/README.md` for Windows commands and required input files.
@@ -65,7 +77,7 @@ tasks or treat that assessment as authorization to change or deploy Azure resour
   reviewed Windows prediction JSON without a Blob upload; key-based private
   storage access is the current cloud integration direction. The user explicitly
   authorized committing the Windows prediction JSON at
-  `deploy/frontend_predictions.json`. This is the single exception to generated
+  `app/deploy/frontend_predictions.json`. This is the single exception to generated
   result exclusion. The package builder validates and automatically includes
   that file. The app discovers it with no Blob access or extra setting. Keep
   datasets, label downloads, metrics, model binaries and credentials excluded.
@@ -99,7 +111,7 @@ tasks or treat that assessment as authorization to change or deploy Azure resour
   and negative stocks are excluded. This target has country-level scope.
   Loan repayment and rating downgrades require their own outcomes and labels.
 - Inputs are immutable WDI snapshots and the official label workbook. The
-  nine-feature schema is `ingestion.indicators.GLOBAL_INDICATORS`. Total GDP is
+  nine-feature schema is `backend.ingestion.indicators.GLOBAL_INDICATORS`. Total GDP is
   a tenth display indicator outside that research schema. Retain nulls and
   require at least four observed research features per eligible row.
 - The research model uses Y-2 annual features for an end-of-Y-1 forecast of Y. This is

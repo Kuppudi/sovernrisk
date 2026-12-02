@@ -3,7 +3,7 @@
 For the current laptop-to-hosted-frontend workflow, follow
 [local training and result delivery](../docs/LOCAL_TRAINING.md). `ml.run_training`
 downloads inputs and trains on the laptop. Copy the reviewed Windows JSON to
-`deploy/frontend_predictions.json`, commit and push it, then manually deploy
+`app/deploy/frontend_predictions.json`, commit and push it, then manually deploy
 the new commit. Azure ML compute and Blob upload access are unnecessary for
 that path. Other generated files remain excluded from Git.
 
@@ -13,20 +13,20 @@ debt in default becomes positive in the following calendar year among
 issuers with explicit zero debt in default the prior year.
 
 After the global import in [data imports](../docs/DATA_IMPORTS.md), find the
-archive at `data/raw/<ingestion-run-id>.json`. Download the 2026 workbook from
+archive at `app/data/raw/<ingestion-run-id>.json`. Download the 2026 workbook from
 the [Bank of Canada release](https://www.bankofcanada.ca/2026/10/staff-analytical-paper-2026-48/).
 Install the ML dependencies with `python -m pip install -e '.[ml]'`.
 
 ```sh
 python -m ml.default_training \
-  --snapshot data/raw/RUN_ID.json \
-  --default-workbook data/raw/global-default/BoC-BoE-Database-2026.xlsx \
+  --snapshot app/data/raw/RUN_ID.json \
+  --default-workbook app/data/raw/global-default/BoC-BoE-Database-2026.xlsx \
   --output ml/artifacts/default-onset
 ```
 
 Replace `RUN_ID` with the ID printed by the import command.
 
-The same pipeline runs from [the training notebook](../notebooks/default_training.ipynb).
+The same pipeline runs from [the training notebook](notebooks/default_training.ipynb).
 The experiment uses revised historical WDI values and an assumed reporting lag.
 The metrics and test predictions are retrospective. The API keeps both
 production models unavailable pending historical-vintage validation.
@@ -41,10 +41,10 @@ the training module itself reads files and needs no database or Docker.
 Supply an existing exported snapshot and the official workbook locally.
 
 ```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev,ml]"
-.\.venv\Scripts\python.exe -m pytest -q ml/tests
-.\.venv\Scripts\python.exe -m ml.default_training `
+py -3.13 -m venv backend/.venv
+.\backend\.venv\Scripts\python.exe -m pip install -e ".[dev,ml]"
+.\backend\.venv\Scripts\python.exe -m pytest -q ml/tests
+.\backend\.venv\Scripts\python.exe -m ml.default_training `
   --snapshot "C:\vega-inputs\wdi-snapshot.json" `
   --default-workbook "C:\vega-inputs\BoC-BoE-Database-2026.xlsx" `
   --output "ml/artifacts/default-onset"
@@ -95,7 +95,7 @@ countries are marked. Calibration, historical-vintage validity and country-level
 validation remain incomplete. `metrics.json` describes the pre-refit historical
 experiment, not an independent test of `latest_research_model.joblib`.
 
-Only copy the new Windows `frontend_predictions.json` into `deploy/`, then
+Only copy the new Windows `frontend_predictions.json` into `app/deploy/`, then
 commit/push and manually deploy. The repository's existing historical bundle
 is not replaced by verification runs on another computer. For alternative 2025
 sources and definition checks, see [data source accuracy](../docs/DATA_SOURCES_2025.md).

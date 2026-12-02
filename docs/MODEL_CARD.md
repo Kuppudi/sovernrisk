@@ -64,7 +64,7 @@ model estimates; they are not validated credit-risk classifications or promises
 of safety/default. Schema-1 historical bundles remain supported.
 
 An offline sovereign default-onset experiment is implemented in
-`ml/default_training.py` and `notebooks/default_training.ipynb`. It is
+`ml/default_training.py` and `ml/notebooks/default_training.ipynb`. It is
 retrospective research. Production validation and live forecasting remain
 incomplete. The optional Blob results adapter can serve held-out historical probabilities, explicitly
 marked as research with their outcome/feature years. It serves JSON outputs,

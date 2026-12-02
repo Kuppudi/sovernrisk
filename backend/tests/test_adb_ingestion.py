@@ -15,16 +15,16 @@ from backend.app.models import (
     IngestionRun,
     Observation,
 )
-from ingestion.connectors.adb import (
+from backend.ingestion.connectors.adb import (
     AdbClient,
     ECONOMY_CODES,
     SERIES,
     make_indicator,
     read_country_codes,
 )
-from ingestion.connectors.adb_rows import parse_rows
-from ingestion.connectors.http import SourceError, SourceHTTP
-from ingestion.pipelines.additional_sources import ingest_source
+from backend.ingestion.connectors.adb_rows import parse_rows
+from backend.ingestion.connectors.http import SourceError, SourceHTTP
+from backend.ingestion.pipelines.additional_sources import ingest_source
 
 FIELDS = [
     "DATAFLOW",
@@ -246,8 +246,8 @@ def test_source_http_paces_consecutive_requests(monkeypatch):
     async def track_sleep(delay):
         delays.append(delay)
 
-    monkeypatch.setattr("ingestion.connectors.http.time.monotonic", lambda: 100)
-    monkeypatch.setattr("ingestion.connectors.http.asyncio.sleep", track_sleep)
+    monkeypatch.setattr("backend.ingestion.connectors.http.time.monotonic", lambda: 100)
+    monkeypatch.setattr("backend.ingestion.connectors.http.asyncio.sleep", track_sleep)
 
     async def run():
         async with httpx.AsyncClient(
