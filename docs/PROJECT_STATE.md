@@ -1,5 +1,11 @@
 # Project state · 2026-12-01
 
+`.github/COPILOT_LOCAL_SETUP.md` is the executable handoff for Copilot in Windows
+VS Code: prepare inputs/reports, train both local models, verify the simulator,
+then perform read-only Azure discovery and report resource/access/code gaps.
+It does not authorize cloud changes or deployment; execution results are recorded
+locally under ignored `data/scenario-verification/`.
+
 Windows setup now has a numbered walkthrough covering source checkout, dependencies,
 dataset/label preparation, citation PDFs, historical corpus, both training steps
 and later restarts. `scripts.prepare_scenario_inputs` adds the previously missing

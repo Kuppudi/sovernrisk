@@ -5,6 +5,12 @@ Read this file, `docs/PROJECT_STATE.md`, `docs/DECISIONS.md`,
 before changing the project. The latest decisions below supersede older
 PostgreSQL, Docker, dashboard-tab and automatic-merge instructions.
 
+For an explicitly requested Windows setup and Azure readiness assessment, execute
+[`COPILOT_LOCAL_SETUP.md`](COPILOT_LOCAL_SETUP.md). It covers input/report
+preparation, both local model training stages, simulator verification and a final
+read-only Azure resource/gap report. Do not run setup automatically for unrelated
+tasks or treat that assessment as authorization to change or deploy Azure resources.
+
 ## Product and current implementation
 
 - Goal: help users understand a country's economic fundamentals and, after
