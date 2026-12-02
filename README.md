@@ -4,6 +4,11 @@ For Windows-trained prediction results, follow [the copy/commit/push instruction
 The reviewed JSON at `deploy/frontend_predictions.json` is included automatically
 in the App Service package; deployment remains manual.
 
+To prepare and run the local policy-shock simulator on Windows, follow the
+[numbered setup guide](docs/use-cases/use-case-1-local-demo.md#prepare-a-fresh-checkout-windows-powershell).
+It covers numerical-data downloads, report corpus collection, both model training
+steps and starting the minimal frontend. Prepared data/models are not in Git.
+
 A local-first sovereign credit-risk application for lending and insurance analysis, built with React/TypeScript, FastAPI, and PostgreSQL. The first page highlights ML risk assessment; trained models remain unavailable. Official World Bank observations retain their provenance and revisions. **No credit ratings, model scores, repayment probabilities, or downgrade probabilities are fabricated.**
 
 This repository root is the platform root, without a redundant wrapper directory. Read [project state](docs/PROJECT_STATE.md), [decisions](docs/DECISIONS.md), and [Copilot context](.github/copilot-instructions.md) before continuing.

@@ -1,5 +1,11 @@
 # Project state · 2026-12-01
 
+Windows setup now has a numbered walkthrough covering source checkout, dependencies,
+dataset/label preparation, citation PDFs, historical corpus, both training steps
+and later restarts. `scripts.prepare_scenario_inputs` adds the previously missing
+download-only preparation step using the shared official-source downloader. It
+stages and validates files before publishing and preserves existing inputs.
+
 ## Latest work · Runnable minimal local simulator and text-enhanced research model
 
 The local simulator now has a map, three preset controls, baseline/stressed/delta,

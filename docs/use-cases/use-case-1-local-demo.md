@@ -89,44 +89,124 @@ corpus or frontend build changes.
 
 ## Prepare a fresh checkout (Windows PowerShell)
 
-Keep existing work and select the feature branch before these steps. Supply the
-real WDI archive and official label workbook privately; they are not in Git.
+Run every command below from the repository root in VS Code's **PowerShell**
+terminal. Git contains the scripts, not the downloaded data or trained models.
+Python 3.13 and a supported Node.js version (22.12+ or 24 LTS) must be installed.
+
+### 1. Pull the latest main
+
+Preserve any uncommitted work first. Check `git remote -v`: use the remote that
+points to `Kuppudi/sovernrisk`, not the older `Kuppudi/sovernriskAI` repository.
+The commands below assume that remote is `origin`:
 
 ```powershell
-py -3.13 -m venv .venv
+git status --short
+git switch main
+git pull --ff-only origin main
+```
+
+### 2. Install dependencies and build the frontend
+
+Create `.venv` only if you do not already have the project's environment:
+
+```powershell
+if (!(Test-Path .venv)) { py -3.13 -m venv .venv }
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock -e ".[dev,scenario]"
 npm --prefix frontend ci
 npm --prefix frontend run build
 ```
 
-Prepare country citations from the reviewed public source manifest:
+### 3. Prepare the numerical dataset and default-history labels
+
+If you already have the exact WDI snapshot and official workbook from your Windows
+training run, keep them and use their actual paths in step 6. Otherwise:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.prepare_scenario_inputs --start-year 1990 --end-year 2025
+```
+
+This downloads World Bank numerical inputs and the official BoC–BoE workbook,
+validates their formats and records hashes. It does not train a model. Expected files:
+
+| File | Meaning |
+| --- | --- |
+| `data/raw/local-simulator/wdi-snapshot.json` | Country/year numerical indicators, source metadata and dataset version |
+| `data/raw/local-simulator/BoC-BoE-Database-2026.xlsx` | Historical default records used to construct supervised labels |
+| `data/raw/local-simulator/inputs.json` | File paths, date scope and integrity hashes |
+
+The command reuses a complete matching pair. It does not overwrite a different
+dataset or an incomplete existing pair; use a different `--output` directory if
+you deliberately want another version. If reusing old files, a dashboard-only
+2015–2025 snapshot cannot supply the historical training split.
+
+### 4. Prepare current country reports for citations
+
+This downloads the reviewed India, Kenya and Pakistan PDFs and extracts text with
+PDF page numbers. It creates `data/scenario-evidence/index.json` and cached PDFs.
 
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.prepare_scenario_evidence --sources docs/use-cases/scenario-evidence-sources.json
 ```
 
-Collect report text explicitly (this downloads public data; ordinary scoring has
-no outbound network calls). It reuses cached text and checkpoints progress:
+### 5. Collect the historical report corpus for the second model
+
+**Corpus** means a collection of documents used as a dataset. Here it is official
+World Bank country reports stored as readable text with country, document date,
+disclosure date, source URL and hash. The text-enhanced model learns word patterns
+from this historical collection. The recent PDFs in step 4 instead supply the
+summary's extractive page citations; they are not sufficient to train the model.
 
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.collect_scenario_corpus --start-year 1990 --query "macro poverty outlook" --query "economic update" --query "country economic memorandum" --query "economic monitor" --query "public expenditure review"
 ```
 
-Train the two separate local research artifacts and start the app:
+Expected file: `data/scenario-corpus/reports.json`. The collector shows progress,
+reuses cached text and checkpoints. This is the most download-intensive step;
+keep the terminal open until it prints the final saved-report count. Ordinary
+scenario scoring makes no outbound requests. Counts can differ from the prepared
+Mac corpus because the public catalog changes.
+
+### 6. Train both models and start the app
+
+Use the paths from step 3, or replace them with your existing verified files:
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.run_local_simulator --train --train-text --snapshot "C:\vega-inputs\wdi-snapshot.json" --default-workbook "C:\vega-inputs\BoC-BoE-Database-2026.xlsx"
+.\.venv\Scripts\python.exe -m scripts.run_local_simulator --train --train-text --snapshot "data/raw/local-simulator/wdi-snapshot.json" --default-workbook "data/raw/local-simulator/BoC-BoE-Database-2026.xlsx"
 ```
 
-For subsequent starts, omit training:
+The command trains a separate local structured model, then the experimental
+numerical + text model, writes configuration manifests and starts the API/frontend.
+It does not replace the committed Windows prediction JSON. Outputs include:
+
+| Folder/file | Meaning |
+| --- | --- |
+| `ml/artifacts/local-simulator/latest_research_model.joblib` | Fitted structured model |
+| `ml/artifacts/local-simulator/text_enhanced_model.joblib` | Fitted numerical + report-text model |
+| `ml/artifacts/local-simulator/metrics.json` and `text_metrics.json` | Evaluation and coverage results |
+| `ml/artifacts/local-simulator/local-run.json` and `text-run.json` | Matching paths and trusted artifact hashes for subsequent starts |
+
+Open [the local simulator](http://127.0.0.1:8000/simulator?country=IND), select a
+country, choose a shock and click **Run scenario**. The summary should show both
+models and dated country evidence. Keep the server terminal open; Ctrl+C stops it.
+
+### 7. Start again later without downloading or training
 
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.run_local_simulator
 ```
 
-On macOS/Linux replace `.\.venv\Scripts\python.exe` with `.venv/bin/python`.
-The installed scikit-learn version must match any reused artifact. The launcher
-can use a different local `--port` or separately prepared `--output` directory.
+Keep the data/corpus/model files at their configured paths. Retraining is needed
+when changing inputs, corpus or model definitions—not on every application start.
+These files live only on the computer where you prepared them; `git pull` does
+not transfer this Mac's prepared models to Windows. Train on Windows using the
+steps above rather than copying a manifest containing Mac filesystem paths.
+
+On macOS/Linux replace `.\.venv\Scripts\python.exe` with `.venv/bin/python`. The
+scikit-learn version must match reused artifacts. Use `--port 8001` if port 8000
+is occupied. If a download fails, resolve provider/network access before training;
+do not replace missing data with fabricated values. If text training reports
+insufficient outcome classes, retain that failure and inspect corpus/label coverage.
+No Azure resources, Docker, database server or paid model service are required.
 
 ## API and audit behavior
 
