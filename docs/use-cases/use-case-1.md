@@ -9,11 +9,13 @@ actual training counts, measured limitations and startup commands. Broader servi
 descriptions below include future capabilities; they are not production status claims.
 
 ## 1) Summary
-This use case turns your current dashboard into an early-warning decision tool. Instead of only showing the latest country metrics, it lets a user ask: "If inflation rises, growth slows, or financing conditions worsen, how does sovereign default-onset risk change?" The user selects a country, applies one or more predefined stress shocks, and gets a baseline-versus-stressed comparison.
+This use case turns your current dashboard into an early-warning decision tool. Instead of only showing the latest country metrics, it lets a user ask: "If inflation rises, growth slows, or financing conditions worsen, how does the country's debt risk change?" The user selects a country, applies one or more predefined stress shocks, and gets a baseline-versus-stressed comparison.
+
+What "default onset risk" means in plain language: it is the estimated chance that a country moves from not being in sovereign debt default to entering default in a future year. It does not mean the country is currently in default, and it is not a guaranteed outcome. It is a warning signal to help teams prepare earlier.
 
 Why this matters: debt stress usually builds over time, but policy teams often react late because they only see static snapshots. This workflow helps teams test plausible downside scenarios earlier, document assumptions, and communicate risk changes with evidence. The output is designed for practical use in memos and review meetings, not as a black-box prediction.
 
-In simple terms: we combine your existing country data, current ML workflow, and citation-backed context to show how risk might move under realistic stress scenarios.
+In simple terms: we combine your existing country data, current ML workflow, and citation-backed context to show how debt default risk might move under realistic stress scenarios.
 
 Debt relevance: Very high. This use case directly supports sovereign debt vulnerability monitoring and policy stress testing.
 
@@ -30,6 +32,11 @@ Debt relevance: Very high. This use case directly supports sovereign debt vulner
 
 ## 4) Core issue this solves
 Decision makers do not have a consistent and evidence-grounded way to answer: "If macro conditions deteriorate, what likely happens to sovereign debt risk in this country?"
+
+Decision boundary in practical terms:
+- This tool supports lending and policy discussions by surfacing early warning signals.
+- It can inform whether teams should proceed, defer, phase, or monitor projects/lending exposure more closely.
+- It does not make final lending approvals; those remain human and committee decisions.
 
 ## 5) How SovereignRisk AI simplifies the issue
 - Converts many indicators into one guided scenario workflow.
@@ -56,6 +63,7 @@ Decision makers do not have a consistent and evidence-grounded way to answer: "I
 6. System logs scenario inputs/outputs for reproducibility and governance.
 
 ## 7) How users will use this application
+No portfolio upload is required for this use case.
 
 1. Open the existing map/dashboard and select a country.
 2. Switch to a new "Scenario" panel for that country.
