@@ -1,13 +1,21 @@
 # VEGA Azure implementation handoff
 
+Scope update, December 2, 2026: the user selected Blob/ADLS + Cosmos DB with **no
+PostgreSQL application runtime** and asked Copilot on Windows to implement it.
+Execute the current
+[implementation runbook](../.github/COPILOT_BLOB_COSMOS_MIGRATION.md) after the
+[local baseline](../.github/COPILOT_LOCAL_SETUP.md). This supersedes earlier
+assessment-only scope and SQL-retention guidance. The current code has not yet
+been migrated by this documentation update. Do not delete the PostgreSQL resource,
+copy its data, create cloud namespaces or deploy automatically.
+
 Access-method update, December 1, 2026: the user uses service access keys/connection
 strings and private endpoints, without data-plane role assignments. This
 supersedes older Azure Identity/RBAC plans. Reuse existing server-side credentials
 and private network paths; do not request role assignments or change deployment
-authentication. The current Copilot execution scope is local setup followed by a
-read-only Azure assessment in
-[`.github/COPILOT_LOCAL_SETUP.md`](../.github/COPILOT_LOCAL_SETUP.md), not the broader
-migration described below. The existing Blob prediction adapter uses Azure
+authentication. Copilot's current code-migration scope is defined by the December 2
+runbook linked above; the older phases below provide background. The existing
+Blob prediction adapter uses Azure
 Identity and needs explicit key-authentication support; this document does not
 implement it.
 

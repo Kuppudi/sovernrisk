@@ -1,5 +1,18 @@
 # Architecture decisions
 
+## 2026-12-02 · Blob/Cosmos-only runtime migration through Windows Copilot
+
+The user rejected PostgreSQL for the app and selected updating the Copilot runbook
+for implementation on Windows. Blob/ADLS stores versioned files; Cosmos DB stores
+queryable application data/metadata and run indexes. Existing keys/private endpoints
+remain the access method. Replace active SQL sessions/routes/health/ingestion,
+report/scenario persistence, runtime dependencies, fixtures and CI rather than only
+changing connection strings. Preserve offline training and the explicit local demo.
+Do not introduce SQLite or a silent SQL fallback. Verify existing container schemas
+and ownership, preserve old resources/data, and separate live write scope and manual
+deployment from repository changes. The updated runbooks are implementation
+instructions; this documentation change does not claim the migration is complete.
+
 ## 2026-12-02 · Explicit cleanup for Windows local leftovers
 
 Git delivery moves tracked source but leaves ignored/untracked environments,

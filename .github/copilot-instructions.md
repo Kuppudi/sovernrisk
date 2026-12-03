@@ -5,11 +5,24 @@ Read this file, `docs/PROJECT_STATE.md`, `docs/DECISIONS.md`,
 before changing the project. The latest decisions below supersede older
 PostgreSQL, Docker, dashboard-tab and automatic-merge instructions.
 
-For an explicitly requested Windows setup and Azure readiness assessment, execute
-[`COPILOT_LOCAL_SETUP.md`](COPILOT_LOCAL_SETUP.md). It covers input/report
-preparation, both local model training stages, simulator verification and a final
-read-only Azure resource/gap report. Do not run setup automatically for unrelated
-tasks or treat that assessment as authorization to change or deploy Azure resources.
+For the requested Windows setup and Blob/Cosmos migration, execute
+[`COPILOT_LOCAL_SETUP.md`](COPILOT_LOCAL_SETUP.md), then its mandatory
+[`COPILOT_BLOB_COSMOS_MIGRATION.md`](COPILOT_BLOB_COSMOS_MIGRATION.md) phases. They
+cover local preparation/verification, actual storage-code migration and an Azure
+cutover report. Do not run setup for unrelated tasks or deploy automatically.
+
+## Selected storage target · December 2, 2026
+
+The user explicitly wants **Blob Storage/ADLS + Cosmos DB, without PostgreSQL**.
+Implement that migration through the Windows Copilot runbook; editing this
+guidance does not itself migrate the current SQL code. Replace active SQL-backed
+API/health/report/ingestion/history paths, dependencies, tests and CI. Do not add
+SQLite as a replacement or leave SQL as a runtime fallback. Preserve offline file
+training/the explicit frozen-data demo, existing data/models, and API contracts.
+Current SQL and ML-package exclusions below describe the legacy implementation,
+not constraints preventing the required storage/inference packaging changes.
+Use existing keys/private endpoints. Resource creation/deletion, data copying and
+deployment are not implied by code migration; leave the PostgreSQL resource intact.
 
 ## Current layout and local commands
 

@@ -62,13 +62,16 @@ at `app/deploy/frontend_predictions.json`.
 ## Documentation
 
 - [Repository layout, migration and commands](docs/REPOSITORY_LAYOUT.md)
-- [Copilot: execute setup, then assess Azure](.github/COPILOT_LOCAL_SETUP.md)
+- [Copilot: local setup, then implement Blob/Cosmos migration](.github/COPILOT_LOCAL_SETUP.md)
+- [Blob/Cosmos migration implementation phases](.github/COPILOT_BLOB_COSMOS_MIGRATION.md)
 - [Local simulator, data and model details](docs/use-cases/use-case-1-local-demo.md)
 - [Model card](docs/MODEL_CARD.md) and [current project state](docs/PROJECT_STATE.md)
 - [Azure inventory](.github/AZURE_SERVICES.md) and [handoff](docs/AZURE_HANDOFF.md)
 - [Archived-file inventory](test_junk/README.md)
 
-The Azure data-access direction uses service keys/connection strings and private
+The selected durable-storage target is Blob/ADLS + Cosmos DB, without PostgreSQL.
+The Windows Copilot runbook now instructs the code migration; it is not implemented
+by this documentation update. Azure access uses keys/connection strings and private
 endpoints. The existing identity-based Blob prediction adapter still needs key-auth
 support; the runbook reports that and the remaining packaging/storage/network gaps.
 The current ordinary release excludes local model artifacts/runtime. Cloud changes,

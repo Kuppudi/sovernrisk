@@ -4,6 +4,16 @@ This README records the Azure services known to belong to SovereignRisk AI and w
 role each service currently has. It is intended as an operational inventory, not
 as authorization to change resources or deploy code.
 
+## Selected target · December 2, 2026
+
+The user wants Blob/ADLS + Cosmos DB only for the application's durable storage,
+without PostgreSQL. Existing SQL routes/dependencies described below are migration
+gaps, not the desired architecture. The Windows Copilot
+[implementation runbook](COPILOT_BLOB_COSMOS_MIGRATION.md) now requires actual
+storage-code changes after local setup. This inventory update does not implement
+the migration or establish live connectivity. Leave existing PostgreSQL resources
+and data untouched; resource/data changes and deployment remain separate actions.
+
 ## Current access method · user clarification, December 1, 2026
 
 Azure service data access uses **access keys/connection strings over private

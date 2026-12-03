@@ -1,5 +1,17 @@
 # Project state · 2026-12-02
 
+## Selected next implementation · Blob/Cosmos-only storage
+
+The user explicitly selected no PostgreSQL application runtime and asked for the
+migration to be performed by Copilot on Windows. `.github/COPILOT_LOCAL_SETUP.md`
+now requires implementation phases in `.github/COPILOT_BLOB_COSMOS_MIGRATION.md`
+after the local baseline. The scope covers key-authenticated Blob/Cosmos clients,
+SQL API/health/report/ingestion/history replacement, model hydration, no-SQL
+packaging/dependencies/tests and CI. Existing namespaces must be verified; resource
+changes, data copying and deployment remain separate. This is a documentation
+handoff only: the current code still contains SQL paths until Copilot implements
+and verifies the migration. Existing PostgreSQL resources/data are not deleted.
+
 ## Windows local leftovers · 2026-12-02
 
 `npm run clean` now handles ignored/untracked files left after pulling on Windows,
