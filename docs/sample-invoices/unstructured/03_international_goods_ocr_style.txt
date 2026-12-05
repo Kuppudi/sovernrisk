@@ -1,0 +1,35 @@
+FICTIONAL SAMPLE - NOT FOR PAYMENT
+SIMULATED OCR TEXT (synthetic text, not produced from a scan)
+
+BALTIC PRECISION COMPONENTS GmbH
+42 Muster Industrial Strasse / 20095 Hamburg / Germany
+exports@balticprecision.example
+COMMERCIAL  INVOICE           No BPC-EXP-2026-209
+Date 20/11/2026               Payment due 20/12/2026
+PO: PO-AM-2026-056            Ccy: EUR       NET 30
+
+Buyer / Bill-to : Atlas Manufacturing Inc.
+810 Example Industrial Drive, Newark NJ 07102 USA
+Ship-to : same address - Receiving Dock 2
+Origin Germany  ->  Destination USA    Shipment BPC-SEA-209
+
+BR-6204 sealed ball bearing model 6204
+  120 ea     18.50 EUR/ea      2 220,00
+CP-25 flexible shaft coupling 25 mm
+   80 ea     12.75 EUR/ea      1 020,00
+
+Goods subtotal                           3.240,00 EUR
+Order discount 2%                           -64,80
+Net goods                                3.175,20
+Freight                                    210,00
+Insurance                                   35,00
+Seller tax                                   0,00
+INVOICE TOTAL                            3.420,20 EUR
+Deposit recd 18/11/2026                  -1.000,00
+BALANCE TO PAY                           2.420,20 EUR
+
+4 cartons / gross 86 kg. Est. delivery 10/12/2026.
+DAP Newark receiving dock, Incoterms 2020.
+Import duties and destination taxes excluded; no seller tax modeled.
+Pay by international bank transfer. Reference BPC-EXP-2026-209.
+Bank account details intentionally omitted.

@@ -1,0 +1,27 @@
+FICTIONAL SAMPLE - NOT FOR PAYMENT
+From: Northstar Billing <billing@northstar.example>
+To: Accounts Payable <ap@cedarridge.example>
+Subject: Invoice NSS-2026-1148 / PO-CR-2026-087
+Date: 25 Nov 2026
+
+Hi Accounts Payable,
+
+Here is the bill from Northstar Supply Co., 18 Example Commerce Way,
+Albany, NY 12207, USA, for your equipment order.
+Bill to: Cedar Ridge Analytics LLC, 240 Sample Park Avenue, Suite 400,
+Boston, MA 02110, USA. Same address for IT Receiving.
+Delivered 24 November, packing slip PS-1148.
+
+5 x 14-inch business laptops (LT-14) at $895 each = $4,475.00
+5 x 24-inch IPS monitors (MN-24), $239 each = $1,195.00
+USB-C docks DK-USB: 5 units @ $129 = $645.00
+
+Merchandise: $6,315.00. We applied the agreed 5% discount ($315.75).
+Discounted merchandise is $5,999.25. Illustrative tax at 8% is $479.94;
+it applies only to discounted merchandise. Freight is untaxed: $85.00.
+Invoice total / balance due: USD 6,564.19. No payment received.
+Net 30, due 25 December 2026. Pay by bank transfer, reference NSS-2026-1148.
+Bank account details intentionally omitted in this fictional example.
+
+Thanks,
+Northstar Billing

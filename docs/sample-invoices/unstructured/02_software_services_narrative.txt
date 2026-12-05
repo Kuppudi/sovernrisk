@@ -1,0 +1,20 @@
+FICTIONAL SAMPLE - NOT FOR PAYMENT
+Harbor Cloud Services Ltd. / accounts@harborcloud.example
+71 Sample Technology Road, Austin, TX 78701, USA
+
+Invoice HCS-2026-11032 was issued November 30, 2026 to Cedar Ridge Analytics
+LLC, 240 Sample Park Avenue, Suite 400, Boston, MA 02110, USA, against
+purchase order PO-CR-2026-091. This covers November 1 through November 30,
+2026. Services were delivered electronically, so there is no ship-to address.
+
+For November we billed twenty-five workspace seats at USD 32 per seat-month
+(TEAM-M), giving USD 800.00. Storage (STOR-TB) was 1.5 TB-month at USD 60,
+or USD 90.00. Support (SUP-HR) was three hours at USD 120/hour, USD 360.00.
+The service subtotal is USD 1,250.00. Credit SC-1107 for earlier downtime
+reduces the amount by USD 75.00. No discount, freight, insurance or tax is
+charged in this fictional example. Invoice total and remaining balance are
+USD 1,175.00. Nothing has been paid against this invoice.
+
+Terms are Net 15; payment is due December 15, 2026 via ACH.
+Send remittance advice to accounts@harborcloud.example and quote the invoice
+number. Bank account details intentionally omitted.
