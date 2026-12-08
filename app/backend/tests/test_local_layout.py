@@ -28,12 +28,15 @@ def test_existing_run_moves_without_changing_artifacts_and_remains_restartable(t
     migrate(tmp_path)
     assert (tmp_path / "app/data/raw/snapshot.json").read_bytes() == b"synthetic frozen snapshot"
     assert (tmp_path / "app/data/scenario-corpus/reports.json").read_bytes() == b"synthetic report corpus"
+    output = tmp_path / "app/ml/artifacts/local-simulator"
+    model = output / model.name
+    manifest = output / manifest.name
     assert model.read_bytes() == b"synthetic artifact bytes, not executable"
     updated = json.loads(manifest.read_text())
     assert updated["SCENARIO_SNAPSHOT_FILE"] == "app/data/raw/snapshot.json"
-    assert updated["SCENARIO_MODEL_FILE"] == "ml/artifacts/local-simulator/model.joblib"
+    assert updated["SCENARIO_MODEL_FILE"] == "app/ml/artifacts/local-simulator/model.joblib"
     assert updated["SCENARIO_MODEL_SHA256"] == original["SCENARIO_MODEL_SHA256"]
-    backups = list((tmp_path / "test_junk/local-artifacts/layout-manifests").glob("*local-run.json"))
+    backups = list((tmp_path / "app/test_junk/local-artifacts/layout-manifests").glob("*local-run.json"))
     assert len(backups) == 1 and json.loads(backups[0].read_text()) == original
     assert migrate(tmp_path) == []
 
@@ -62,20 +65,23 @@ def test_git_move_leftovers_are_archived_without_becoming_importable_source(tmp_
     old.write_bytes(b"synthetic obsolete cache")
     migrate(tmp_path)
     assert not (tmp_path / "scripts").exists()
-    assert (tmp_path / "test_junk/generated/legacy-scripts/__pycache__/old.pyc").read_bytes() == b"synthetic obsolete cache"
+    assert (tmp_path / "app/test_junk/generated/legacy-scripts/__pycache__/old.pyc").read_bytes() == b"synthetic obsolete cache"
 
 
 def test_windows_pull_leftovers_are_preserved_and_only_requested_folders_remain(tmp_path):
-    allowed = {"frontend", "backend", ".github", "docs", "app", "ml", "test_junk"}
+    allowed = {".github", "docs", "app"}
     for name in allowed | {".venv", ".deployvenv", ".pytest_cache", "dist", "ingestion", "scripts", "sovereign_risk_platform.egg-info"}:
         (tmp_path / name).mkdir()
+    old_archive = tmp_path / "test_junk/old-notes.txt"
+    old_archive.parent.mkdir()
+    old_archive.write_text("archived notes")
     old = tmp_path / "data/raw/old.json"
     old.parent.mkdir(parents=True)
     old.write_bytes(b"synthetic older input")
     current = tmp_path / "app/data/raw/current.json"
     current.parent.mkdir(parents=True)
     current.write_bytes(b"synthetic current input")
-    existing_archive = tmp_path / "test_junk/generated/dist/keep.txt"
+    existing_archive = tmp_path / "app/test_junk/generated/dist/keep.txt"
     existing_archive.parent.mkdir(parents=True)
     existing_archive.write_text("previous archive")
     (tmp_path / "dist/new.txt").write_text("new leftover")
@@ -93,10 +99,11 @@ def test_windows_pull_leftovers_are_preserved_and_only_requested_folders_remain(
     assert {p.name for p in tmp_path.iterdir() if p.is_dir()} == allowed
     assert (tmp_path / "app/data/raw/old.json").read_bytes() == b"synthetic older input"
     assert current.read_bytes() == b"synthetic current input"
+    assert (tmp_path / "app/test_junk/generated/legacy-test_junk/old-notes.txt").read_text() == "archived notes"
     assert existing_archive.read_text() == "previous archive"
-    assert (tmp_path / "test_junk/generated/dist.2/new.txt").read_text() == "new leftover"
+    assert (tmp_path / "app/test_junk/generated/dist.2/new.txt").read_text() == "new leftover"
     for name in exports:
-        assert (tmp_path / "test_junk/local-artifacts/root-exports" / name).read_bytes() == b"synthetic export"
+        assert (tmp_path / "app/test_junk/local-artifacts/root-exports" / name).read_bytes() == b"synthetic export"
     assert reviewed.read_bytes() == b"reviewed deployment file must stay unchanged"
     with closing(sqlite3.connect(tmp_path / "app/data/databases/sovereign_risk.db")) as database:
         assert database.execute("SELECT value FROM preserved").fetchone() == ("synthetic record",)
@@ -111,7 +118,7 @@ def test_identical_duplicate_inputs_are_archived_instead_of_overwritten(tmp_path
     migrate(tmp_path)
     assert not (tmp_path / "data").exists()
     assert (tmp_path / "app/data/raw/snapshot.json").read_bytes() == b"same frozen snapshot"
-    assert (tmp_path / "test_junk/local-data/duplicate-inputs/data/raw/snapshot.json").read_bytes() == b"same frozen snapshot"
+    assert (tmp_path / "app/test_junk/local-data/duplicate-inputs/data/raw/snapshot.json").read_bytes() == b"same frozen snapshot"
 
 
 def test_active_deploy_environment_blocks_cleanup_before_any_move(tmp_path, monkeypatch):

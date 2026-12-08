@@ -3,7 +3,7 @@
 ## Azure ML Studio first workflow (no local files)
 
 If you want to run training entirely in Azure ML Studio and avoid local workstation
-files, open `ml/notebooks/azureml_default_training.ipynb` in the Azure ML notebook UI.
+files, open `app/ml/notebooks/azureml_default_training.ipynb` in the Azure ML notebook UI.
 That notebook will:
 
 1. Install project ML dependencies in the AML kernel.
@@ -11,14 +11,14 @@ That notebook will:
 3. Build a training snapshot JSON in notebook storage.
 4. Download the BoC-BoE 2026 default workbook from the official release URL.
 5. Run `ml.default_training` and save `metrics.json`, `research_model.joblib`, and
-	`historical_test_predictions.csv` under `ml/artifacts/default-onset-azureml/`.
+	`historical_test_predictions.csv` under `app/ml/artifacts/default-onset-azureml/`.
 
 This path runs fully on AML compute and does not require local source data files.
 
 Open `data_extract.ipynb` in VS Code, Jupyter, or an existing Azure Machine Learning notebook environment. Use Python 3.12+; Python 3.13 matches CI and App Service. Verify the selected kernel version because existing Azure ML kernels can be older. Keep the repository available to the kernel. From the repository root, install into your selected Python environment:
 
 ```sh
-python -m pip install -r requirements.lock -r ml/notebooks/requirements.txt
+python -m pip install -r app/requirements.lock -r app/ml/notebooks/requirements.txt
 ```
 
 Select that environment as the notebook kernel, restart it, and run the cells in order. For a standalone Jupyter browser interface you can additionally install `jupyterlab`; VS Code and Azure ML already provide a notebook interface. No Docker or additional Azure service is required by the file pipeline.
@@ -54,7 +54,7 @@ Existing snapshot storage and run auditing make database inserts atomic and repe
 Install the notebook extras before running its isolated fixture tests:
 
 ```sh
-python -m pytest -q backend/tests/test_world_bank_notebook.py
+python -m pytest -q app/backend/tests/test_world_bank_notebook.py
 ```
 
 Tests run code cells with explicitly synthetic API responses, isolated files, and a disposable test database. Normal backend-only environments skip these tests if notebook extras are absent. Committed notebook execution counts and outputs must remain empty.

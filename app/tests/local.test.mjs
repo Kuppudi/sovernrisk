@@ -19,9 +19,9 @@ test('failed commands reject rather than allowing the next setup step to succeed
 })
 
 test('active old environments explain deactivation before any setup or cleanup', () => {
-  for (const directory of ['.venv', '.deployvenv']) {
+  for (const directory of ['.venv', '.deployvenv', 'backend/.venv']) {
     assert.throws(() => requireInactiveLegacyEnvironment(path.join(root, directory)), /deactivate/)
   }
-  assert.doesNotThrow(() => requireInactiveLegacyEnvironment(path.join(root, 'backend/.venv')))
+  assert.doesNotThrow(() => requireInactiveLegacyEnvironment(path.join(root, 'app/backend/.venv')))
   assert.doesNotThrow(() => requireInactiveLegacyEnvironment(''))
 })

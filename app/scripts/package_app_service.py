@@ -5,6 +5,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+SOURCE_ROOT = PROJECT_ROOT / "app"
 
 # An explicit list keeps credentials, local data, and node_modules out of the ZIP.
 APP_FOLDERS = ("backend/app", "backend/alembic", "backend/ingestion", "frontend/dist")
@@ -12,9 +13,7 @@ APP_FILES = (
     "backend/__init__.py",
     "requirements.txt",
     "requirements.lock",
-    "pyproject.toml",
     "alembic.ini",
-    "startup.sh",
 )
 BUNDLED_PREDICTIONS_PATH = "backend/app/data/frontend_predictions.json"
 REPOSITORY_PREDICTIONS_PATH = "app/deploy/frontend_predictions.json"
@@ -25,8 +24,8 @@ def prediction_payload(path: Path) -> bytes:
     # path is used from the training environment, where app dependencies exist.
     import sys
 
-    if str(PROJECT_ROOT) not in sys.path:
-        sys.path.insert(0, str(PROJECT_ROOT))
+    if str(SOURCE_ROOT) not in sys.path:
+        sys.path.insert(0, str(SOURCE_ROOT))
     from backend.app.schemas.prediction_bundle import PredictionBundle
 
     with path.open("rb") as stream:
@@ -39,6 +38,7 @@ def prediction_payload(path: Path) -> bytes:
 
 
 def create_package(project: Path, output: Path, predictions_file: Path | None = None) -> None:
+    source = project / "app"
     if predictions_file is None:
         if (project / "app/deploy/frontend_prediction.json").exists():
             raise ValueError(
@@ -51,26 +51,29 @@ def create_package(project: Path, output: Path, predictions_file: Path | None = 
             predictions_file = candidate
     results = prediction_payload(predictions_file) if predictions_file is not None else None
     for folder in APP_FOLDERS:
-        if output.resolve().is_relative_to((project / folder).resolve()):
+        if output.resolve().is_relative_to((source / folder).resolve()):
             raise ValueError(
                 "Put the ZIP outside the application folders, for example app/dist/app-service.zip."
             )
     required = ("frontend/dist/index.html", "frontend/dist/maps/world-countries.json")
     for name in (*APP_FILES, *required):
-        if not (project / name).is_file():
+        if not (source / name).is_file():
             raise ValueError(
-                f"Required file missing: {name}. Build the frontend first."
+                f"Required file missing: app/{name}. Build the frontend first."
             )
 
-    files = [project / name for name in APP_FILES]
+    files = [source / name for name in APP_FILES]
+    startup = project / "startup.sh"
+    if not startup.is_file():
+        raise ValueError("Required file missing: startup.sh")
     for folder in APP_FOLDERS:
-        directory = project / folder
+        directory = source / folder
         if not directory.is_dir():
             raise ValueError(f"Required folder missing: {folder}")
         for path in sorted(directory.rglob("*")):
             if not path.is_file():
                 continue
-            relative = path.relative_to(project)
+            relative = path.relative_to(source)
             if relative.as_posix() == BUNDLED_PREDICTIONS_PATH:
                 continue  # Only the validated, allowlisted result source is packaged.
             if "__pycache__" in relative.parts or any(
@@ -84,16 +87,18 @@ def create_package(project: Path, output: Path, predictions_file: Path | None = 
     if not any(path.parent.name == "assets" and path.suffix == ".js" for path in files):
         raise ValueError("Frontend JavaScript missing. Run npm run build first.")
 
-    for path in files:
-        if path.is_symlink() or not path.resolve().is_relative_to(project.resolve()):
+    for path in [*files, startup]:
+        base = project if path == startup else source
+        if path.is_symlink() or not path.resolve().is_relative_to(base.resolve()):
             raise ValueError(
                 f"Deployment files must stay inside the project: {path.relative_to(project)}"
             )
 
     output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(output, "w", compression=ZIP_DEFLATED) as archive:
+        archive.write(startup, arcname="startup.sh")
         for path in files:
-            archive.write(path, arcname=path.relative_to(project).as_posix())
+            archive.write(path, arcname=path.relative_to(source).as_posix())
         if results is not None:
             archive.writestr(BUNDLED_PREDICTIONS_PATH, results)
 

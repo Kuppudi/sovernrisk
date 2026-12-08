@@ -47,7 +47,7 @@ def plan_data_moves(source: Path, target: Path) -> list[tuple[Path, Path, bool]]
 
 
 def require_inactive_environment(root: Path) -> None:
-    legacy = {os.path.normcase(str((root / name).resolve())) for name in (".venv", ".deployvenv")}
+    legacy = {os.path.normcase(str((root / name).resolve())) for name in (".venv", ".deployvenv", "backend/.venv")}
     for value in (os.environ.get("VIRTUAL_ENV", ""), sys.prefix):
         if value and os.path.normcase(str(Path(value).resolve())) in legacy:
             raise ValueError("An old root virtual environment is active. Run deactivate in PowerShell, stop local apps/notebook kernels, then retry npm run clean or npm run setup.")
@@ -66,7 +66,11 @@ def migrate(root: Path = ROOT, *, archive_environment: bool = False) -> list[str
     moved = []
     if archive_environment:
         require_inactive_environment(root)
-    data_plan = plan_data_moves(root / "data", root / "app/data")
+    old_locations = ("data", "ml/artifacts")
+    data_plan = [
+        move for directory in old_locations
+        for move in plan_data_moves(root / directory, root / "app" / directory)
+    ]
     databases = [p for p in root.iterdir() if p.is_file() and p.suffix.lower() in {".db", ".sqlite", ".sqlite3"}]
     database_plan = []
     for source in databases:
@@ -82,32 +86,34 @@ def migrate(root: Path = ROOT, *, archive_environment: bool = False) -> list[str
         else:
             database_plan.append((source, target, False))
     locations = {
-        "dist": "test_junk/generated/dist",
-        "build": "test_junk/generated/build",
-        ".pytest_cache": "test_junk/generated/pytest-cache",
-        ".ruff_cache": "test_junk/generated/ruff-cache",
-        "sovereign_risk_platform.egg-info": "test_junk/generated/sovereign_risk_platform.egg-info",
+        "dist": "app/test_junk/generated/dist",
+        "build": "app/test_junk/generated/build",
+        ".pytest_cache": "app/test_junk/generated/pytest-cache",
+        ".ruff_cache": "app/test_junk/generated/ruff-cache",
+        "sovereign_risk_platform.egg-info": "app/test_junk/generated/sovereign_risk_platform.egg-info",
     }
     # Git moves tracked source, but old __pycache__ and notebook checkpoints can
     # leave the former directories behind on a Windows checkout after pulling.
-    for directory in ("scripts", "ingestion", "deploy", "notebooks", "infrastructure", "reports"):
-        locations[directory] = f"test_junk/generated/legacy-{directory}"
+    for directory in ("scripts", "ingestion", "deploy", "notebooks", "infrastructure", "reports", "test_junk"):
+        locations[directory] = f"app/test_junk/generated/legacy-{directory}"
     if archive_environment:
-        locations[".venv"] = "test_junk/local-environments/root-venv"
-        locations[".deployvenv"] = "test_junk/local-environments/deploy-venv"
+        locations[".venv"] = "app/test_junk/local-environments/root-venv"
+        locations[".deployvenv"] = "app/test_junk/local-environments/deploy-venv"
+        locations["backend/.venv"] = "app/test_junk/local-environments/backend-venv"
     for source, target, duplicate in [*data_plan, *database_plan]:
         if duplicate:
-            archive = unique_archive(root / "test_junk/local-data/duplicate-inputs" / source.relative_to(root))
+            archive = unique_archive(root / "app/test_junk/local-data/duplicate-inputs" / source.relative_to(root))
             move_preserving(source, archive)
             moved.append(f"Preserved duplicate {source.relative_to(root)} -> {archive.relative_to(root)}")
         else:
             move_preserving(source, target)
             moved.append(f"{source.relative_to(root)} -> {target.relative_to(root)}")
-    old_data = root / "data"
-    if old_data.is_dir():
-        for directory in sorted((p for p in old_data.rglob("*") if p.is_dir()), key=lambda p: len(p.parts), reverse=True):
-            directory.rmdir()
-        old_data.rmdir()
+    for previous in old_locations:
+        old_data = root / previous
+        if old_data.is_dir():
+            for directory in sorted((p for p in old_data.rglob("*") if p.is_dir()), key=lambda p: len(p.parts), reverse=True):
+                directory.rmdir()
+            old_data.rmdir()
     for old, new in locations.items():
         if (root / old).exists():
             target = unique_archive(root / new)
@@ -115,17 +121,17 @@ def migrate(root: Path = ROOT, *, archive_environment: bool = False) -> list[str
             moved.append(f"{old} -> {target.relative_to(root)}")
     exports = {p for pattern in ("frontend_prediction*.json", "reports-from-*.txt", "wbgpoc-cosmosdb_*") for p in root.glob(pattern) if p.is_file()}
     for source in sorted(exports):
-        target = unique_archive(root / "test_junk/local-artifacts/root-exports" / source.name)
+        target = unique_archive(root / "app/test_junk/local-artifacts/root-exports" / source.name)
         move_preserving(source, target)
         moved.append(f"{source.name} -> {target.relative_to(root)} (deployment predictions unchanged)")
     data = root / "app/data"
     if data.exists():
         for source in data.iterdir():
             if source.name in {"dev-tools", "local-postgres-runtime", "postgres-local", "postgres-local.log"} or source.suffix in {".png", ".jpg"}:
-                move_preserving(source, unique_archive(root / "test_junk/local-data" / source.name))
+                move_preserving(source, unique_archive(root / "app/test_junk/local-data" / source.name))
                 moved.append(f"Archived local leftover: {source.name}")
     for filename in ("local-run.json", "text-run.json"):
-        path = root / "ml/artifacts/local-simulator" / filename
+        path = root / "app/ml/artifacts/local-simulator" / filename
         if not path.is_file():
             continue
         configuration = json.loads(path.read_text(encoding="utf-8"))
@@ -135,7 +141,7 @@ def migrate(root: Path = ROOT, *, archive_environment: bool = False) -> list[str
                 updated[key] = manifest_path(resolve_run_path(value, root), root)
         if updated != configuration:
             stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%f")
-            backup = root / "test_junk/local-artifacts/layout-manifests" / f"{stamp}-{filename}"
+            backup = root / "app/test_junk/local-artifacts/layout-manifests" / f"{stamp}-{filename}"
             backup.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(path, backup)
             temporary = path.with_suffix(".tmp")
@@ -152,11 +158,7 @@ def main():
     try:
         for result in migrate(archive_environment=args.archive_environment):
             print(result)
-        remaining = sorted(p.name for p in ROOT.iterdir() if p.is_dir() and p.name not in {"frontend", "backend", ".github", "docs", "app", "ml", "test_junk", ".git"})
-        if remaining:
-            print("Unrecognized root folders preserved for review: " + ", ".join(remaining))
-        else:
-            print("Local layout ready: only the seven project folders and Git metadata remain.")
+        print("Local data layout is ready.")
     except (ValueError, OSError) as error:
         parser.exit(1, f"{error}\n")
 

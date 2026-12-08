@@ -10,7 +10,7 @@ def test_migrations_upgrade_downgrade_and_match_models(tmp_path, monkeypatch):
     url = f"sqlite:///{tmp_path / 'migration.db'}"
     monkeypatch.setenv("DATABASE_URL", url)
     get_settings.cache_clear()
-    config = Config("alembic.ini")
+    config = Config("app/alembic.ini")
     try:
         command.upgrade(config, "head")
         engine = create_engine(url)

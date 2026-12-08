@@ -10,7 +10,7 @@ From the repository root in PowerShell, after updating main:
 
 ```powershell
 New-Item -ItemType Directory -Force deploy | Out-Null
-Copy-Item -LiteralPath "ml/artifacts/default-onset/frontend_predictions.json" -Destination "app/deploy/frontend_predictions.json"
+Copy-Item -LiteralPath "app/ml/artifacts/default-onset/frontend_predictions.json" -Destination "app/deploy/frontend_predictions.json"
 git add -- app/deploy/frontend_predictions.json
 git diff --cached --stat -- app/deploy/frontend_predictions.json
 git commit -m "Update research predictions from Windows training" -- app/deploy/frontend_predictions.json

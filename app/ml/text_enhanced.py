@@ -196,7 +196,7 @@ def main():
     parser.add_argument("--snapshot", required=True, type=Path)
     parser.add_argument("--default-workbook", required=True, type=Path)
     parser.add_argument("--corpus", type=Path, default=Path("app/data/scenario-corpus/reports.json"))
-    parser.add_argument("--output", type=Path, default=Path("ml/artifacts/local-simulator"))
+    parser.add_argument("--output", type=Path, default=Path("app/ml/artifacts/local-simulator"))
     args = parser.parse_args()
     print(train_text_model(args.snapshot, args.default_workbook, args.corpus, args.output))
 

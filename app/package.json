@@ -1,0 +1,20 @@
+{
+  "name": "sovereign-risk-local",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "setup": "node local.mjs setup",
+    "clean": "node local.mjs clean",
+    "prepare": "node local.mjs prepare",
+    "train": "node local.mjs train",
+    "start": "node local.mjs start",
+    "dev": "node local.mjs dev",
+    "build": "node local.mjs build",
+    "check": "node local.mjs check",
+    "test": "node local.mjs check",
+    "package": "node local.mjs package",
+    "help": "node local.mjs help"
+  }
+}

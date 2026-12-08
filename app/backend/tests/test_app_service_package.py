@@ -24,7 +24,7 @@ from app.scripts.package_app_service import (
 @pytest.fixture
 def project(tmp_path):
     for folder in APP_FOLDERS:
-        (tmp_path / folder).mkdir(parents=True)
+        (tmp_path / "app" / folder).mkdir(parents=True)
     files = [
         *APP_FILES,
         "backend/app/main.py",
@@ -33,9 +33,10 @@ def project(tmp_path):
         "frontend/dist/maps/world-countries.json",
     ]
     for name in files:
-        path = tmp_path / name
+        path = tmp_path / "app" / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("Synthetic packaging fixture")
+    (tmp_path / "startup.sh").write_text("Synthetic startup fixture")
     return tmp_path
 
 
@@ -43,10 +44,10 @@ def test_package_contains_the_whole_app_but_not_local_secrets(project):
     for name in [
         ".env",
         "app/data/raw/download.json",
-        "frontend/node_modules/example/index.js",
-        "backend/app/__pycache__/main.pyc",
-        "backend/app/.env",
-        BUNDLED_PREDICTIONS_PATH,
+        "app/frontend/node_modules/example/index.js",
+        "app/backend/app/__pycache__/main.pyc",
+        "app/backend/app/.env",
+        "app/" + BUNDLED_PREDICTIONS_PATH,
     ]:
         path = project / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -130,21 +131,21 @@ def test_invalid_prediction_file_preserves_previous_release(project):
     ],
 )
 def test_incomplete_frontend_build_cannot_be_packaged(project, missing):
-    (project / missing).unlink()
+    (project / "app" / missing).unlink()
     with pytest.raises(ValueError):
         create_package(project, project / "dist" / "app-service.zip")
 
 
 def test_package_cannot_include_itself(project):
     with pytest.raises(ValueError):
-        create_package(project, project / "frontend" / "dist" / "app-service.zip")
+        create_package(project, project / "app" / "frontend" / "dist" / "app-service.zip")
 
 
 def test_package_rejects_symlinked_source_files(project, tmp_path_factory):
     external_file = tmp_path_factory.mktemp("outside-project") / "secret.txt"
     external_file.write_text("Synthetic secret fixture")
-    (project / "requirements.txt").unlink()
-    (project / "requirements.txt").symlink_to(external_file)
+    (project / "app/requirements.txt").unlink()
+    (project / "app/requirements.txt").symlink_to(external_file)
     with pytest.raises(ValueError):
         create_package(project, project / "dist" / "app-service.zip")
 
@@ -158,7 +159,7 @@ def test_startup_explains_a_missing_frontend_build(tmp_path):
 
 
 @pytest.mark.skipif(
-    not (PROJECT_ROOT / "frontend/dist/index.html").exists(),
+    not (PROJECT_ROOT / "app/frontend/dist/index.html").exists(),
     reason="Run npm run build first; the App Service CI job does this.",
 )
 @pytest.mark.parametrize("include_predictions", [False, True])
@@ -207,12 +208,12 @@ with TestClient(server.app) as client:
     environment = {
         **os.environ,
         "PYTHONPATH": str(unpacked),
-        "FRONTEND_DIR": str(unpacked / "frontend/dist"),
         "DATABASE_URL": f"sqlite:///{tmp_path / 'synthetic-package.db'}",
         "PREDICTIONS_BLOB_URL": "",
         "PREDICTIONS_FILE": "",
         "EXPECT_PREDICTIONS": "yes" if include_predictions else "no",
     }
+    environment.pop("FRONTEND_DIR", None)
     engine = create_engine(environment["DATABASE_URL"])
     Base.metadata.create_all(engine)
     engine.dispose()

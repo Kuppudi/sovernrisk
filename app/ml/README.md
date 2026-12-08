@@ -1,7 +1,7 @@
 # Sovereign default-onset ML starter
 
 For the current laptop-to-hosted-frontend workflow, follow
-[local training and result delivery](../docs/LOCAL_TRAINING.md). `ml.run_training`
+[local training and result delivery](../../docs/LOCAL_TRAINING.md). `ml.run_training`
 downloads inputs and trains on the laptop. Copy the reviewed Windows JSON to
 `app/deploy/frontend_predictions.json`, commit and push it, then manually deploy
 the new commit. Azure ML compute and Blob upload access are unnecessary for
@@ -12,7 +12,7 @@ The default-onset experiment uses a global World Bank WDI snapshot and the
 debt in default becomes positive in the following calendar year among
 issuers with explicit zero debt in default the prior year.
 
-After the global import in [data imports](../docs/DATA_IMPORTS.md), find the
+After the global import in [data imports](../../docs/DATA_IMPORTS.md), find the
 archive at `app/data/raw/<ingestion-run-id>.json`. Download the 2026 workbook from
 the [Bank of Canada release](https://www.bankofcanada.ca/2026/10/staff-analytical-paper-2026-48/).
 Install the ML dependencies with `python -m pip install -e '.[ml]'`.
@@ -21,7 +21,7 @@ Install the ML dependencies with `python -m pip install -e '.[ml]'`.
 python -m ml.default_training \
   --snapshot app/data/raw/RUN_ID.json \
   --default-workbook app/data/raw/global-default/BoC-BoE-Database-2026.xlsx \
-  --output ml/artifacts/default-onset
+  --output app/ml/artifacts/default-onset
 ```
 
 Replace `RUN_ID` with the ID printed by the import command.
@@ -36,18 +36,18 @@ production models unavailable pending historical-vintage validation.
 Use a snapshot covering 1990–2025 to reproduce the default split dates. A
 2015–2025 dashboard snapshot alone cannot supply the training partition.
 The current importer still uses SQL persistence. Follow
-[the Azure handoff](../docs/AZURE_HANDOFF.md) to port snapshots to Blob;
+[the Azure handoff](../../docs/AZURE_HANDOFF.md) to port snapshots to Blob;
 the training module itself reads files and needs no database or Docker.
 Supply an existing exported snapshot and the official workbook locally.
 
 ```powershell
-py -3.13 -m venv backend/.venv
-.\backend\.venv\Scripts\python.exe -m pip install -e ".[dev,ml]"
-.\backend\.venv\Scripts\python.exe -m pytest -q ml/tests
-.\backend\.venv\Scripts\python.exe -m ml.default_training `
+py -3.13 -m venv app/backend/.venv
+.\app\backend\.venv\Scripts\python.exe -m pip install -e ".[dev,ml]"
+.\app\backend\.venv\Scripts\python.exe -m pytest -q ml/tests
+.\app\backend\.venv\Scripts\python.exe -m ml.default_training `
   --snapshot "C:\vega-inputs\wdi-snapshot.json" `
   --default-workbook "C:\vega-inputs\BoC-BoE-Database-2026.xlsx" `
-  --output "ml/artifacts/default-onset"
+  --output "app/ml/artifacts/default-onset"
 ```
 
 To run the notebook, select a kernel with the same ML dependencies and set
@@ -98,4 +98,4 @@ experiment, not an independent test of `latest_research_model.joblib`.
 Only copy the new Windows `frontend_predictions.json` into `app/deploy/`, then
 commit/push and manually deploy. The repository's existing historical bundle
 is not replaced by verification runs on another computer. For alternative 2025
-sources and definition checks, see [data source accuracy](../docs/DATA_SOURCES_2025.md).
+sources and definition checks, see [data source accuracy](../../docs/DATA_SOURCES_2025.md).

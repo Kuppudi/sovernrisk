@@ -7,15 +7,14 @@ DATA = ROOT / "app" / "data"
 
 
 def resolve_run_path(value: str, root: Path = ROOT) -> Path:
-    """Resolve a local run and recognize only this checkout's old data location."""
+    """Resolve saved paths from before the application folders moved."""
     path = Path(value)
     if not path.is_absolute():
         path = root / path
-    try:
-        relative = path.relative_to(root / "data")
-    except ValueError:
-        return path
-    return root / "app" / "data" / relative
+    for previous in ("data", "ml/artifacts"):
+        if path.is_relative_to(root / previous):
+            return root / "app" / previous / path.relative_to(root / previous)
+    return path
 
 
 def manifest_path(path: Path, root: Path = ROOT) -> str:

@@ -18,7 +18,7 @@ def main():
     parser.add_argument("--start-year", type=int, default=1960)
     parser.add_argument("--snapshot", type=Path)
     parser.add_argument("--default-workbook", type=Path, default=Path("app/data/raw/global-default/BoC-BoE-Database-2026.xlsx"))
-    parser.add_argument("--output", type=Path, default=Path("ml/artifacts/default-onset"))
+    parser.add_argument("--output", type=Path, default=Path("app/ml/artifacts/default-onset"))
     parser.add_argument("--as-of-date", type=date.fromisoformat, default=date.today())
     parser.add_argument("--historical-results", action="store_true", help="Export held-out historical rows instead of latest-data estimates")
     args = parser.parse_args()

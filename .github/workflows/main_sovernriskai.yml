@@ -26,17 +26,17 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          cache-dependency-path: app/frontend/package-lock.json
 
       - name: Build React frontend
-        working-directory: frontend
+        working-directory: app/frontend
         run: |
           npm ci
           npm run build
 
       - name: Install result validation dependencies
         if: hashFiles('app/deploy/frontend_predictions.json') != ''
-        run: python -m pip install -r requirements.lock
+        run: python -m pip install -r app/requirements.lock
 
       - name: Package the frontend, API and committed research results
         run: python -m app.scripts.package_app_service

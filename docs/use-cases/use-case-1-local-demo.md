@@ -72,7 +72,7 @@ The experiment is exploratory, not a production probability model.
 From the repository root:
 
 ```sh
-backend/.venv/bin/python -m app.scripts.run_local_simulator
+app/backend/.venv/bin/python -m app.scripts.run_local_simulator
 ```
 
 Open [the simulator](http://127.0.0.1:8000/simulator?country=IND) or the root URL.
@@ -81,7 +81,7 @@ The local map and profile use the frozen model inputs; they do not require a liv
 World Bank fetch. The original app's live-data routes and SQL-backed health check
 retain their existing behavior. Local model status is checked separately.
 
-The launcher reuses `ml/artifacts/local-simulator/local-run.json` and optional
+The launcher reuses `app/ml/artifacts/local-simulator/local-run.json` and optional
 `text-run.json`, which pin trusted model hashes and matching dataset/corpus files.
 It sets process-local configuration, never overwrites `.env` or the tracked
 Windows JSON, and binds only to `127.0.0.1`. Ctrl+C stops it. Restart after model,
@@ -94,35 +94,35 @@ Python 3.13, and Node 22.12+ or 24 LTS. Preserve existing changes and pull the
 appropriate branch from `Kuppudi/sovernrisk`, then run:
 
 ```powershell
-npm run setup
-npm run prepare
-npm run train
-npm start
+npm --prefix app run setup
+npm --prefix app run prepare
+npm --prefix app run train
+npm --prefix app start
 ```
 
-Setup creates/reuses `backend/.venv`, installs dependencies, builds the frontend,
+Setup creates/reuses `app/backend/.venv`, installs dependencies, builds the frontend,
 and preserves/migrates previous local files. Preparation downloads the numerical
 inputs and BoC-BoE labels to `app/data/raw/local-simulator/`, citation PDFs/index
 to `app/data/scenario-evidence/`, and historical report corpus to
 `app/data/scenario-corpus/reports.json`. A corpus is the dated collection of report
 text used to train the second model; the recent citation PDFs are separate context.
 
-Training evaluates/refits both models under `ml/artifacts/local-simulator/`, writes
+Training evaluates/refits both models under `app/ml/artifacts/local-simulator/`, writes
 `local-run.json` and `text-run.json`, then exits. It does not overwrite
 `app/deploy/frontend_predictions.json`. The launcher can reuse an existing matching
 snapshot configured in the run manifest. Startup builds and serves the prepared
 app without downloading data or retraining. Open
 <http://127.0.0.1:8000/simulator?country=IND> and leave its terminal running.
 
-For later runs use `npm start`, or `npm run dev` for Vite/API source reload.
-Use `npm start -- --port 8001` when needed. `npm run check` runs automated checks;
-`npm run package` prepares a manual-release ZIP without deploying. Neither local
+For later runs use `npm --prefix app start`, or `npm --prefix app run dev` for Vite/API source reload.
+Use `npm --prefix app start -- --port 8001` when needed. `npm --prefix app run check` runs automated checks;
+`npm --prefix app run package` prepares a manual-release ZIP without deploying. Neither local
 flow requires Azure, SQL, Docker or a hosted language model.
 
 For explicit custom training paths:
 
 ```powershell
-npm run train -- --snapshot "app/data/raw/local-simulator/wdi-snapshot.json" --default-workbook "app/data/raw/local-simulator/BoC-BoE-Database-2026.xlsx" --output "ml/artifacts/local-simulator"
+npm --prefix app run train -- --snapshot "app/data/raw/local-simulator/wdi-snapshot.json" --default-workbook "app/data/raw/local-simulator/BoC-BoE-Database-2026.xlsx" --output "app/ml/artifacts/local-simulator"
 ```
 
 Raw inputs and model files are local, ignored artifacts; `git pull` transfers code,

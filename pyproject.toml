@@ -22,11 +22,16 @@ dev = ["pytest>=8.3,<10"]
 scenario = ["pandas>=2.2,<4", "numpy>=2,<3", "scikit-learn>=1.6,<2", "joblib>=1.4,<2", "openpyxl>=3.1,<4"]
 ml = ["pandas>=2.2,<4", "numpy>=2,<3", "scikit-learn>=1.6,<2", "xgboost>=3,<4", "shap>=0.47,<1", "joblib>=1.4,<2", "openpyxl>=3.1,<4"]
 
+[tool.setuptools.package-dir]
+backend = "app/backend"
+ml = "app/ml"
+
 [tool.setuptools.packages.find]
-include = ["backend*", "ml*", "app*"]
+where = ["app", "."]
+include = ["backend", "backend.*", "ml", "ml.*", "app", "app.scripts"]
 namespaces = false
 
 [tool.pytest.ini_options]
-testpaths = ["backend/tests"]
-pythonpath = ["."]
-cache_dir = "backend/.pytest_cache"
+testpaths = ["app/backend/tests"]
+pythonpath = [".", "app"]
+cache_dir = "app/backend/.pytest_cache"

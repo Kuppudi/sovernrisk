@@ -107,7 +107,7 @@ flowchart LR
 - The production default-risk model is unavailable. A local retrospective
   experiment exists, with research artifacts and historical test predictions.
 - The ML starter delivery includes `ml/default_training.py`,
-  `ml/notebooks/default_training.ipynb`, tests and optional ML dependencies.
+  `app/ml/notebooks/default_training.ipynb`, tests and optional ML dependencies.
   Raw datasets, the label workbook and generated research models
   remain outside Git and must be supplied separately.
 - Both `.github/workflows/main_sovernriskai.yml` and
@@ -347,7 +347,7 @@ git clone git@github.com:Kuppudi/sovernrisk.git
 Set-Location .\sovernrisk
 git status --short
 git switch -c feature/azure-blob-cosmos-storage
-git ls-files ml/default_training.py ml/notebooks/default_training.ipynb
+git ls-files ml/default_training.py app/ml/notebooks/default_training.ipynb
 code .
 ```
 
@@ -355,14 +355,14 @@ After the agent has updated the Azure dependencies and the relevant tests,
 Windows-native build/check commands can use the virtual environment directly.
 
 ```powershell
-py -3.13 -m venv backend/.venv
-.\backend\.venv\Scripts\python.exe -m pip install -e ".[dev]"
-.\backend\.venv\Scripts\python.exe -m pytest -q
+py -3.13 -m venv app/backend/.venv
+.\app\backend\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\app\backend\.venv\Scripts\python.exe -m pytest -q
 Push-Location frontend
 npm ci
 npm run build
 Pop-Location
-.\backend\.venv\Scripts\python.exe -m app.scripts.package_app_service
+.\app\backend\.venv\Scripts\python.exe -m app.scripts.package_app_service
 ```
 
 ## Proposed application settings

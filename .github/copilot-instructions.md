@@ -28,14 +28,14 @@ deployment are not implied by code migration; leave the PostgreSQL resource inta
 
 Keep only `frontend`, `backend`, `.github`, `docs`, `app`, `ml`, and `test_junk` as
 visible top-level directories. Git metadata and necessary root manifests remain.
-Use root commands `npm run setup`, `npm run prepare`, `npm run train`, `npm start`;
-`npm run dev` enables Vite/API reload and `npm run check` verifies the whole change.
-After a pull, use `npm run clean` for ignored/untracked Windows leftovers; deactivate
+Use root commands `npm --prefix app run setup`, `npm --prefix app run prepare`, `npm --prefix app run train`, `npm --prefix app start`;
+`npm --prefix app run dev` enables Vite/API reload and `npm --prefix app run check` verifies the whole change.
+After a pull, use `npm --prefix app run clean` for ignored/untracked Windows leftovers; deactivate
 old root environments and stop apps/kernels first. Consolidate only nonconflicting
 inputs, preserve exports separately and never delete database sidecars to bypass a
 migration check. This local cleanup does not install dependencies or retrain models.
-Python lives in `backend/.venv`; ingestion is `backend.ingestion`; orchestration is
-`app.scripts`; local data is `app/data`; tested notebooks are `ml/notebooks`.
+Python lives in `app/backend/.venv`; ingestion is `backend.ingestion`; orchestration is
+`app.scripts`; local data is `app/data`; tested notebooks are `app/ml/notebooks`.
 Archive only inactive files under `test_junk`; do not import or package them.
 Preserve prior models/data and the reviewed `app/deploy/frontend_predictions.json`.
 See `docs/REPOSITORY_LAYOUT.md` before changing paths or saved-run configuration.
@@ -82,7 +82,7 @@ See `docs/REPOSITORY_LAYOUT.md` before changing paths or saved-run configuration
   not a clean attribution to text. Use training-time vocabulary only, date-aware
   report selection, trusted artifact hashes and matching snapshot/corpus versions.
 
-- Start with `ml/notebooks/default_training.ipynb` and `ml/default_training.py`.
+- Start with `app/ml/notebooks/default_training.ipynb` and `ml/default_training.py`.
   The notebook calls the shared offline training pipeline. It has no saved
   outputs. Install optional dependencies with `python -m pip install -e '.[ml]'`.
   See `ml/README.md` for Windows commands and required input files.

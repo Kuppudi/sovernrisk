@@ -59,17 +59,17 @@ switch/discard user work or force a pull. Record the commit used.
 An old Windows checkout can still show `.deployvenv`, `.venv`, `data`, `scripts`,
 `ingestion`, caches and exports after pulling: Git does not move ignored/untracked
 local files. Stop local apps/notebook kernels and run `deactivate` in the terminal
-if a root virtual environment is active. Then `npm run clean` performs just the
+if a root virtual environment is active. Then `npm --prefix app run clean` performs just the
 local migration; it needs no installed app dependencies, downloads or training.
 Preserve exported predictions; cleanup archives them separately from the reviewed
 deployment JSON. Never manually delete a data folder or an SQLite WAL/journal to
 make cleanup pass.
 
 ```powershell
-npm run setup
+npm --prefix app run setup
 ```
 
-This creates/reuses `backend/.venv`, installs locked backend + scenario dependencies,
+This creates/reuses `app/backend/.venv`, installs locked backend + scenario dependencies,
 installs/builds the frontend and migrates older local paths. The old root virtual
 environment is archived only after successful setup. Root `data/` moves to
 `app/data/`; original run manifests are backed up before path conversion. Model,
@@ -80,12 +80,12 @@ resolve a conflict blindly. A root SQLite database moves under `app/data/databas
 with legacy relative URL compatibility; external database paths are unchanged.
 
 Check the new environment, successful dependency check, and
-`frontend/dist/index.html`. No Docker, SQL or Azure service is required.
+`app/frontend/dist/index.html`. No Docker, SQL or Azure service is required.
 
 ## 3. Prepare real inputs and report collections
 
 ```powershell
-npm run prepare
+npm --prefix app run prepare
 ```
 
 This runs the three preparation modules under `app.scripts` sequentially:
@@ -114,7 +114,7 @@ it instead of redownloading. A short dashboard snapshot cannot replace long hist
 ## 4. Train both models, then exit
 
 ```powershell
-npm run train
+npm --prefix app run train
 ```
 
 The structured pipeline evaluates its event-rate/logistic/gradient-boosting
@@ -125,7 +125,7 @@ Train on the local CPU; no language-model download or Azure ML job is involved.
 Retain chronological splits, report availability dates and preprocessing boundaries.
 Do not tune on the test period or invent a higher stressed score.
 
-Verify under `ml/artifacts/local-simulator/`:
+Verify under `app/ml/artifacts/local-simulator/`:
 `latest_research_model.joblib`, matching `frontend_predictions.json`,
 `text_enhanced_model.joblib`, `metrics.json`, `text_metrics.json`,
 `local-run.json` and `text-run.json`. Report model/dependency versions, dataset/corpus
@@ -135,19 +135,19 @@ unless this run demonstrates it. Refit artifacts are not independently validated
 by earlier test metrics. The command must finish without starting a server.
 
 Explicit alternative inputs/output are supported through the underlying launcher,
-for example `npm run train -- --snapshot PATH --default-workbook PATH --output PATH`.
+for example `npm --prefix app run train -- --snapshot PATH --default-workbook PATH --output PATH`.
 Never load untrusted artifacts or replace the reviewed deployment JSON.
 
 ## 5. Start the locally hosted app
 
 ```powershell
-npm start
+npm --prefix app start
 ```
 
 Open <http://127.0.0.1:8000/simulator?country=IND>. Keep its dedicated terminal open.
 Startup builds the frontend and reuses saved models; it does not download data or
-train. If port 8000 is occupied, use `npm start -- --port 8001` and adjust checks.
-Do not kill unrelated processes. For live source reload use `npm run dev` instead;
+train. If port 8000 is occupied, use `npm --prefix app start -- --port 8001` and adjust checks.
+Do not kill unrelated processes. For live source reload use `npm --prefix app run dev` instead;
 that runs Vite on 5173 and the model API on 8000.
 
 ## 6. Run the automated checks
@@ -155,12 +155,12 @@ that runs Vite on 5173 and the model API on 8000.
 In another root terminal:
 
 ```powershell
-npm run check
+npm --prefix app run check
 ```
 
 This checks the command runner, frontend tests/build, and backend/ML tests using
 isolated synthetic fixtures. Optional notebook checks need
-`ml/notebooks/requirements.txt`. Report skipped checks, failures and runtime used.
+`app/ml/notebooks/requirements.txt`. Report skipped checks, failures and runtime used.
 Do not install a database merely to satisfy the legacy SQL-backed `/health` route;
 `/api/scenarios/status` is this local simulator's readiness endpoint.
 
@@ -188,7 +188,7 @@ continue independent migration code/tests without fabricating outputs.
 
 ## 8. Record the restart command
 
-Future sessions only need `npm start` (or `npm run dev` for development). Record any
+Future sessions only need `npm --prefix app start` (or `npm --prefix app run dev` for development). Record any
 nondefault `--port`/`--output` arguments. Leave the working server running for the
 user; Ctrl+C stops it. Do not retrain on every start. Preserve input/model paths
 and restart after artifact changes. Then implement the migration below.
@@ -222,7 +222,7 @@ Azure mode. Preserve the explicit frozen-file demo and offline model training.
 ## 10. Verify the implemented code and Azure reads
 
 After implementing the linked runbook, run the updated root checks and package
-smoke tests without SQL services/libraries. Implement `npm run storage:check` as a
+smoke tests without SQL services/libraries. Implement `npm --prefix app run storage:check` as a
 read-only configuration/DNS/SDK-read diagnostic and document its actual settings.
 Run it only after adding that command. Keep cloud write/publish tests within the
 operator-confirmed app-owned scope described in the migration runbook.

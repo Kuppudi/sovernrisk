@@ -21,9 +21,9 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          cache-dependency-path: app/frontend/package-lock.json
       - name: Build React
-        working-directory: frontend
+        working-directory: app/frontend
         run: |
           npm ci --no-audit --no-fund
           npm run build
@@ -31,10 +31,10 @@ jobs:
         with:
           python-version: '3.13'
           cache: pip
-          cache-dependency-path: requirements.lock
-      - run: python -m pip install -r requirements.lock
+          cache-dependency-path: app/requirements.lock
+      - run: python -m pip install -r app/requirements.lock
       - name: Check shared hosting and packaging
-        run: python -m pytest -q backend/tests/test_frontend.py backend/tests/test_app_service_package.py
+        run: python -m pytest -q app/backend/tests/test_frontend.py app/backend/tests/test_app_service_package.py
       - name: Create one deployment ZIP
         run: python -m app.scripts.package_app_service
       - uses: actions/upload-artifact@v4

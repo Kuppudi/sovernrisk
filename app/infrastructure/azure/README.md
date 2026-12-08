@@ -7,8 +7,8 @@ React and FastAPI run together in one Linux Python App Service. PostgreSQL remai
 From the repository root, with the Python environment active and PostgreSQL configured:
 
 ```sh
-npm --prefix frontend ci
-npm --prefix frontend run build
+npm --prefix app/frontend ci
+npm --prefix app/frontend run build
 python -m pytest -q
 python -m app.scripts.package_app_service
 bash startup.sh
@@ -16,7 +16,7 @@ bash startup.sh
 
 Open `http://127.0.0.1:8000`. Check `/`, `/countries/IND`, `/reports`, `/docs`, `/health`, and `/api/models/status`. The health endpoint requires a reachable, migrated PostgreSQL database. A new empty database shows no imported countries until ingestion runs.
 
-`app/dist/app-service.zip` contains the built frontend and Python source at the correct ZIP root. Do not upload GitHub's Download ZIP or your local virtual environment. Node is needed to build React, not to run the deployed app.
+`app/dist/app-service.zip` contains the built frontend and Python source at the established ZIP paths. Source requirements and Alembic config live under `app/`; the ZIP places both at its root for the existing App Service. Do not upload GitHub's Download ZIP or your local virtual environment. Node is needed to build React, not to run the deployed app.
 
 ## 2. Configure your existing Azure App Service
 

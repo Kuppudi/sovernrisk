@@ -3,7 +3,7 @@
 Run from the repository root after configuring PostgreSQL and applying migrations:
 
 ```sh
-source backend/.venv/bin/activate
+source app/backend/.venv/bin/activate
 python -m backend.ingestion.cli --countries USA IND BRA DEU JPN ZAF --start-year 2015 --end-year 2025
 ```
 

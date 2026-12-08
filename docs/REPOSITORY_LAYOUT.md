@@ -1,22 +1,21 @@
 # Repository layout and local commands
 
-The visible top-level directories are:
+The application source and build files live under `app/`.
 
 ```text
-frontend/    React/Vite source, assets and frontend tests
-backend/     FastAPI, database migrations, ingestion, backend tests and .venv
-.github/     CI/manual release workflows and Copilot instructions
-docs/        Current product, use-case, model and Azure documentation
-app/         Local orchestration, preparation scripts, data and release tooling
-ml/          Training/inference modules, tested notebooks and ignored model artifacts
-test_junk/   Preserved inactive pages, placeholders, old tools and local leftovers
+app/frontend/   React/Vite source, assets and tests
+app/backend/    FastAPI, migrations, ingestion and tests
+app/ml/         Training, inference, notebooks and local model artifacts
+app/test_junk/  Archived code and local leftovers
+docs/           Project and use-case documentation
+.github/        Workflows and Copilot instructions
 ```
 
-Git's `.git/` metadata stays in place. Necessary root files remain: `package.json`
-and its lockfile provide the npm commands; `pyproject.toml`, `setup.cfg` and
-`requirements*` install Python dependencies; `alembic.ini` and `startup.sh` support
-existing database migrations/manual App Service releases. `.env` remains ignored.
-`setup.cfg` puts generated Python package metadata under `backend/.build`.
+The npm manifests, Python requirements and Alembic configuration are under
+`app/`. The root Python build metadata supports `pip install -e .`.
+`startup.sh` stays at the repository root. The App Service packager puts the
+requirements, startup script, migrations and application at their established
+paths inside the ZIP.
 
 ## First setup in VS Code
 
@@ -25,42 +24,42 @@ The current checkout was also verified with its existing Python 3.14 environment
 Use PowerShell on Windows; these npm commands work on macOS/Linux too:
 
 ```powershell
-npm run setup
-npm run prepare
-npm run train
-npm start
+npm --prefix app run setup
+npm --prefix app run prepare
+npm --prefix app run train
+npm --prefix app start
 ```
 
-1. **Setup** creates/reuses `backend/.venv`, installs Python/frontend dependencies
+1. **Setup** creates/reuses `app/backend/.venv`, installs Python/frontend dependencies
    and builds the frontend. It preserves an earlier root virtual environment in
-   `test_junk/local-environments/` only after the new environment/build succeeds.
+   `app/test_junk/local-environments/` only after the new environment/build succeeds.
 2. **Prepare** downloads the 1990–2025 numerical snapshot and default workbook,
    current citation PDFs and historical World Bank report corpus to `app/data/`.
    Network access is required. Downloads and training are separate steps.
 3. **Train** evaluates/refits the structured model and separate numerical + TF-IDF
-   model into `ml/artifacts/local-simulator/`, writes their manifests, then exits.
+   model into `app/ml/artifacts/local-simulator/`, writes their manifests, then exits.
    Saved metrics retain the experimental/calibration limitations.
 4. **Start** builds and serves both frontend/API at <http://127.0.0.1:8000>.
    It reuses the saved models. Ctrl+C stops the app.
 
-An already prepared checkout only needs `npm start`. The startup command never
+An already prepared checkout only needs `npm --prefix app start`. The startup command never
 silently trains or substitutes dummy predictions. Missing models explain which
-preparation/training commands are required. Use `npm start -- --port 8001` if needed.
+preparation/training commands are required. Use `npm --prefix app start -- --port 8001` if needed.
 
 ## Development and verification
 
 ```powershell
-npm run dev
-npm run check
-npm run package
+npm --prefix app run dev
+npm --prefix app run check
+npm --prefix app run package
 ```
 
 Development runs Vite on port 5173 and the configured model API on 8000, with reload.
 Checks use isolated synthetic data for backend/ML tests; optional notebook-specific
-tests need `ml/notebooks/requirements.txt`. Packaging produces
+tests need `app/ml/notebooks/requirements.txt`. Packaging produces
 `app/dist/app-service.zip` and does not deploy. Azure activation remains manual.
 
-Direct Python modules remain available through `backend/.venv`:
+Direct Python modules remain available through `app/backend/.venv`:
 `app.scripts.*`, `backend.ingestion.cli`, and `ml.*`. Archived code is never added
 to Python's path or TypeScript's source tree.
 
@@ -73,28 +72,27 @@ and new folders, stop local apps and notebook kernels, then run in PowerShell:
 ```powershell
 deactivate
 git pull --ff-only
-npm run clean
-npm run setup
+npm --prefix app run clean
+npm --prefix app run setup
 ```
 
 Use `deactivate` only when an old `.venv`/`.deployvenv` is active; the screenshot's
 `(.deployvenv)` prompt indicates it is. Cleanup refuses to move the active old
-environment. It can create `backend/.venv` and run its standard-library migration
+environment. It can create `app/backend/.venv` and run its standard-library migration
 before app dependencies are installed. Use that environment for future VS Code
 Python selection. Archived environments are preservation copies, not portable
 environments to reactivate.
 
-`npm run clean` handles `.deployvenv`, `.venv`, root caches, old source/checkpoint
+`npm --prefix app run clean` handles `.deployvenv`, `.venv`, root caches, old source/checkpoint
 leftovers, build directories and package metadata. Root prediction/report/Cosmos
-export files are preserved in ignored `test_junk/local-artifacts/root-exports`;
+export files are preserved in ignored `app/test_junk/local-artifacts/root-exports`;
 they do not replace `app/deploy/frontend_predictions.json`. Root SQLite files move
 to `app/data/databases`; legacy relative SQLite settings follow the new paths.
 External database URLs/paths remain unchanged. Stop database users first; detected
 WAL/journal sidecars block cleanup until checkpointed. The script does not delete
-database sidecars. Unknown root folders are reported for review rather than moved
-blindly. Necessary root manifests and `.env` remain.
+database sidecars. Cleanup preserves other root folders. Necessary root manifests and `.env` remain.
 
-Setup recognizes the old root `data/` directory and migrates it to `app/data/`.
+Setup migrates the old `data/` and `ml/artifacts/` directories to their matching paths under `app/`.
 It converts saved run paths without changing model, snapshot, corpus or baseline
 prediction bytes, and archives the original manifests. Two conflicting data roots
 are merged only when paths are disjoint or the overlapping files have identical

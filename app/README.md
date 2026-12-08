@@ -1,6 +1,6 @@
 # Local application tooling
 
-Run commands from the repository root, not this directory:
+Run npm commands from this directory. From the repository root, use `npm --prefix app`:
 
 ```powershell
 npm run setup
@@ -43,8 +43,9 @@ are preserved in the archive. Differing overlapping files stop with an explanati
 instead of overwriting. Root SQLite files move into `app/data/databases` with legacy
 relative URL support; root exports and both old environments are preserved separately.
 
-The root Python manifests, lockfile, Alembic configuration and `startup.sh` are
-active build/runtime files. Keep them at the root. Do not import or serve anything
+The npm manifests, Python requirements and Alembic configuration live here.
+The repository-level `pyproject.toml` and `setup.cfg` support editable installs.
+The repository-level `startup.sh` is included at the root of the release ZIP. Do not import or serve anything
 from `test_junk`; that directory is excluded from active builds and deployment.
 
 See [the layout guide](../docs/REPOSITORY_LAYOUT.md) and

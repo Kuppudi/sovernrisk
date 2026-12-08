@@ -8,28 +8,28 @@ production calibration or causal policy effects.
 ## Run locally from VS Code
 
 Open this repository folder. Install Git, Node.js 22.12+ or 24 LTS, and Python 3.13.
-Run these commands in the root terminal (PowerShell on Windows):
+Run these commands from the repository root (PowerShell on Windows):
 
 ```powershell
-npm run setup
-npm run prepare
-npm run train
-npm start
+npm --prefix app run setup
+npm --prefix app run prepare
+npm --prefix app run train
+npm --prefix app start
 ```
 
 Open <http://127.0.0.1:8000/simulator?country=IND>. Keep the terminal open; Ctrl+C
-stops it. On subsequent runs, use **`npm start`**. Existing prepared models are
+stops it. On subsequent runs, use **`npm --prefix app start`**. Existing prepared models are
 reused; datasets are not downloaded and models are not retrained at startup.
 
 If an existing Windows checkout still shows old folders after pulling, stop local
-apps/notebook kernels, run `deactivate` if `.venv` or `.deployvenv` is active, then
-run **`npm run clean`** from the root. Git does not move ignored/untracked local
-files. Cleanup preserves old environments, caches and loose exports in `test_junk`,
+apps/notebook kernels, run `deactivate` if an old Python environment is active, then
+run **`npm --prefix app run clean`** from the root. Git does not move ignored/untracked local
+files. Cleanup preserves old environments, caches and loose exports in `app/test_junk`,
 moves a root SQLite database under `app/data/databases`, and combines nonconflicting
 old/new data folders. It does not download, train or replace reviewed predictions.
-Then use `npm run setup` to install the new environment's dependencies.
+Then use `npm --prefix app run setup` to install the new environment's dependencies.
 
-- `setup`: install Python into `backend/.venv`, install frontend dependencies/build.
+- `setup`: install Python into `app/backend/.venv`, install frontend dependencies/build.
 - `clean`: migrate local leftovers after a pull without downloading or training.
 - `prepare`: obtain numerical inputs, default labels, citation PDFs and report corpus.
 - `train`: evaluate/refit both models locally, save artifacts, then exit.
@@ -38,7 +38,7 @@ Then use `npm run setup` to install the new environment's dependencies.
 - `check`: run orchestration, frontend, backend and ML checks.
 - `package`: create the manual App Service release ZIP; no deployment.
 
-Use `npm start -- --port 8001` to select another port. See `npm run help` for the
+Use `npm --prefix app start -- --port 8001` to select another port. See `npm --prefix app run help` for the
 command list. Downloads/installations need internet; prepared model scoring does
 not require Azure, SQL, Docker or a hosted language model.
 
@@ -46,16 +46,18 @@ not require Azure, SQL, Docker or a hosted language model.
 
 | Folder | Purpose |
 | --- | --- |
-| `frontend` | Minimal React UI: map, simulator, indicators and summary |
-| `backend` | FastAPI, ingestion, database migrations and backend tests |
+| `app/frontend` | Minimal React UI: map, simulator, indicators and summary |
+| `app/backend` | FastAPI, ingestion, database migrations and backend tests |
 | `.github` | Copilot runbook, CI and manually triggered deployment workflows |
 | `docs` | Use cases, model limitations, local setup and Azure plans |
 | `app` | npm orchestration, Python scripts, local data and release tooling |
-| `ml` | Model training/inference, tested notebooks and ignored model artifacts |
-| `test_junk` | Preserved inactive code, placeholders and older local leftovers |
+| `app/ml` | Model training/inference, tested notebooks and ignored model artifacts |
+| `app/test_junk` | Preserved inactive code, placeholders and older local leftovers |
 
-Root manifests and deployment entry files remain because they are actively used.
-Downloaded data lives in `app/data`; trained models live in `ml/artifacts`.
+The npm manifests, Python requirements, and Alembic config live in `app/`.
+Run source migrations from the repository root with `python -m alembic -c app/alembic.ini upgrade head`.
+The Azure release ZIP places its requirements, migrations, and startup script at their existing deployment paths.
+Downloaded data lives in `app/data`; trained models live in `app/ml/artifacts`.
 Neither is committed. The existing reviewed Windows prediction JSON is preserved
 at `app/deploy/frontend_predictions.json`.
 
@@ -67,7 +69,7 @@ at `app/deploy/frontend_predictions.json`.
 - [Local simulator, data and model details](docs/use-cases/use-case-1-local-demo.md)
 - [Model card](docs/MODEL_CARD.md) and [current project state](docs/PROJECT_STATE.md)
 - [Azure inventory](.github/AZURE_SERVICES.md) and [handoff](docs/AZURE_HANDOFF.md)
-- [Archived-file inventory](test_junk/README.md)
+- [Archived-file inventory](app/test_junk/README.md)
 
 The selected durable-storage target is Blob/ADLS + Cosmos DB, without PostgreSQL.
 The Windows Copilot runbook now instructs the code migration; it is not implemented

@@ -1,7 +1,7 @@
 """Publish local training outputs to the application database.
 
 Usage:
-python -m ml.publish_local_predictions --output ml/artifacts/default-onset
+python -m ml.publish_local_predictions --output app/ml/artifacts/default-onset
 """
 
 from __future__ import annotations

@@ -36,14 +36,14 @@ the delivery branch while preserving existing work. After it is merged, use main
 git fetch origin
 git switch main
 git pull --ff-only origin main
-py -3.13 -m venv backend/.venv
-.\backend\.venv\Scripts\python.exe -m pip install -r requirements.lock -e ".[ml]"
+py -3.13 -m venv app/backend/.venv
+.\app\backend\.venv\Scripts\python.exe -m pip install -r app/requirements.lock -e ".[ml]"
 ```
 
 ## 2. Download and train on the laptop
 
 ```powershell
-.\backend\.venv\Scripts\python.exe -m ml.run_training --download-inputs
+.\app\backend\.venv\Scripts\python.exe -m ml.run_training --download-inputs
 ```
 
 This downloads global WDI data from 1960 through the last complete year and the
@@ -52,7 +52,7 @@ run on the laptop CPU. It
 does not submit a cloud job, write SQL or upload results. Allow time for provider
 downloads. The frontend's economic display window remains 2015–2025.
 
-Outputs under ignored `ml/artifacts/default-onset/` include `metrics.json`,
+Outputs under ignored `app/ml/artifacts/default-onset/` include `metrics.json`,
 `research_model.joblib` and `historical_test_predictions.csv` for evaluation,
 plus `latest_research_model.joblib`, `latest_research_metadata.json` and
 `frontend_predictions.json` for latest estimates. Keep source datasets and generated outputs out of
@@ -61,13 +61,13 @@ Git, with the single reviewed JSON copy under `app/deploy/` as the user-approved
 For subsequent runs, reuse the downloaded files:
 
 ```powershell
-.\backend\.venv\Scripts\python.exe -m ml.run_training
+.\app\backend\.venv\Scripts\python.exe -m ml.run_training
 ```
 
 To reuse different existing files:
 
 ```powershell
-.\backend\.venv\Scripts\python.exe -m ml.run_training `
+.\app\backend\.venv\Scripts\python.exe -m ml.run_training `
   --snapshot "C:\vega-inputs\wdi-snapshot.json" `
   --default-workbook "C:\vega-inputs\BoC-BoE-Database-2026.xlsx"
 ```
@@ -75,9 +75,9 @@ To reuse different existing files:
 For the historical held-out export only, rather than latest-data estimates:
 
 ```powershell
-.\backend\.venv\Scripts\python.exe -m ml.prediction_bundle export `
+.\app\backend\.venv\Scripts\python.exe -m ml.prediction_bundle export `
   --snapshot "app/data/raw/global-wdi-1960-2025.json" `
-  --output "ml/artifacts/default-onset"
+  --output "app/ml/artifacts/default-onset"
 ```
 
 Latest bundles use schema 2 and contain one row per catalog country, with score
@@ -106,7 +106,7 @@ Use the file generated on the Windows laptop. From that repository's root:
 git switch main
 git pull --ff-only origin main
 New-Item -ItemType Directory -Force deploy | Out-Null
-Copy-Item -LiteralPath "ml/artifacts/default-onset/frontend_predictions.json" -Destination "app/deploy/frontend_predictions.json"
+Copy-Item -LiteralPath "app/ml/artifacts/default-onset/frontend_predictions.json" -Destination "app/deploy/frontend_predictions.json"
 git add -- app/deploy/frontend_predictions.json
 git diff --cached --stat -- app/deploy/frontend_predictions.json
 git commit -m "Update research predictions from Windows training" -- app/deploy/frontend_predictions.json
@@ -115,7 +115,7 @@ git push origin main
 
 If the source file is missing, complete the local training/export step first.
 If Git reports nothing to commit, that JSON is already up to date. Do not force
-add `ml/artifacts/` or download folders. The allowed tracked file is
+add `app/ml/artifacts/` or download folders. The allowed tracked file is
 `app/deploy/frontend_predictions.json`; its contents follow repository visibility.
 
 After CI passes, open Actions → **Build and deploy Python app to Azure Web App -
@@ -139,8 +139,8 @@ Push-Location frontend
 npm ci
 npm run build
 Pop-Location
-.\backend\.venv\Scripts\python.exe -m app.scripts.package_app_service `
-  --predictions-file "ml/artifacts/default-onset/frontend_predictions.json"
+.\app\backend\.venv\Scripts\python.exe -m app.scripts.package_app_service `
+  --predictions-file "app/ml/artifacts/default-onset/frontend_predictions.json"
 ```
 
 This creates `dist/app-service.zip` with results at
@@ -224,8 +224,8 @@ the current JSON bundle. Model binaries are not uploaded by this command.
 
 ```powershell
 $predictionBlobUrl = "https://sovernriskaiv1.blob.core.windows.net/$predictionContainer/predictions/current.json"
-.\backend\.venv\Scripts\python.exe -m ml.prediction_bundle publish `
-  --file "ml/artifacts/default-onset/frontend_predictions.json" `
+.\app\backend\.venv\Scripts\python.exe -m ml.prediction_bundle publish `
+  --file "app/ml/artifacts/default-onset/frontend_predictions.json" `
   --blob-url $predictionBlobUrl
 ```
 
@@ -249,7 +249,7 @@ npm ci
 npm test
 npm run build
 Pop-Location
-.\backend\.venv\Scripts\python.exe -m app.scripts.package_app_service
+.\app\backend\.venv\Scripts\python.exe -m app.scripts.package_app_service
 ```
 
 After confirming managed-identity access and publishing a valid bundle, configure

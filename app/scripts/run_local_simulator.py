@@ -30,7 +30,7 @@ def write_manifest(output: Path, snapshot: Path) -> Path:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "ml/artifacts/local-simulator")
+    parser.add_argument("--output", type=Path, default=ROOT / "app/ml/artifacts/local-simulator")
     parser.add_argument("--train", action="store_true", help="Explicitly train a separate local research run")
     parser.add_argument("--train-text", action="store_true", help="Explicitly train the separate report-text research model")
     parser.add_argument("--corpus", type=Path, default=ROOT / "app/data/scenario-corpus/reports.json")
@@ -45,8 +45,8 @@ def main():
     args = parser.parse_args()
     if args.no_serve and not (args.train or args.train_text):
         parser.error("--no-serve requires --train or --train-text")
-    if not args.no_serve and not (ROOT / "frontend/dist/index.html").is_file():
-        parser.error("Build the frontend first: npm --prefix frontend run build")
+    if not args.no_serve and not (ROOT / "app/frontend/dist/index.html").is_file():
+        parser.error("Build the frontend first: npm --prefix app/frontend run build")
     prepared = DATA / "raw/local-simulator"
     if args.snapshot is None:
         candidate = prepared / "wdi-snapshot.json"
@@ -61,7 +61,7 @@ def main():
     if args.train:
         if args.snapshot is None or not args.snapshot.is_file() or not args.default_workbook.is_file():
             parser.error("Training requires an existing real WDI snapshot and label workbook")
-        if args.output.resolve() == (ROOT / "ml/artifacts/default-onset").resolve():
+        if args.output.resolve() == (ROOT / "app/ml/artifacts/default-onset").resolve():
             parser.error("Use a separate output directory to preserve the existing training artifacts")
         from ml.default_training import save_run, train
         from ml.latest_estimates import latest_estimates
@@ -95,7 +95,7 @@ def main():
     # The local map/card uses this same local run, keeping its baseline consistent
     # with the simulator. The tracked Windows bundle is never overwritten.
     os.environ["PREDICTIONS_FILE"] = os.environ["SCENARIO_BUNDLE_FILE"]
-    os.environ["FRONTEND_DIR"] = str(ROOT / "frontend/dist")
+    os.environ["FRONTEND_DIR"] = str(ROOT / "app/frontend/dist")
     from backend.app.core.config import get_settings
     get_settings.cache_clear()
     from backend.app.services.scenarios import get_engine
@@ -105,7 +105,7 @@ def main():
           f"reference year: {engine.feature_year}; outcome year: {engine.metadata['outcome_year']}", flush=True)
     import uvicorn
     uvicorn.run("backend.app.main:app", host="127.0.0.1", port=args.port,
-                reload=args.reload, reload_dirs=[str(ROOT / folder) for folder in ("backend", "ml", "app/scripts")] if args.reload else None,
+                reload=args.reload, reload_dirs=[str(ROOT / folder) for folder in ("app/backend", "app/ml", "app/scripts")] if args.reload else None,
                 reload_excludes=[".venv/*", "artifacts/*", ".pytest_cache/*", ".build/*"] if args.reload else None)
 
 

@@ -57,19 +57,19 @@ results. Preserve that record for comparison after storage changes.
 Audit with `rg`, then follow imports/callers rather than changing connection strings:
 
 ```powershell
-rg -n "sqlalchemy|psycopg|alembic|DATABASE_URL|TEST_DATABASE_URL|get_db|get_engine" backend ml app .github pyproject.toml requirements.lock requirements.txt
+rg -n "sqlalchemy|psycopg|alembic|DATABASE_URL|TEST_DATABASE_URL|get_db|get_engine" app .github pyproject.toml
 ```
 
 Current migration owners include:
 
 | Area | Code to inspect and replace |
 | --- | --- |
-| API/health/session dependencies | `backend/app/api/routes.py`, `api/debt_reports.py`, `api/live_world_bank.py`, `db/session.py`, `main.py`, `core/config.py` |
-| Country/observation/report/prediction queries | `backend/app/services/observations.py`, `map_data.py`, `reports.py`, `predictions.py`, `debt_reports.py`, `report_rag.py` |
-| Scenario history/export and evidence | `backend/app/services/scenarios.py`, `scenario_evidence.py`, `backend/app/api/scenarios.py` |
-| Ingestion/refresh/audits | `backend/ingestion/cli.py`, `pipelines/storage.py`, `pipelines/runs.py`, source pipelines |
+| API/health/session dependencies | `app/backend/app/api/routes.py`, `api/debt_reports.py`, `api/live_world_bank.py`, `db/session.py`, `main.py`, `core/config.py` |
+| Country/observation/report/prediction queries | `app/backend/app/services/observations.py`, `map_data.py`, `reports.py`, `predictions.py`, `debt_reports.py`, `report_rag.py` |
+| Scenario history/export and evidence | `app/backend/app/services/scenarios.py`, `scenario_evidence.py`, `app/backend/app/api/scenarios.py` |
+| Ingestion/refresh/audits | `app/backend/ingestion/cli.py`, `pipelines/storage.py`, `pipelines/runs.py`, source pipelines |
 | Publication/training entry points | `ml/publish_local_predictions.py`, `ml/prediction_bundle.py`, `ml/run_training.py`, `ml/notebooks/` |
-| Build/tests/release | `app/scripts/package_app_service.py`, `startup.sh`, root dependencies, `backend/tests/conftest.py`, CI workflows |
+| Build/tests/release | `app/scripts/package_app_service.py`, `startup.sh`, root dependencies, `app/backend/tests/conftest.py`, CI workflows |
 
 List routes and request/response shapes before changing them. Preserve country
 lookup/paging, indicators/history/CSV, coverage/freshness, comparison, country
@@ -135,7 +135,7 @@ their mapping and partition keys, and implement them consistently. Multiple role
 can share a compatible app-owned container using a type discriminator. Do not map
 an incompatible external collection by silently changing its schema or partitions.
 
-Use small client/repository modules under `backend/app/storage/` (or an equally
+Use small client/repository modules under `app/backend/app/storage/` (or an equally
 clear backend package). Implement Blob connection-string clients and the Cosmos
 SDK matching the verified API; `azure-cosmos` applies to NoSQL. Reuse SDK clients
 through the app lifetime with bounded timeouts/retries. Keep secrets as protected
@@ -237,10 +237,10 @@ raw data, local binaries, credentials, virtual environments and `test_junk`.
 Do not ship unrelated heavyweight research tools simply to enable inference.
 
 After active imports are removed, archive the old SQL-only ORM/session/migrations,
-publishers and obsolete setup material under `test_junk/legacy/postgresql/` as
+publishers and obsolete setup material under `app/test_junk/legacy/postgresql/` as
 appropriate. Remove SQLAlchemy/Alembic/psycopg from active runtime dependencies and
 their CI/database-service prerequisites. Do not archive reusable HTTP connectors
-or the current model pipeline. Archive the root `alembic.ini` when no longer active,
+or the current model pipeline. Archive `app/alembic.ini` when no longer active,
 retaining necessary npm/Python manifests. Update package discovery and lockfiles.
 
 Stop reading/requiring `DATABASE_URL` and `TEST_DATABASE_URL` in the new app. A

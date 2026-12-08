@@ -5,7 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const python = path.join(root, 'backend', '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python')
+const python = path.join(root, 'app', 'backend', '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python')
 const children = new Set()
 let stopping = false
 
@@ -40,7 +40,7 @@ function npm(args, options) {
   const cli = process.env.npm_execpath
   if (!cli) throw new Error('Run this tool through npm run, for example npm run setup.')
   // Execute npm's JS entry point directly; .cmd wrappers cannot be spawned on Windows without a shell.
-  return run(process.execPath, [cli, '--prefix', 'frontend', ...args], options)
+  return run(process.execPath, [cli, '--prefix', 'app/frontend', ...args], options)
 }
 
 export function bootstrapPython() {
@@ -64,24 +64,26 @@ function requireEnvironment() {
 
 export function requireInactiveLegacyEnvironment(active = process.env.VIRTUAL_ENV || '') {
   const normalized = value => path.resolve(value).toLowerCase()
-  if (active && ['.venv', '.deployvenv'].some(name => normalized(active) === normalized(path.join(root, name)))) {
+  if (active && ['.venv', '.deployvenv', 'backend/.venv'].some(name => normalized(active) === normalized(path.join(root, name)))) {
     throw new Error('Your old root environment is active. Run deactivate in PowerShell, stop local apps/notebook kernels, then retry this command.')
   }
 }
 
 async function ensureEnvironment() {
-  mkdirSync(path.join(root, 'backend', '.build'), { recursive: true })
+  mkdirSync(path.join(root, 'app', 'backend', '.build'), { recursive: true })
   if (!existsSync(python)) {
     const bootstrap = bootstrapPython()
-    await run(bootstrap[0], [...bootstrap.slice(1), '-m', 'venv', path.join(root, 'backend', '.venv')])
+    await run(bootstrap[0], [...bootstrap.slice(1), '-m', 'venv', path.join(root, 'app', 'backend', '.venv')])
   }
 }
 
-const py = (module, args = []) => run(python, ['-m', module, ...args])
+const py = (module, args = []) => run(python, ['-m', module, ...args], {
+  env: { ...process.env, PYTHONPATH: [path.join(root, 'app'), process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) },
+})
 
 export async function main(command, args = []) {
   if (command === 'help' || args.includes('--help')) {
-    console.log(`From the repository root:
+    console.log(`From the app/ folder (or use npm --prefix app from the repository root):
   npm run setup    Install Python/frontend dependencies and build the frontend
   npm run clean    Move old local folders/exports safely; no downloads or training
   npm run prepare  Download numerical inputs, citation PDFs and historical reports
@@ -103,7 +105,7 @@ Use npm start -- --port 8001 for another API port. No automatic downloads or tra
     requireInactiveLegacyEnvironment()
     await ensureEnvironment()
     await py('app.scripts.migrate_local_layout')
-    await py('pip', ['install', '-r', 'requirements.lock', '-e', '.[dev,scenario]'])
+    await py('pip', ['install', '-r', 'app/requirements.lock', '-e', '.[dev,scenario]'])
     await py('pip', ['check'])
     await npm(['ci'])
     await npm(['run', 'build'])
@@ -138,7 +140,7 @@ Use npm start -- --port 8001 for another API port. No automatic downloads or tra
     await run(process.execPath, ['--test', 'app/tests/local.test.mjs'])
     await npm(['test'])
     await npm(['run', 'build'])
-    await py('pytest', ['-q', 'backend/tests', 'ml/tests'])
+    await py('pytest', ['-q', 'app/backend/tests', 'app/ml/tests'])
   } else if (command === 'package') {
     await npm(['run', 'build'])
     await py('app.scripts.package_app_service', args)
