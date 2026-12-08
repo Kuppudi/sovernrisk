@@ -1,0 +1,4 @@
+model,MAE_percentage_points,RMSE_percentage_points
+Regression,8.820473932589913,23.293386727904846
+Earlier debt ratio,4.386810763593776,6.529989808298635
+Prior WB forecast / earlier ratio,3.7377851094840913,6.1897276882073875

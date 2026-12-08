@@ -1,0 +1,50 @@
+INDICATOR,INDICATOR_LABEL,PRICE_BASIS,UNIT_MEASURE,UNIT_MEASURE_LABEL,UNIT_MULT
+NYGDPMKTP,Gross Domestic Product (GDP) at Market Price,K,XDC,Domestic currency,6
+NEGDIFTOT,Gross Fixed Investment,K,XDC,Domestic currency,6
+NYGDPMKTP,Gross Domestic Product (GDP) at Market Price,C,XDC,Domestic currency,6
+NEGDIFTOT,Gross Fixed Investment,C,XDC,Domestic currency,6
+NYGDPMKTPXN,"Gross Domestic Product (GDP) at Market Price, Implicit Deflator",_Z,IX,Index,0
+NYGDPMKTP,Gross Domestic Product (GDP) at Market Price,K,USD,US dollars,6
+NEGDIFTOT,Gross Fixed Investment,K,USD,US dollars,6
+NEIMPGNFS,Goods and Non-Factor Services (GNFS) Imports,K,USD,US dollars,6
+NYGDPMKTP,Gross Domestic Product (GDP) at Market Price,C,USD,US dollars,6
+NECONPRVT,Private Consumption,K,XDC,Domestic currency,6
+NECONGOVT,Government Consumption,K,XDC,Domestic currency,6
+NEEXPGNFS,Goods and Non-Factor Services (GNFS) Exports,K,XDC,Domestic currency,6
+NEIMPGNFS,Goods and Non-Factor Services (GNFS) Imports,K,XDC,Domestic currency,6
+NECONPRVT,Private Consumption,C,XDC,Domestic currency,6
+NECONGOVT,Government Consumption,C,XDC,Domestic currency,6
+NEEXPGNFS,Goods and Non-Factor Services (GNFS) Exports,C,XDC,Domestic currency,6
+NEIMPGNFS,Goods and Non-Factor Services (GNFS) Imports,C,XDC,Domestic currency,6
+NECONPRVT,Private Consumption,K,USD,US dollars,6
+NECONGOVT,Government Consumption,K,USD,US dollars,6
+NEEXPGNFS,Goods and Non-Factor Services (GNFS) Exports,K,USD,US dollars,6
+BNCABFUND,Current Account Balance,C,USD,US dollars,6
+BNCABFUND,Current Account Balance,C,PT_GDP,Percentage of GDP,0
+GGBALOVRL,Overall Fiscal Balance,C,XDC,Domestic currency,6
+GGBALPRIM,Primary Fiscal Balance,C,XDC,Domestic currency,6
+GGEXPINTP,Interest Payments,C,XDC,Domestic currency,6
+GGBALOVRL,Overall Fiscal Balance,C,USD,US dollars,6
+GGBALPRIM,Primary Fiscal Balance,C,USD,US dollars,6
+GGREVTOTL,Total Revenue and Grants,C,USD,US dollars,6
+GGEXPTOTL,Total Expenditure,C,USD,US dollars,6
+GGBALOVRL,Overall Fiscal Balance,C,PT_GDP,Percentage of GDP,0
+FPCPITOTLXN,"Consumer Price Index, Implicit Deflator",_Z,IX,Index,0
+BFCAFFFDI,Net Foreign Direct Investment Outflow,C,USD,US dollars,6
+GGDBTTOTL,General Government Debt Stock,C,XDC,Domestic currency,6
+GGDBTTOTL,General Government Debt Stock,C,USD,US dollars,6
+BFCAFFFDI,Net Foreign Direct Investment Outflow,C,PT_GDP,Percentage of GDP,0
+GGDBTTOTL,General Government Debt Stock,C,PT_GDP,Percentage of GDP,0
+NYGDPMKTP,Gross Domestic Product (GDP) at Market Price,C,PC_A,Percentage change per annum,0
+NYGDPMKTP,Gross Domestic Product (GDP) at Market Price,K,PC_A,Percentage change per annum,0
+NECONGOVT,Government Consumption,C,PC_A,Percentage change per annum,0
+NECONGOVT,Government Consumption,K,PC_A,Percentage change per annum,0
+NECONPRVT,Private Consumption,C,PC_A,Percentage change per annum,0
+NECONPRVT,Private Consumption,K,PC_A,Percentage change per annum,0
+NEEXPGNFS,Goods and Non-Factor Services (GNFS) Exports,C,PC_A,Percentage change per annum,0
+NEEXPGNFS,Goods and Non-Factor Services (GNFS) Exports,K,PC_A,Percentage change per annum,0
+NEGDIFTOT,Gross Fixed Investment,C,PC_A,Percentage change per annum,0
+NEGDIFTOT,Gross Fixed Investment,K,PC_A,Percentage change per annum,0
+NEIMPGNFS,Goods and Non-Factor Services (GNFS) Imports,C,PC_A,Percentage change per annum,0
+NEIMPGNFS,Goods and Non-Factor Services (GNFS) Imports,K,PC_A,Percentage change per annum,0
+GGBALPRIM,Primary Fiscal Balance,C,PT_GDP,Percentage of GDP,0

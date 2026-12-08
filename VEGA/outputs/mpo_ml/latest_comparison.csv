@@ -1,0 +1,141 @@
+iso3,country,edition,feature_reference_year,target_year,model_prediction_pct_gdp,wb_projection_pct_gdp,prediction_status
+AFG,Afghanistan,2026 Annual Meetings,2025,2027,-4.778341595318103,12.09349396398879,Experimental held-out estimate; regression underperforms baselines
+AGO,Angola,2026 Annual Meetings,2025,2027,52.249288871758054,50.99884992098593,Experimental held-out estimate; regression underperforms baselines
+ALB,Albania,2026 Annual Meetings,2025,2027,49.817001569417464,48.5894890239628,Experimental held-out estimate; regression underperforms baselines
+ARE,United Arab Emirates,2026 Annual Meetings,2025,2027,28.833426532312917,25.64954409231221,Experimental held-out estimate; regression underperforms baselines
+ARG,Argentina,2026 Annual Meetings,2025,2027,63.787558948906884,75.09407524769375,Experimental held-out estimate; regression underperforms baselines
+ARM,Armenia,2026 Annual Meetings,2025,2027,46.299556112691356,48.96126784370497,Experimental held-out estimate; regression underperforms baselines
+AZE,Azerbaijan,2026 Annual Meetings,2025,2027,15.13153863350405,23.53552607919605,Experimental held-out estimate; regression underperforms baselines
+BDI,Burundi,2026 Annual Meetings,2025,2027,66.93755626362497,60.93969141659584,Experimental held-out estimate; regression underperforms baselines
+BEN,Benin,2026 Annual Meetings,2025,2027,58.21462006222394,55.27768955260113,Experimental held-out estimate; regression underperforms baselines
+BFA,Burkina Faso,2026 Annual Meetings,2025,2027,53.70919815882028,47.95021825643733,Experimental held-out estimate; regression underperforms baselines
+BGD,Bangladesh,2026 Annual Meetings,2025,2027,42.50232350721603,42.99705585819431,Experimental held-out estimate; regression underperforms baselines
+BGR,Bulgaria,2026 Annual Meetings,2025,2027,31.387945424967903,32.09064906858951,Experimental held-out estimate; regression underperforms baselines
+BHR,Bahrain,2026 Annual Meetings,2025,2027,144.16945515511605,151.6782280169884,Experimental held-out estimate; regression underperforms baselines
+BHS,"Bahamas, The",2026 Annual Meetings,2025,2027,68.05382338814562,68.36702102455745,Experimental held-out estimate; regression underperforms baselines
+BIH,Bosnia and Herzegovina,2026 Annual Meetings,2025,2027,26.40355123388438,29.00407768851511,Experimental held-out estimate; regression underperforms baselines
+BLR,Belarus,2026 Annual Meetings,2025,2027,33.49522624750752,34.94959855485444,Experimental held-out estimate; regression underperforms baselines
+BLZ,Belize,2026 Annual Meetings,2025,2027,65.28936276859801,66.05638706266889,Experimental held-out estimate; regression underperforms baselines
+BOL,Bolivia,2026 Annual Meetings,2025,2027,74.38833012594627,96.09999565263703,Experimental held-out estimate; regression underperforms baselines
+BRA,Brazil,2026 Annual Meetings,2025,2027,80.0462023917267,86.66325891993957,Experimental held-out estimate; regression underperforms baselines
+BRB,Barbados,2026 Annual Meetings,2025,2027,84.69078251285723,90.6139327814336,Experimental held-out estimate; regression underperforms baselines
+BTN,Bhutan,2026 Annual Meetings,2025,2027,104.92838228546758,109.5964480511346,Experimental held-out estimate; regression underperforms baselines
+BWA,Botswana,2026 Annual Meetings,2025,2027,38.091997255308435,40.58310054221271,Experimental held-out estimate; regression underperforms baselines
+CAF,Central African Republic,2026 Annual Meetings,2025,2027,39.496048070427655,43.65370018350437,Experimental held-out estimate; regression underperforms baselines
+CHL,Chile,2026 Annual Meetings,2025,2027,41.05487629030878,43.35097232601501,Experimental held-out estimate; regression underperforms baselines
+CHN,China,2026 Annual Meetings,2025,2027,72.02528181423705,82.30737784498916,Experimental held-out estimate; regression underperforms baselines
+CIV,Côte d’Ivoire,2026 Annual Meetings,2025,2027,55.848715040247576,56.43659304024046,Experimental held-out estimate; regression underperforms baselines
+CMR,Cameroon,2026 Annual Meetings,2025,2027,40.59091742551853,43.53892425323827,Experimental held-out estimate; regression underperforms baselines
+COD,"Congo, Dem. Rep.",2026 Annual Meetings,2025,2027,19.53462043860307,20.68807190177567,Experimental held-out estimate; regression underperforms baselines
+COG,"Congo, Rep.",2026 Annual Meetings,2025,2027,90.10472642507449,91.96231292486831,Experimental held-out estimate; regression underperforms baselines
+COL,Colombia,2026 Annual Meetings,2025,2027,63.28340869743,69.4092908071847,Experimental held-out estimate; regression underperforms baselines
+COM,Comoros,2026 Annual Meetings,2025,2027,25.268373146069735,29.6373715357895,Experimental held-out estimate; regression underperforms baselines
+CPV,Cabo Verde,2026 Annual Meetings,2025,2027,98.67300593093047,89.11235254925145,Experimental held-out estimate; regression underperforms baselines
+CRI,Costa Rica,2026 Annual Meetings,2025,2027,69.16417047160928,72.3665517916784,Experimental held-out estimate; regression underperforms baselines
+DJI,Djibouti,2026 Annual Meetings,2025,2027,74.94824528034101,56.91668169020558,Experimental held-out estimate; regression underperforms baselines
+DMA,Dominica,2026 Annual Meetings,2025,2027,59.84629373761764,94.56302517295482,Experimental held-out estimate; regression underperforms baselines
+DOM,Dominican Republic,2026 Annual Meetings,2025,2027,58.317485170537545,57.10454098892816,Experimental held-out estimate; regression underperforms baselines
+DZA,Algeria,2026 Annual Meetings,2025,2027,54.28953173984001,61.5454771159744,Experimental held-out estimate; regression underperforms baselines
+ECU,Ecuador,2026 Annual Meetings,2025,2027,49.65484800468364,51.92382375383142,Experimental held-out estimate; regression underperforms baselines
+EGY,"Egypt, Arab Rep.",2026 Annual Meetings,2025,2027,79.09646358980797,76.29114618577727,Experimental held-out estimate; regression underperforms baselines
+ERI,Eritrea,2026 Annual Meetings,2025,2027,203.79705507640358,217.2971087973892,Experimental held-out estimate; regression underperforms baselines
+ETH,Ethiopia,2026 Annual Meetings,2025,2027,45.07224294555073,31.62898494982358,Experimental held-out estimate; regression underperforms baselines
+FJI,Fiji,2026 Annual Meetings,2025,2027,71.01708287844906,81.55391952436509,Experimental held-out estimate; regression underperforms baselines
+FSM,"Micronesia, Fed. Sts.",2026 Annual Meetings,2025,2027,-12.053973488466951,13.30099503332064,Experimental held-out estimate; regression underperforms baselines
+GAB,Gabon,2026 Annual Meetings,2025,2027,87.9458662207193,84.45134976175854,Experimental held-out estimate; regression underperforms baselines
+GEO,Georgia,2026 Annual Meetings,2025,2027,30.964784616392425,31.31818261857028,Experimental held-out estimate; regression underperforms baselines
+GHA,Ghana,2026 Annual Meetings,2025,2027,45.509447188793324,51.69999758184501,Experimental held-out estimate; regression underperforms baselines
+GIN,Guinea,2026 Annual Meetings,2025,2027,39.10879478655212,37.84680359286655,Experimental held-out estimate; regression underperforms baselines
+GMB,"Gambia, The",2026 Annual Meetings,2025,2027,75.1762435047813,62.28470197575782,Experimental held-out estimate; regression underperforms baselines
+GNB,Guinea-Bissau,2026 Annual Meetings,2025,2027,76.27294108027738,72.13980958044705,Experimental held-out estimate; regression underperforms baselines
+GNQ,Equatorial Guinea,2026 Annual Meetings,2025,2027,31.389351353178213,35.04831709507509,Experimental held-out estimate; regression underperforms baselines
+GRD,Grenada,2026 Annual Meetings,2025,2027,43.20591531850917,71.86222543472859,Experimental held-out estimate; regression underperforms baselines
+GTM,Guatemala,2026 Annual Meetings,2025,2027,27.033010608537765,27.82833034917843,Experimental held-out estimate; regression underperforms baselines
+GUY,Guyana,2026 Annual Meetings,2025,2027,42.96529254405783,29.9376101895643,Experimental held-out estimate; regression underperforms baselines
+HND,Honduras,2026 Annual Meetings,2025,2027,41.8979186422453,43.98814203616836,Experimental held-out estimate; regression underperforms baselines
+HRV,Croatia,2026 Annual Meetings,2025,2027,51.86853124048744,55.48700959832189,Experimental held-out estimate; regression underperforms baselines
+HTI,Haiti,2026 Annual Meetings,2025,2027,11.428746921166827,8.955311892854583,Experimental held-out estimate; regression underperforms baselines
+IDN,Indonesia,2026 Annual Meetings,2025,2027,41.309921333413484,41.41914195225519,Experimental held-out estimate; regression underperforms baselines
+IND,India,2026 Annual Meetings,2025,2027,85.66192421360813,80.36524167168982,Experimental held-out estimate; regression underperforms baselines
+IRQ,Iraq,2026 Annual Meetings,2025,2027,53.71327225580161,69.43551911322652,Experimental held-out estimate; regression underperforms baselines
+JAM,Jamaica,2026 Annual Meetings,2025,2027,65.77607994414063,65.32201684403378,Experimental held-out estimate; regression underperforms baselines
+JOR,Jordan,2026 Annual Meetings,2025,2027,104.77264490653,108.4196080395492,Experimental held-out estimate; regression underperforms baselines
+KAZ,Kazakhstan,2026 Annual Meetings,2025,2027,25.213281912360852,27.39861087012096,Experimental held-out estimate; regression underperforms baselines
+KEN,Kenya,2026 Annual Meetings,2025,2027,70.08567897198344,70.06999536626812,Experimental held-out estimate; regression underperforms baselines
+KGZ,Kyrgyz Republic,2026 Annual Meetings,2025,2027,35.71150887673696,41.45507735065084,Experimental held-out estimate; regression underperforms baselines
+KHM,Cambodia,2026 Annual Meetings,2025,2027,28.590535858105184,27.43766675431298,Experimental held-out estimate; regression underperforms baselines
+KIR,Kiribati,2026 Annual Meetings,2025,2027,31.424683414871087,27.85411920718102,Experimental held-out estimate; regression underperforms baselines
+KWT,Kuwait,2026 Annual Meetings,2025,2027,5.073322967676681,26.3724959925808,Experimental held-out estimate; regression underperforms baselines
+LAO,Lao PDR,2026 Annual Meetings,2025,2027,89.57526554100119,79.57106061112256,Experimental held-out estimate; regression underperforms baselines
+LBR,Liberia,2026 Annual Meetings,2025,2027,45.3918752947972,55.13054243039733,Experimental held-out estimate; regression underperforms baselines
+LBY,Libya,2026 Annual Meetings,2025,2027,91.42691945931549,104.7504315143633,Experimental held-out estimate; regression underperforms baselines
+LCA,St. Lucia,2026 Annual Meetings,2025,2027,74.89774784393538,76.52708435666231,Experimental held-out estimate; regression underperforms baselines
+LKA,Sri Lanka,2026 Annual Meetings,2025,2027,93.09646641891547,81.90552839969878,Experimental held-out estimate; regression underperforms baselines
+LSO,Lesotho,2026 Annual Meetings,2025,2027,40.09473669164052,50.23584926896761,Experimental held-out estimate; regression underperforms baselines
+MAR,Morocco,2026 Annual Meetings,2025,2027,63.7675142216814,65.2301317794881,Experimental held-out estimate; regression underperforms baselines
+MDA,Moldova,2026 Annual Meetings,2025,2027,31.875756680689932,43.31186771757655,Experimental held-out estimate; regression underperforms baselines
+MDG,Madagascar,2026 Annual Meetings,2025,2027,45.27587691613011,49.478241812677,Experimental held-out estimate; regression underperforms baselines
+MDV,Maldives,2026 Annual Meetings,2025,2027,120.0710063925705,135.5028040617924,Experimental held-out estimate; regression underperforms baselines
+MEX,Mexico,2026 Annual Meetings,2025,2027,56.66923515502438,57.91887360909024,Experimental held-out estimate; regression underperforms baselines
+MKD,North Macedonia,2026 Annual Meetings,2025,2027,55.898697286521056,60.94605064076868,Experimental held-out estimate; regression underperforms baselines
+MLI,Mali,2026 Annual Meetings,2025,2027,38.915120035225236,38.97427632596355,Experimental held-out estimate; regression underperforms baselines
+MMR,Myanmar,2026 Annual Meetings,2025,2027,69.51931945279225,64.50796153736341,Experimental held-out estimate; regression underperforms baselines
+MNE,Montenegro,2026 Annual Meetings,2025,2027,52.38560641411221,63.95859378128736,Experimental held-out estimate; regression underperforms baselines
+MNG,Mongolia,2026 Annual Meetings,2025,2027,32.56355643151223,43.91280726204412,Experimental held-out estimate; regression underperforms baselines
+MOZ,Mozambique,2026 Annual Meetings,2025,2027,84.08628671447418,101.588202078405,Experimental held-out estimate; regression underperforms baselines
+MRT,Mauritania,2026 Annual Meetings,2025,2027,35.799921296605795,37.85299283635961,Experimental held-out estimate; regression underperforms baselines
+MUS,Mauritius,2026 Annual Meetings,2025,2027,86.3939875700737,90.21936407063558,Experimental held-out estimate; regression underperforms baselines
+MWI,Malawi,2026 Annual Meetings,2025,2027,96.93105740807724,104.9185875679321,Experimental held-out estimate; regression underperforms baselines
+MYS,Malaysia,2026 Annual Meetings,2025,2027,66.8309787699422,66.0302717291429,Experimental held-out estimate; regression underperforms baselines
+NAM,Namibia,2026 Annual Meetings,2025,2027,61.43224965321105,71.18225624275831,Experimental held-out estimate; regression underperforms baselines
+NER,Niger,2026 Annual Meetings,2025,2027,49.331575264683934,44.8221568180755,Experimental held-out estimate; regression underperforms baselines
+NGA,Nigeria,2026 Annual Meetings,2025,2027,50.1127057067039,40.60226045916704,Experimental held-out estimate; regression underperforms baselines
+NIC,Nicaragua,2026 Annual Meetings,2025,2027,45.02130130718399,46.6968160570337,Experimental held-out estimate; regression underperforms baselines
+NPL,Nepal,2026 Annual Meetings,2025,2027,42.34700224280751,46.77805257810734,Experimental held-out estimate; regression underperforms baselines
+OMN,Oman,2026 Annual Meetings,2025,2027,29.4161288548826,32.19357112429948,Experimental held-out estimate; regression underperforms baselines
+PAK,Pakistan,2026 Annual Meetings,2025,2027,82.82510915673629,69.56321113036574,Experimental held-out estimate; regression underperforms baselines
+PAN,Panama,2026 Annual Meetings,2025,2027,69.62292861277416,64.60589129089512,Experimental held-out estimate; regression underperforms baselines
+PER,Peru,2026 Annual Meetings,2025,2027,31.048350173432862,29.04734775428157,Experimental held-out estimate; regression underperforms baselines
+PHL,Philippines,2026 Annual Meetings,2025,2027,62.263287713454666,64.1129546669559,Experimental held-out estimate; regression underperforms baselines
+PLW,Palau,2026 Annual Meetings,2025,2027,63.72128407774997,67.25863364578522,Experimental held-out estimate; regression underperforms baselines
+PNG,Papua New Guinea,2026 Annual Meetings,2025,2027,54.735241809232534,45.98287179026121,Experimental held-out estimate; regression underperforms baselines
+POL,Poland,2026 Annual Meetings,2025,2027,58.5755958789524,69.87775837414311,Experimental held-out estimate; regression underperforms baselines
+PRY,Paraguay,2026 Annual Meetings,2025,2027,41.161241984469385,39.86656613374006,Experimental held-out estimate; regression underperforms baselines
+QAT,Qatar,2026 Annual Meetings,2025,2027,46.44108706277625,40.21540495539071,Experimental held-out estimate; regression underperforms baselines
+ROU,Romania,2026 Annual Meetings,2025,2027,57.59920837497414,63.19998099116738,Experimental held-out estimate; regression underperforms baselines
+RUS,Russian Federation,2026 Annual Meetings,2025,2027,16.915960533684036,17.56615938981803,Experimental held-out estimate; regression underperforms baselines
+RWA,Rwanda,2026 Annual Meetings,2025,2027,70.74939260862104,73.12148722288882,Experimental held-out estimate; regression underperforms baselines
+SAU,Saudi Arabia,2026 Annual Meetings,2025,2027,33.174482196033054,35.63416093761978,Experimental held-out estimate; regression underperforms baselines
+SDN,Sudan,2026 Annual Meetings,2025,2027,130.30334112022194,131.9568562954443,Experimental held-out estimate; regression underperforms baselines
+SLB,Solomon Islands,2026 Annual Meetings,2025,2027,33.10843237657069,34.09138936804033,Experimental held-out estimate; regression underperforms baselines
+SLE,Sierra Leone,2026 Annual Meetings,2025,2027,45.23923611191533,37.41840091333822,Experimental held-out estimate; regression underperforms baselines
+SLV,El Salvador,2026 Annual Meetings,2025,2027,89.18245358217757,87.06176510947363,Experimental held-out estimate; regression underperforms baselines
+SOM,"Somalia, Federal Republic of",2026 Annual Meetings,2025,2027,1.576401958454447,7.235496913607502,Experimental held-out estimate; regression underperforms baselines
+SRB,Serbia,2026 Annual Meetings,2025,2027,40.44280445898239,44.01398686903355,Experimental held-out estimate; regression underperforms baselines
+SSD,South Sudan,2026 Annual Meetings,2025,2027,62.39391941635847,61.83314397387244,Experimental held-out estimate; regression underperforms baselines
+STP,São Tomé and Príncipe,2026 Annual Meetings,2025,2027,43.300510446268845,53.04004350297604,Experimental held-out estimate; regression underperforms baselines
+SUR,Suriname,2026 Annual Meetings,2025,2027,112.74895910007365,88.99969216074481,Experimental held-out estimate; regression underperforms baselines
+SWZ,Eswatini,2026 Annual Meetings,2025,2027,46.545122228713424,53.97997520930003,Experimental held-out estimate; regression underperforms baselines
+SYC,Seychelles,2026 Annual Meetings,2025,2027,51.04362930508087,53.160952352348,Experimental held-out estimate; regression underperforms baselines
+TCD,Chad,2026 Annual Meetings,2025,2027,37.102562453713446,32.94474228102643,Experimental held-out estimate; regression underperforms baselines
+TGO,Togo,2026 Annual Meetings,2025,2027,61.32676312597191,61.94118736515964,Experimental held-out estimate; regression underperforms baselines
+THA,Thailand,2026 Annual Meetings,2025,2027,64.4389513848882,68.37637976207752,Experimental held-out estimate; regression underperforms baselines
+TJK,Tajikistan,2026 Annual Meetings,2025,2027,22.775846345315426,19.11057832789654,Experimental held-out estimate; regression underperforms baselines
+TLS,Timor-Leste,2026 Annual Meetings,2025,2027,33.75361750368657,15.78624921177915,Experimental held-out estimate; regression underperforms baselines
+TON,Tonga,2026 Annual Meetings,2025,2027,291.89177970762967,311.0779240521921,Experimental held-out estimate; regression underperforms baselines
+TTO,Trinidad and Tobago,2026 Annual Meetings,2025,2027,69.83174213845739,69.2931295570686,Experimental held-out estimate; regression underperforms baselines
+TUN,Tunisia,2026 Annual Meetings,2025,2027,78.61250250620498,83.11436711735018,Experimental held-out estimate; regression underperforms baselines
+TUR,Türkiye,2026 Annual Meetings,2025,2027,31.866481488469425,25.86938672276201,Experimental held-out estimate; regression underperforms baselines
+TZA,Tanzania,2026 Annual Meetings,2025,2027,50.622156782509265,48.24568237417414,Experimental held-out estimate; regression underperforms baselines
+UGA,Uganda,2026 Annual Meetings,2025,2027,52.43505015754258,55.27455790882453,Experimental held-out estimate; regression underperforms baselines
+UKR,Ukraine,2026 Annual Meetings,2025,2027,98.96313640933465,112.0152749606352,Experimental held-out estimate; regression underperforms baselines
+URY,Uruguay,2026 Annual Meetings,2025,2027,62.29631784026503,69.17626806714708,Experimental held-out estimate; regression underperforms baselines
+UZB,Uzbekistan,2026 Annual Meetings,2025,2027,32.104223727058795,27.26530525094424,Experimental held-out estimate; regression underperforms baselines
+VCT,St. Vincent and the Grenadines,2026 Annual Meetings,2025,2027,107.30588777860203,125.8969901874724,Experimental held-out estimate; regression underperforms baselines
+VNM,Vietnam,2026 Annual Meetings,2025,2027,40.521406851094284,34.88768166553825,Experimental held-out estimate; regression underperforms baselines
+VUT,Vanuatu,2026 Annual Meetings,2025,2027,53.99472206651451,77.1462131059105,Experimental held-out estimate; regression underperforms baselines
+WSM,Samoa,2026 Annual Meetings,2025,2027,9.912839921907747,16.16984177402875,Experimental held-out estimate; regression underperforms baselines
+XKX,Kosovo,2026 Annual Meetings,2025,2027,14.006817838739686,18.13001235828566,Experimental held-out estimate; regression underperforms baselines
+ZAF,South Africa,2026 Annual Meetings,2025,2027,79.96026683885663,79.43318837725072,Experimental held-out estimate; regression underperforms baselines
+ZMB,Zambia,2026 Annual Meetings,2025,2027,96.75873309025403,77.32732010827792,Experimental held-out estimate; regression underperforms baselines
+ZWE,Zimbabwe,2026 Annual Meetings,2025,2027,118.22750416380184,32.74399653244613,Experimental held-out estimate; regression underperforms baselines

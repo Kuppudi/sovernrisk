@@ -1,0 +1,11 @@
+{
+  "source": "https://data360files.worldbank.org/data360-data/data/WB_MPO/WB_MPO.csv",
+  "countries": 150,
+  "editions": 6,
+  "first_reference_year": 1980,
+  "last_reference_year": 2028,
+  "target": "Next-year general government debt as percent of GDP",
+  "lender_features_used": [],
+  "observation_status_is_actual_forecast_flag": false,
+  "model_trained": false
+}
