@@ -1,0 +1,6 @@
+The invoice assistant documentation has moved to:
+
+  docs/invoice-assist/
+
+Start with README.txt, then use instructions.txt, test-report.txt and
+implementation-notes.txt.

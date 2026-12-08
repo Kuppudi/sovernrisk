@@ -1,5 +1,16 @@
 # Project state · 2026-12-02
 
+## Migration execution update · 2026-12-02
+
+Copilot executed a first Blob/Cosmos migration slice in source: key-authenticated
+Blob prediction loading (connection string + account match), read-only storage
+readiness checks, `npm run storage:check`, and `/health` storage diagnostics.
+Prediction status/map/country endpoints now run without SQL fallback when using
+configured file/Blob bundles. Full SQL removal is still pending for observation,
+report, debt-report, ingestion and scenario-history persistence paths.
+See `app/data/scenario-verification/copilot-local-azure-report.md` for exact
+setting gaps and verification status.
+
 ## Selected next implementation · Blob/Cosmos-only storage
 
 The user explicitly selected no PostgreSQL application runtime and asked for the
@@ -455,3 +466,22 @@ React/FastAPI shared hosting, startup script, a source ZIP packager, deployment 
 Complete milestone 3 QA/coverage first, then expand milestone 4 reports. Data availability and annual vintage limitations must remain visible. Ingestion supports a single writer; concurrent snapshot insert coordination and abandoned-run recovery are deferred. Current metadata can evolve; original metadata is recoverable in the raw manifest. Archive files must be backed up with database rows. No historical knowledge-at-time inference can be made from newly downloaded WDI history alone. Production authentication, rate limits, and deployment hardening are not yet implemented. Current test dependencies emit an upstream Starlette/httpx deprecation warning without test failures.
 
 Use README for Docker setup or `test_junk/legacy/docs/LOCAL_VERIFICATION.md` to reuse this session's downloaded PostgreSQL runtime. Do not confuse local build/runtime verification with Azure deployment.
+
+## Latest feature · Local invoice assistant extraction
+
+The invoice-assistant prototype has a central documentation folder at
+`docs/invoice-assist/`. It provides local format-native extraction for PDF,
+Excel, Word, HTML and text plus forced Azure Document Intelligence OCR testing.
+The Excel workbook returns one normalized record per invoice sheet.
+
+As of 2026-12-08, native tests passed for Excel 3/3 sheets, Word 1/1 and HTML
+1/1. Azure Document Intelligence passed an office-equipment PDF smoke test after
+the laptop public IP was added to the Azure AI resource allowlist. The current
+invoice pytest module reports 2 passing tests. PDF native extraction passed for
+the office-equipment, software-services and international-goods samples.
+
+Unstructured text testing, server upload/extraction APIs, independent arithmetic,
+source citations, RAG, drafting, approval, tenant isolation and Blob/Cosmos
+persistence remain implementation work. No invoice document has been sent or
+payment action performed. Keep credentials in ignored local configuration and
+never print or commit Azure keys.
