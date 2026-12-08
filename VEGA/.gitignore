@@ -17,4 +17,5 @@ data/projections/*
 !data/projections/mpo_source_notes.csv
 outputs/*
 !outputs/mpo_ml/
+!outputs/mpo_boosting/
 outputs/mpo_ml/*.joblib

@@ -1,0 +1,57 @@
+training_scope,evaluation_period,edition,model,comparisons,MAE_pp,bias_pp,negative_predictions
+All eligible countries,2025 selection,2025 Spring Meetings,Earlier debt ratio,5,2.6259477560000035,-0.9988883840000014,0
+All eligible countries,2025 selection,2025 Spring Meetings,Prior WB forecast / earlier ratio,5,2.6259477560000035,-0.9988883840000014,0
+All eligible countries,2025 selection,2025 Spring Meetings,Ridge level,5,2.4465798693166816,0.4068210908660689,0
+All eligible countries,2025 selection,2025 Spring Meetings,Gradient boosting level,5,3.849469033386369,-3.4320252369602526,0
+All eligible countries,2025 selection,2025 Spring Meetings,Gradient boosting change,5,2.097684180282073,-1.4369698532251562,0
+All eligible countries,2025 selection,2025 Spring Meetings,CatBoost change,5,2.0026195913878495,-1.409866451240569,0
+All eligible countries,2025 selection,2025 Spring Meetings,XGBoost change,5,2.143587585218954,-1.5710078897034507,0
+Sensitivity: omit flagged countries,2025 selection,2025 Spring Meetings,Earlier debt ratio,5,2.6259477560000035,-0.9988883840000014,0
+Sensitivity: omit flagged countries,2025 selection,2025 Spring Meetings,Prior WB forecast / earlier ratio,5,2.6259477560000035,-0.9988883840000014,0
+Sensitivity: omit flagged countries,2025 selection,2025 Spring Meetings,Ridge level,5,1.4916829049793363,-1.1543252499059833,0
+Sensitivity: omit flagged countries,2025 selection,2025 Spring Meetings,Gradient boosting level,5,3.6464816055742917,-3.323164839375849,0
+Sensitivity: omit flagged countries,2025 selection,2025 Spring Meetings,Gradient boosting change,5,2.303970663765628,-1.7955519158567568,0
+Sensitivity: omit flagged countries,2025 selection,2025 Spring Meetings,CatBoost change,5,2.264398473521747,-1.6875608785360996,0
+Sensitivity: omit flagged countries,2025 selection,2025 Spring Meetings,XGBoost change,5,2.1634332035265444,-1.617174060836969,0
+All eligible countries,2025 selection,2025 Annual Meetings,Earlier debt ratio,5,2.10835903,-1.5875080340000012,0
+All eligible countries,2025 selection,2025 Annual Meetings,Prior WB forecast / earlier ratio,5,1.0665891540000048,-0.5684273300000001,0
+All eligible countries,2025 selection,2025 Annual Meetings,Ridge level,5,2.879850644864432,1.213051707347357,0
+All eligible countries,2025 selection,2025 Annual Meetings,Gradient boosting level,5,2.0229912145424946,-1.751071057193832,0
+All eligible countries,2025 selection,2025 Annual Meetings,Gradient boosting change,5,1.881591396886374,-1.5100075573145333,0
+All eligible countries,2025 selection,2025 Annual Meetings,CatBoost change,5,1.7364562804256394,-1.4943512418626284,0
+All eligible countries,2025 selection,2025 Annual Meetings,XGBoost change,5,2.1503635252495057,-1.3506485425325252,0
+Sensitivity: omit flagged countries,2025 selection,2025 Annual Meetings,Earlier debt ratio,5,2.10835903,-1.5875080340000012,0
+Sensitivity: omit flagged countries,2025 selection,2025 Annual Meetings,Prior WB forecast / earlier ratio,5,1.0665891540000048,-0.5684273300000001,0
+Sensitivity: omit flagged countries,2025 selection,2025 Annual Meetings,Ridge level,5,1.951898917216583,-0.9261525875528761,0
+Sensitivity: omit flagged countries,2025 selection,2025 Annual Meetings,Gradient boosting level,5,2.0939489518563064,-1.7105841199702483,0
+Sensitivity: omit flagged countries,2025 selection,2025 Annual Meetings,Gradient boosting change,5,2.165050133536634,-1.73293217148546,0
+Sensitivity: omit flagged countries,2025 selection,2025 Annual Meetings,CatBoost change,5,1.8175293321977093,-1.494211524086849,0
+Sensitivity: omit flagged countries,2025 selection,2025 Annual Meetings,XGBoost change,5,1.5943955535669574,-1.369693230876527,0
+All eligible countries,2026 development,2026 Spring Meetings,Earlier debt ratio,5,2.484711622169607,-0.6969783193115632,0
+All eligible countries,2026 development,2026 Spring Meetings,Prior WB forecast / earlier ratio,5,2.484711622169607,-0.6969783193115632,0
+All eligible countries,2026 development,2026 Spring Meetings,Ridge level,5,3.821879848723961,1.7370759677736658,0
+All eligible countries,2026 development,2026 Spring Meetings,Gradient boosting level,5,1.9981490159703454,-0.33767029898105105,0
+All eligible countries,2026 development,2026 Spring Meetings,Gradient boosting change,5,2.1331707183135635,-0.04396112594129846,0
+All eligible countries,2026 development,2026 Spring Meetings,CatBoost change,5,2.205837437621848,0.0642833731820545,0
+All eligible countries,2026 development,2026 Spring Meetings,XGBoost change,5,2.3033637555979,0.18511747357803188,0
+Sensitivity: omit flagged countries,2026 development,2026 Spring Meetings,Earlier debt ratio,5,2.484711622169607,-0.6969783193115632,0
+Sensitivity: omit flagged countries,2026 development,2026 Spring Meetings,Prior WB forecast / earlier ratio,5,2.484711622169607,-0.6969783193115632,0
+Sensitivity: omit flagged countries,2026 development,2026 Spring Meetings,Ridge level,5,3.3308113073906283,0.9610342133833868,0
+Sensitivity: omit flagged countries,2026 development,2026 Spring Meetings,Gradient boosting level,5,1.9245333489604703,-0.4667331262371377,0
+Sensitivity: omit flagged countries,2026 development,2026 Spring Meetings,Gradient boosting change,5,1.9780577719237384,-0.014723721991254024,0
+Sensitivity: omit flagged countries,2026 development,2026 Spring Meetings,CatBoost change,5,2.2145641989518268,0.05983471082825957,0
+Sensitivity: omit flagged countries,2026 development,2026 Spring Meetings,XGBoost change,5,2.3355464520595772,0.18199631509738765,0
+All eligible countries,2026 development,2026 Annual Meetings,Earlier debt ratio,5,3.145423558346349,-1.4503766683196972,0
+All eligible countries,2026 development,2026 Annual Meetings,Prior WB forecast / earlier ratio,5,1.0253369058141018,-0.296732469430539,0
+All eligible countries,2026 development,2026 Annual Meetings,Ridge level,5,3.6367526672179964,0.9462418083982811,0
+All eligible countries,2026 development,2026 Annual Meetings,Gradient boosting level,5,2.3804715969137575,-1.14551945299351,0
+All eligible countries,2026 development,2026 Annual Meetings,Gradient boosting change,5,2.481504818959023,-0.2721701970591127,0
+All eligible countries,2026 development,2026 Annual Meetings,CatBoost change,5,2.563996853910807,-0.8988496608575943,0
+All eligible countries,2026 development,2026 Annual Meetings,XGBoost change,5,2.5640345197648484,-0.9086466578102061,0
+Sensitivity: omit flagged countries,2026 development,2026 Annual Meetings,Earlier debt ratio,5,3.145423558346349,-1.4503766683196972,0
+Sensitivity: omit flagged countries,2026 development,2026 Annual Meetings,Prior WB forecast / earlier ratio,5,1.0253369058141018,-0.296732469430539,0
+Sensitivity: omit flagged countries,2026 development,2026 Annual Meetings,Ridge level,5,3.57914646731966,0.6514655226727115,0
+Sensitivity: omit flagged countries,2026 development,2026 Annual Meetings,Gradient boosting level,5,2.3239307068900232,-1.0482800600200206,0
+Sensitivity: omit flagged countries,2026 development,2026 Annual Meetings,Gradient boosting change,5,2.4240468197687433,-0.6202669252792632,0
+Sensitivity: omit flagged countries,2026 development,2026 Annual Meetings,CatBoost change,5,2.6909172798211842,-0.8922758095527001,0
+Sensitivity: omit flagged countries,2026 development,2026 Annual Meetings,XGBoost change,5,2.4712705936760386,-0.8025517833685825,0

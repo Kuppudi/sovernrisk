@@ -1,0 +1,7 @@
+vintage_order,edition,model,test_rows,countries_with_previous_forecast,negative_predictions,MAE_percentage_points,RMSE_percentage_points
+4052,2026 Spring Meetings,Regression,141,0,3,10.461226465781873,30.734264775269235
+4052,2026 Spring Meetings,Earlier debt ratio,141,0,0,4.495040358741378,6.821223157720633
+4052,2026 Spring Meetings,Prior WB forecast / earlier ratio,141,0,0,4.495040358741378,6.821223157720633
+4053,2026 Annual Meetings,Regression,140,138,2,7.168001738446582,11.734444026909776
+4053,2026 Annual Meetings,Earlier debt ratio,140,138,0,4.277808099909406,6.222915291258591
+4053,2026 Annual Meetings,Prior WB forecast / earlier ratio,140,138,0,2.975120894160679,5.480664565551252

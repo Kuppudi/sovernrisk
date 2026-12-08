@@ -1,0 +1,41 @@
+training_scope,edition,model,training_rows,training_countries,training_max_vintage_order,test_vintage_order,test_rows,countries_with_previous_forecast,train_MAE_pp,focus_MAE_pp
+All eligible countries,2025 Spring Meetings,Ridge level,282,145,4049,4050,5,0,8.347230544045164,2.4465798693166816
+All eligible countries,2025 Spring Meetings,Gradient boosting level,282,145,4049,4050,5,0,6.895981981001039,3.849469033386369
+All eligible countries,2025 Spring Meetings,Gradient boosting change,282,145,4049,4050,5,0,6.086978939469536,2.097684180282073
+All eligible countries,2025 Spring Meetings,CatBoost change,282,145,4049,4050,5,0,6.6199813786320405,2.0026195913878495
+All eligible countries,2025 Spring Meetings,XGBoost change,282,145,4049,4050,5,0,6.594753593906898,2.143587585218954
+Sensitivity: omit flagged countries,2025 Spring Meetings,Ridge level,278,143,4049,4050,5,0,8.03139848517225,1.4916829049793363
+Sensitivity: omit flagged countries,2025 Spring Meetings,Gradient boosting level,278,143,4049,4050,5,0,6.853127978318418,3.6464816055742917
+Sensitivity: omit flagged countries,2025 Spring Meetings,Gradient boosting change,278,143,4049,4050,5,0,6.156432806673161,2.303970663765628
+Sensitivity: omit flagged countries,2025 Spring Meetings,CatBoost change,278,143,4049,4050,5,0,6.539568966196032,2.264398473521747
+Sensitivity: omit flagged countries,2025 Spring Meetings,XGBoost change,278,143,4049,4050,5,0,6.636491771111123,2.1634332035265444
+All eligible countries,2025 Annual Meetings,Ridge level,425,146,4050,4051,5,5,9.694160172844486,2.879850644864432
+All eligible countries,2025 Annual Meetings,Gradient boosting level,425,146,4050,4051,5,5,6.1558467239797094,2.0229912145424946
+All eligible countries,2025 Annual Meetings,Gradient boosting change,425,146,4050,4051,5,5,5.39079028641426,1.881591396886374
+All eligible countries,2025 Annual Meetings,CatBoost change,425,146,4050,4051,5,5,5.798695241506607,1.7364562804256394
+All eligible countries,2025 Annual Meetings,XGBoost change,425,146,4050,4051,5,5,5.707553644082344,2.1503635252495057
+Sensitivity: omit flagged countries,2025 Annual Meetings,Ridge level,419,144,4050,4051,5,5,9.78964535792919,1.951898917216583
+Sensitivity: omit flagged countries,2025 Annual Meetings,Gradient boosting level,419,144,4050,4051,5,5,5.756862057739732,2.0939489518563064
+Sensitivity: omit flagged countries,2025 Annual Meetings,Gradient boosting change,419,144,4050,4051,5,5,5.248851048892806,2.165050133536634
+Sensitivity: omit flagged countries,2025 Annual Meetings,CatBoost change,419,144,4050,4051,5,5,5.671608750554852,1.8175293321977093
+Sensitivity: omit flagged countries,2025 Annual Meetings,XGBoost change,419,144,4050,4051,5,5,5.5075794896596335,1.5943955535669574
+All eligible countries,2026 Spring Meetings,Ridge level,569,146,4051,4052,5,0,8.16308371666665,3.821879848723961
+All eligible countries,2026 Spring Meetings,Gradient boosting level,569,146,4051,4052,5,0,5.561963572130317,1.9981490159703454
+All eligible countries,2026 Spring Meetings,Gradient boosting change,569,146,4051,4052,5,0,4.921996435994943,2.1331707183135635
+All eligible countries,2026 Spring Meetings,CatBoost change,569,146,4051,4052,5,0,5.2151225170567965,2.205837437621848
+All eligible countries,2026 Spring Meetings,XGBoost change,569,146,4051,4052,5,0,5.175286113848985,2.3033637555979
+Sensitivity: omit flagged countries,2026 Spring Meetings,Ridge level,561,144,4051,4052,5,0,8.23501012736924,3.3308113073906283
+Sensitivity: omit flagged countries,2026 Spring Meetings,Gradient boosting level,561,144,4051,4052,5,0,5.1850800289287555,1.9245333489604703
+Sensitivity: omit flagged countries,2026 Spring Meetings,Gradient boosting change,561,144,4051,4052,5,0,4.7251051341010495,1.9780577719237384
+Sensitivity: omit flagged countries,2026 Spring Meetings,CatBoost change,561,144,4051,4052,5,0,5.0465572754274906,2.2145641989518268
+Sensitivity: omit flagged countries,2026 Spring Meetings,XGBoost change,561,144,4051,4052,5,0,5.004382023243957,2.3355464520595772
+All eligible countries,2026 Annual Meetings,Ridge level,710,146,4052,4053,5,5,6.981506943417145,3.6367526672179964
+All eligible countries,2026 Annual Meetings,Gradient boosting level,710,146,4052,4053,5,5,5.190357217597967,2.3804715969137575
+All eligible countries,2026 Annual Meetings,Gradient boosting change,710,146,4052,4053,5,5,4.618670883777428,2.481504818959023
+All eligible countries,2026 Annual Meetings,CatBoost change,710,146,4052,4053,5,5,4.999774419856208,2.563996853910807
+All eligible countries,2026 Annual Meetings,XGBoost change,710,146,4052,4053,5,5,4.992971763696334,2.5640345197648484
+Sensitivity: omit flagged countries,2026 Annual Meetings,Ridge level,700,144,4052,4053,5,5,7.263059645140971,3.57914646731966
+Sensitivity: omit flagged countries,2026 Annual Meetings,Gradient boosting level,700,144,4052,4053,5,5,4.769729439637269,2.3239307068900232
+Sensitivity: omit flagged countries,2026 Annual Meetings,Gradient boosting change,700,144,4052,4053,5,5,4.546572202788914,2.4240468197687433
+Sensitivity: omit flagged countries,2026 Annual Meetings,CatBoost change,700,144,4052,4053,5,5,4.8093050374825195,2.6909172798211842
+Sensitivity: omit flagged countries,2026 Annual Meetings,XGBoost change,700,144,4052,4053,5,5,4.852347624545282,2.4712705936760386
