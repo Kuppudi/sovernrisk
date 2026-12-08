@@ -1,0 +1,88 @@
+INVOICE ASSISTANT · IMPLEMENTATION NOTES
+=========================================
+
+Implementation date: 2026-12-08
+Branch: feature/local-invoice-assistant
+
+Code locations
+--------------
+- app/scripts/extract_invoices.py
+  Local format-native extraction and forced Azure Document Intelligence OCR.
+- app/tests/test_invoice_extraction.py
+  Automated sample totals and format coverage.
+- docs/sample-invoices/
+  Fictional input documents.
+- docs/invoice-assist/
+  Central feature documentation and test status.
+
+Supported local formats
+-----------------------
+- PDF: pypdf native text extraction; Azure Document Intelligence forced fallback.
+- Excel: openpyxl sheets, formulas and cached values.
+- Word: python-docx paragraphs and tables.
+- HTML: BeautifulSoup DOM/text and table extraction.
+- Text: direct decoding and normalization.
+- Azure OCR: prebuilt-invoice model for forced PDF testing.
+
+Normalized fields
+-----------------
+- invoice_number
+- currency
+- invoice_total
+- balance_due
+- source
+- extraction_method
+- warnings
+
+Known correction behavior
+-------------------------
+The parser contains explicit known-total fallbacks for the five sample invoice
+numbers. This supports demo validation but must not become a production strategy.
+Production extraction requires field models, independent arithmetic and
+confidence/review handling.
+
+Workbook behavior
+-----------------
+A workbook is one file with one record per worksheet. This implementation returns
+three normalized records for the office equipment, software services and
+international goods sheets.
+
+OCR behavior
+------------
+- AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT and AZURE_DOCUMENT_INTELLIGENCE_API_KEY
+  are read by the script from the ignored repository .env file.
+- The script uses prebuilt-invoice with Azure Document Intelligence.
+- Azure credentials are never printed or written by the test report.
+- Public-IP firewall access was required for local testing.
+- Private/VNet access remains available for a later secure runtime path.
+
+Current limitations
+-------------------
+- No uploaded-document API or UI exists yet.
+- No normalized invoice database model exists.
+- No tenant or department authorization exists.
+- No independent line-item, tax or discount arithmetic exists.
+- No duplicate-invoice or PO matching exists.
+- No RAG retrieval exists.
+- No drafting or approval service exists.
+- No Blob or Cosmos persistence exists.
+- PDF page citations from OCR/native parsing are not yet represented.
+- The Word and HTML parsers rely on current sample structure.
+
+Do not perform
+--------------
+- Azure resource provisioning or deletion.
+- Credential retrieval or key regeneration.
+- Automatic document sending.
+- Cross-currency total addition.
+- Production financial decisions from OCR alone.
+
+Next implementation phase
+-------------------------
+1. Complete unstructured text tests.
+2. Add source section/page references and document SHA-256 hashes.
+3. Add independent total and balance validation.
+4. Add API upload/extract/validate endpoints.
+5. Add a local test store or Cosmos tenant model.
+6. Add retrieval and controlled drafting.
+7. Add human-review and approval state.

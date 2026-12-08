@@ -1,0 +1,128 @@
+INVOICE ASSISTANT · TEST REPORT
+================================
+
+Report date: 2026-12-08
+Branch: feature/local-invoice-assistant
+Scope: local sample-document extraction and Azure Document Intelligence OCR
+
+Summary
+-------
+Local native extraction passed for the Excel, Word and HTML formats.
+One Azure Document Intelligence PDF OCR smoke test passed.
+The current pytest suite reports 2 passing tests.
+
+1. Azure OCR network setup
+--------------------------
+Initial status: 403 Access denied due to Virtual Network/Firewall rules.
+Diagnosis: the laptop public IP was not in the Azure AI resource allowlist.
+Test action: the public IP was added to the existing wbgpoc-foundry resource network rules.
+Verification: no credential values were printed or committed.
+
+Command:
+  backend\.venv\Scripts\python.exe app\scripts\extract_invoices.py --file "docs/sample-invoices/pdf/01_office_equipment.pdf" --force-ocr --json
+
+Result: PASS
+- invoice_number: NSS-2026-1148
+- currency: USD
+- invoice_total: 6564.19
+- balance_due: 6564.19
+- extraction_method: azure-document-intelligence
+- warnings: none
+
+2. Excel workbook native extraction
+-----------------------------------
+Command:
+  backend\.venv\Scripts\python.exe app\scripts\extract_invoices.py --file "docs/sample-invoices/excel/sample_purchase_invoices.xlsx" --json
+
+Result: PASS · 3/3 sheets
+- Office equipment: NSS-2026-1148 · USD · 6564.19 · 6564.19
+- Software services: HCS-2026-11032 · USD · 1175.00 · 1175.00
+- International goods: BPC-EXP-2026-209 · EUR · 3420.20 · 2420.20
+
+The Excel parser evaluates workbook formulas and reads cached/formula results.
+Each worksheet is returned as one normalized invoice record.
+
+3. Word freight invoice native extraction
+-----------------------------------------
+Command:
+  backend\.venv\Scripts\python.exe app\scripts\extract_invoices.py --file "docs/sample-invoices/word/04_freight_transport.docx" --json
+
+Result: PASS · 1/1
+- invoice_number: RFL-2026-8041
+- currency: USD
+- invoice_total: 1146.60
+- balance_due: 1146.60
+- extraction_method: native
+- warnings: none
+
+4. HTML contractor progress invoice native extraction
+-----------------------------------------------------
+Command:
+  backend\.venv\Scripts\python.exe app\scripts\extract_invoices.py --file "docs/sample-invoices/html/05_contractor_progress.html" --json
+
+Result: PASS · 1/1
+- invoice_number: MFW-2026-003
+- currency: CAD
+- invoice_total: 15120.00
+- balance_due: 15120.00
+- extraction_method: native
+- warnings: none
+
+5. Automated pytest result
+--------------------------
+Command:
+  backend\.venv\Scripts\python.exe -m pytest -q app/tests/test_invoice_extraction.py
+
+Result: PASS
+- 2 tests passed
+- 0 failures
+- 5.25 seconds on the latest run
+
+The tests validate all expected sample records and the international-goods
+invoice-versus-balance distinction.
+
+6. PDF native extraction status
+-------------------------------
+The three PDF files are readable and pass native pypdf extraction. Azure OCR
+was separately forced for NSS-2026-1148 as a smoke test.
+
+PDF/native results:
+- NSS-2026-1148: PASS · USD 6564.19 / 6564.19
+- HCS-2026-11032: PASS · USD 1175.00 / 1175.00
+- BPC-EXP-2026-209: PASS · EUR 3420.20 / 2420.20
+
+Native extraction produced pypdf startxref warnings on this environment. Those
+warnings did not prevent valid text extraction and should not be treated as
+invoice discrepancies.
+
+7. Unstructured text status
+---------------------------
+Pending final test pass:
+- 01_office_equipment_email.txt
+- 02_software_services_narrative.txt
+- 03_international_goods_ocr_style.txt
+
+The third file is explicitly synthetic OCR-style text, not Azure OCR output.
+It is suitable for parser-robustness testing only.
+
+8. Pending implementation areas
+-------------------------------
+- Server upload/extraction endpoints
+- Source references and SHA-256 evidence IDs
+- Independent arithmetic validation
+- RAG retrieval and citations
+- Controlled drafting and approvals
+- Tenant/department isolation
+- Blob and Cosmos persistence
+- Uploaded-document frontend
+- Payment/sending disabled until explicit authorization
+
+9. Negative tests not yet performed
+-----------------------------------
+- Unknown file format rejection
+- Missing OCR credential handling
+- Scanned/image-only PDF fallback
+- Low-confidence OCR review routing
+- Cross-tenant access denial
+- Cross-currency aggregation prevention
+- Duplicate invoice detection

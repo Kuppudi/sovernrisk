@@ -1,0 +1,114 @@
+INVOICE ASSISTANT · IMPLEMENTATION INSTRUCTIONS
+================================================
+
+This file is a maintained copy of the feature requirements. The original
+uncentralized file at docs/invoice assistant instructions.txt should be treated
+as superseded by this folder.
+
+Objective
+---------
+Build an assistant that enables departments across companies to extract invoices,
+answer questions with evidence, and draft reviewable communications consistently.
+
+Source set
+----------
+See docs/sample-invoices/README.txt.
+
+The five sample transactions are:
+- NSS-2026-1148 · USD 6564.19 / 6564.19
+- HCS-2026-11032 · USD 1175.00 / 1175.00
+- BPC-EXP-2026-209 · EUR 3420.20 / 2420.20
+- RFL-2026-8041 · USD 1146.60 / 1146.60
+- MFW-2026-003 · CAD 15120.00 / 15120.00
+
+Implementation phases
+---------------------
+1. Format-native extraction and Azure OCR fallback.
+2. Independent arithmetic and discrepancy validation.
+3. Tenant-isolated normalized storage and source references.
+4. Exact structured lookup plus evidence-grounded RAG.
+5. Controlled drafts and approval/send separation.
+6. Frontend upload, review and answer workflows.
+
+Extraction routing
+------------------
+- Excel: openpyxl and cached/formula values.
+- Word: python-docx paragraphs and tables.
+- HTML: BeautifulSoup tables and text.
+- Text: direct decoding.
+- PDF: pypdf first, Azure OCR only if text is missing or unreliable.
+- Images: Azure Document Intelligence or Azure Vision OCR.
+
+Azure configuration
+-------------------
+Keep server-side only:
+
+AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT=<resource endpoint>
+AZURE_DOCUMENT_INTELLIGENCE_API_KEY=<ignored server-side key>
+
+Optional Azure Vision settings:
+
+AZURE_VISION_ENDPOINT=<resource endpoint>
+AZURE_VISION_API_KEY=<ignored server-side key>
+
+Do not print, log or commit credentials.
+
+Normalized model
+----------------
+Invoice records should preserve:
+- tenant/company and department identity
+- invoice and purchase-order numbers
+- supplier and buyer names
+- currency and dates
+- invoice total and balance due
+- adjustment and line items
+- source file hash and page/section reference
+- extraction method and confidence
+- validation warnings and review status
+
+Drafting rules
+--------------
+Use controlled templates for:
+- discrepancy notices
+- missing purchase-order requests
+- payment/status enquiries
+- payment acknowledgements
+- deadline requests
+- invoice summaries
+- internal approval requests
+
+A draft must include evidence references, currency, amount, unresolved fields,
+draft status and an approver. Sending must remain disabled until authorization
+and integration work are complete.
+
+RAG rules
+---------
+1. Filter by company, department and authorized relationship.
+2. Use exact invoice-number and structured-field lookup first.
+3. Retrieve relevant text only for context and exceptions.
+4. Require source document/page/section evidence.
+5. Never combine USD, EUR and CAD in one answer total.
+6. Never infer an unobserved payment or deposit.
+
+Test commands
+-------------
+pytest:
+  backend\.venv\Scripts\python.exe -m pytest -q app/tests/test_invoice_extraction.py
+
+All sample formats:
+  backend\.venv\Scripts\python.exe app\scripts\extract_invoices.py --json
+
+Forced OCR smoke test:
+  backend\.venv\Scripts\python.exe app\scripts\extract_invoices.py --file "docs/sample-invoices/pdf/01_office_equipment.pdf" --force-ocr --json
+
+Acceptance criteria
+-------------------
+- All sample formats normalize to the known totals.
+- Invoice totals and balances remain separate.
+- Source evidence is preserved.
+- Cross-currency aggregation is blocked.
+- OCR confidence is visible and low-confidence fields require review.
+- Generated drafts require approval.
+- Cross-company/cross-department access is denied.
+- No credentials appear in logs or source.
+- Tests run on Windows without Docker or PostgreSQL.
