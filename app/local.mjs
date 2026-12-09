@@ -92,6 +92,9 @@ export async function main(command, args = []) {
   npm run dev      Serve Vite at http://127.0.0.1:5173 with the model API on port 8000
   npm run check    Run orchestration, frontend, backend and ML checks
   npm run package Create the manual-release ZIP under app/dist (no deployment)
+  npm run invoices:setup  Install dependencies and build the Azure-backed invoice workspace
+  npm run invoices:check Check the existing Azure Blob and Cosmos configuration
+  npm run invoices        Run the invoice workspace at http://127.0.0.1:8010/invoices
 Use npm start -- --port 8001 for another API port. No automatic downloads or training occur at startup.`)
     return
   }
@@ -114,7 +117,20 @@ Use npm start -- --port 8001 for another API port. No automatic downloads or tra
     return
   }
   if (command === 'build') return npm(['run', 'build'])
+  if (command === 'invoices:setup') {
+    await ensureEnvironment()
+    await py('pip', ['install', '-r', 'app/requirements.invoices.txt'])
+    await py('pip', ['check'])
+    await npm(['ci'])
+    await npm(['run', 'build'])
+    return
+  }
   requireEnvironment()
+  if (command === 'invoices:check') return py('backend.app.invoice_local', ['--check'])
+  if (command === 'invoices') {
+    await npm(['run', 'build'])
+    return py('backend.app.invoice_local', args)
+  }
   if (command === 'prepare') {
     await py('app.scripts.prepare_scenario_inputs', ['--start-year', '1990', '--end-year', '2025'])
     await py('app.scripts.prepare_scenario_evidence', ['--sources', 'docs/use-cases/scenario-evidence-sources.json'])

@@ -7,11 +7,13 @@ import {
   sampleSources, sampleTemplates, standardTemplate, storeCompanyTemplates, templateLabel,
 } from '../features/invoices/demo'
 import type { Draft, InvoiceTemplate, LineItem, Source } from '../features/invoices/demo'
-import { SourceEvidence } from '../features/invoices/SourceEvidence'
+import { AzureSourceEvidence, SourceEvidence } from '../features/invoices/SourceEvidence'
+import { invoiceMode, loadInvoiceSources, reviewInvoice, sendInvoiceMessage, uploadInvoice } from '../features/invoices/azure'
+import type { InvoiceMode } from '../features/invoices/azure'
 import './invoice-assistant.css'
 
 type Space = 'knowledge' | 'generation'
-type Message = { role: 'user' | 'assistant'; text: string; sourceId?: string }
+type Message = { role: 'user' | 'assistant'; text: string; sourceIds?: string[] }
 type Collection = { name: string; sourceIds: string[] }
 const starterQuestions: Record<Space, string[]> = {
   knowledge: [
@@ -47,7 +49,7 @@ function Dialog({ title, close, children, wide = false }: { title: string; close
 }
 
 function CollectionForm({ sources, collection, save }: {
-  sources: Source[]; collection: Collection | null; save: (collection: Collection) => void
+  sources: Source[]; collection: Collection | null; save: (collection: Collection | null) => void
 }) {
   const [name, setName] = useState(collection?.name ?? 'Sample invoices')
   const [selected, setSelected] = useState(collection?.sourceIds ?? sources.filter(source => source.reviewed).map(source => source.id))
@@ -69,9 +71,10 @@ function CollectionForm({ sources, collection, save }: {
           </label>
         ))}
       </fieldset>
-      <p className="invoice-muted">In sample mode, the collection limits which reviewed invoices chat can use.</p>
+      <p className="invoice-muted">Knowledge and Generation both use the reviewed invoices in this collection.</p>
       <div className="invoice-row">
         <button type="submit" className="invoice-primary" disabled={!name.trim() || !selected.length}>Use collection</button>
+        {collection && <button type="button" className="invoice-link" onClick={() => save(null)}>Use all reviewed sources</button>}
       </div>
     </form>
   )
@@ -189,9 +192,11 @@ function DraftDetails({ draft, showSeller = false }: { draft: Draft; showSeller?
 
 export function InvoiceAssistant() {
   const [space, setSpace] = useState<Space>('knowledge')
-  const [sources, setSources] = useState(sampleSources)
+  const [connection, setConnection] = useState<InvoiceMode | null>(null)
+  const [connectionError, setConnectionError] = useState('')
+  const [sources, setSources] = useState<Source[]>([])
   const [collection, setCollection] = useState<Collection | null>(null)
-  const [attachments, setAttachments] = useState<{ id: number; name: string }[]>([])
+  const [attachments, setAttachments] = useState<{ id: number; name: string; result: string; processing?: boolean }[]>([])
   const [reference, setReference] = useState<Source | null>(null)
   const [companyTemplates, setCompanyTemplates] = useState(readCompanyTemplates)
   const [selectedTemplate, setSelectedTemplate] = useState(standardTemplate)
@@ -201,6 +206,9 @@ export function InvoiceAssistant() {
   const [status, setStatus] = useState('')
   const [templateStatus, setTemplateStatus] = useState('')
   const [attachmentsStatus, setAttachmentsStatus] = useState('')
+  const [reviewing, setReviewing] = useState(false)
+  const [reviewError, setReviewError] = useState('')
+  const [pending, setPending] = useState<Record<Space, boolean>>({ knowledge: false, generation: false })
   const [chats, setChats] = useState<Record<Space, Message[]>>({ knowledge: [], generation: [] })
   const inputs = useRef<Partial<Record<Space, HTMLTextAreaElement>>>({})
   const transcripts = useRef<Partial<Record<Space, HTMLDivElement>>>({})
@@ -208,8 +216,28 @@ export function InvoiceAssistant() {
   const attachmentSequence = useRef(0)
   const source = overlay?.type === 'source' ? sources.find(item => item.id === overlay.sourceId) : undefined
   const templates = [...sampleTemplates, ...companyTemplates]
+  const azure = connection?.mode === 'azure'
+  const enabled = connection?.mode === 'sample' || (connection?.mode === 'azure' && connection.ready)
 
-  const close = () => setOverlay(null)
+  useEffect(() => {
+    const controller = new AbortController()
+    invoiceMode(controller.signal).then(async mode => {
+      if (controller.signal.aborted) return
+      setConnection(mode)
+      if (mode.mode === 'sample') setSources(sampleSources)
+      if (mode.mode === 'azure' && mode.ready) {
+        const loaded = await loadInvoiceSources(controller.signal)
+        if (!controller.signal.aborted) {
+          setSources(previous => [...previous, ...loaded.filter(item => !previous.some(current => current.id === item.id))])
+        }
+      }
+    }).catch(error => {
+      if (!controller.signal.aborted) setConnectionError(error.message)
+    })
+    return () => controller.abort()
+  }, [])
+
+  const close = () => { setOverlay(null); setReviewError('') }
   function handoff(item: Source) {
     if (!item.reviewed) return
     setReference(item)
@@ -227,32 +255,66 @@ export function InvoiceAssistant() {
     }
   }
 
-  function sendMessage(mode: Space, text: string) {
+  async function sendMessage(mode: Space, text: string) {
     const message = text.trim()
-    if (!message) return
+    if (!message || !enabled || pending[mode]) return
     const input = inputs.current[mode]
+    if (input) input.value = ''
+    setChats(previous => ({ ...previous, [mode]: [...previous[mode], { role: 'user', text: message }] }))
+    setPending(previous => ({ ...previous, [mode]: true }))
     let response: Omit<Message, 'role'>
-    if (mode === 'knowledge') {
-      response = answerFromSources(message, sources, collection?.sourceIds ?? null)
-    } else {
-      const next = draftFromMessage(message, draft, selectedTemplate, templates)
-      if (next) {
-        setDraft(next)
-        setSelectedTemplate(next.template)
-        setApproved(false)
-        setStatus('Draft updated')
-        const missing = missingDraftFields(next)
-        response = { text: missing.length ? `I updated the draft. Confirm the following fields: ${missing.join(', ')}.` : 'I updated the draft. You can review it now.' }
+    try {
+      if (azure) {
+        const live = await sendInvoiceMessage(mode, {
+          message, sourceIds: collection?.sourceIds,
+          ...(mode === 'generation' ? {
+            referenceId: reference?.id, recipient: selectedTemplate.company,
+            requiredReference: referenceLabel(selectedTemplate) ?? undefined,
+            currentDraft: draft ? {
+              seller: draft.seller, buyer: draft.buyer, due: draft.due,
+              items: draft.items, billingReference: draft.billingReference,
+            } : undefined,
+          } : {}),
+        })
+        response = { text: live.text, sourceIds: live.sourceIds }
+        if (mode === 'generation' && live.draft) {
+          const template = selectedTemplate.company ? selectedTemplate
+            : templates.find(item => item.company && item.company.toLowerCase() === live.draft?.buyer.toLowerCase()) ?? standardTemplate
+          const next = {
+            ...live.draft, template, buyer: template.company || live.draft.buyer,
+            items: live.draft.items.length ? live.draft.items : [emptyItem],
+          }
+          setDraft(next)
+          setSelectedTemplate(template)
+          setApproved(false)
+          setStatus('Draft updated')
+        }
+      } else if (mode === 'knowledge') {
+        const local = answerFromSources(message, sources, collection?.sourceIds ?? null)
+        response = { text: local.text, sourceIds: local.sourceId ? [local.sourceId] : [] }
       } else {
-        response = { text: draft
-          ? 'Try “Due date: 2027-01-15” or select Edit fields to update the draft.'
-          : 'Try “Create an invoice for [company]” or select New draft.' }
+        const next = draftFromMessage(message, draft, selectedTemplate, templates)
+        if (next) {
+          setDraft(next)
+          setSelectedTemplate(next.template)
+          setApproved(false)
+          setStatus('Draft updated')
+          const missing = missingDraftFields(next)
+          response = { text: missing.length ? `I updated the draft. Confirm the following fields: ${missing.join(', ')}.` : 'I updated the draft. You can review it now.' }
+        } else {
+          response = { text: draft
+            ? 'Try “Due date: 2027-01-15” or select Edit fields to update the draft.'
+            : 'Try “Create an invoice for [company]” or select New draft.' }
+        }
       }
+    } catch (error) {
+      response = { text: error instanceof Error ? error.message : 'The invoice assistant could not respond.' }
+    } finally {
+      setPending(previous => ({ ...previous, [mode]: false }))
     }
     setChats(previous => ({ ...previous, [mode]: [...previous[mode],
-      { role: 'user', text: message }, { role: 'assistant', ...response },
+      { role: 'assistant', ...response },
     ] }))
-    if (input) input.value = ''
     window.requestAnimationFrame(() => {
       const transcript = transcripts.current[mode]
       if (transcript) transcript.scrollTop = transcript.scrollHeight
@@ -261,11 +323,18 @@ export function InvoiceAssistant() {
 
   function conversation(mode: Space) {
     if (!chats[mode].length) {
+      const reviewed = sources.find(item => item.reviewed)
+      const questions = azure
+        ? mode === 'knowledge'
+          ? reviewed ? [`What are the invoice total and balance due for ${reviewed.invoiceNumber || reviewed.fileName}?`] : []
+          : ['Create a new invoice', ...(reference ? ['Create a new invoice using the line items from the selected source'] : [])]
+        : starterQuestions[mode]
+      if (!questions.length) return null
       return <div className="invoice-starters" role="group" aria-label={mode === 'knowledge' ? 'Sample questions' : 'Sample invoice requests'}>
         <p className="invoice-muted">{mode === 'knowledge' ? 'Sample questions' : 'Sample invoice requests'}</p>
         <div className="invoice-row">
-          {starterQuestions[mode].map(question => <button key={question} type="button" onClick={() => {
-            sendMessage(mode, question)
+          {questions.map(question => <button key={question} type="button" disabled={!enabled} onClick={() => {
+            void sendMessage(mode, question)
             inputs.current[mode]?.focus()
           }}>{question}</button>)}
         </div>
@@ -274,40 +343,85 @@ export function InvoiceAssistant() {
     return <div className="invoice-chat" role="log" aria-label={`${mode === 'knowledge' ? 'Knowledge' : 'Generation'} conversation`}
       ref={element => { if (element) transcripts.current[mode] = element }}>
       {chats[mode].map((message, index) => {
-        const citation = sources.find(item => item.id === message.sourceId)
+        const citations = sources.filter(item => message.sourceIds?.includes(item.id))
         return <div className={`invoice-message invoice-message-${message.role}`} key={index}>
           <p>{message.text}</p>
-          {citation && <div className="invoice-row">
-            <button type="button" className="invoice-link" onClick={() => setOverlay({ type: 'source', sourceId: citation.id })}>View source · p. {citation.page}</button>
-            <button type="button" className="invoice-link" onClick={() => handoff(citation)}>Use in generation <span aria-hidden="true">→</span></button>
-          </div>}
+          {citations.map(citation => <div className="invoice-row" key={citation.id}>
+            <button type="button" className="invoice-link" onClick={() => setOverlay({ type: 'source', sourceId: citation.id })}>
+              View source · {azure ? citation.invoiceNumber || citation.fileName : `p. ${citation.page}`}
+            </button>
+            {mode === 'knowledge' && <button type="button" className="invoice-link" onClick={() => handoff(citation)}>Use in generation <span aria-hidden="true">→</span></button>}
+          </div>)}
         </div>
       })}
+      {pending[mode] && <p className="invoice-muted">Working…</p>}
     </div>
   }
 
   function composer(mode: Space, placeholder: string) {
     function submit(event: FormEvent<HTMLFormElement>) {
       event.preventDefault()
-      sendMessage(mode, inputs.current[mode]?.value ?? '')
+      void sendMessage(mode, inputs.current[mode]?.value ?? '')
     }
     return <form className="invoice-composer" onSubmit={submit}>
       <textarea rows={1} maxLength={1000} required aria-label={placeholder} placeholder={placeholder}
         ref={input => { if (input) inputs.current[mode] = input }} />
-      <button type="submit" className="invoice-primary" aria-label={`Send ${mode} message`}>Send</button>
+      <button type="submit" className="invoice-primary" disabled={!enabled || pending[mode]} aria-label={`Send ${mode} message`}>Send</button>
     </form>
+  }
+
+  async function addFiles(files: File[]) {
+    if (!enabled) return
+    for (const file of files) {
+      const id = attachmentSequence.current++
+      if (!azure) {
+        setAttachments(previous => [...previous, { id, name: file.name, result: 'Selected locally' }])
+        setAttachmentsStatus('Selected locally. File processing requires the invoice backend.')
+        continue
+      }
+      setAttachments(previous => [...previous, { id, name: file.name, result: 'Processing…', processing: true }])
+      try {
+        const uploaded = await uploadInvoice(file)
+        setSources(previous => [uploaded, ...previous.filter(item => item.id !== uploaded.id)])
+        setAttachments(previous => previous.filter(item => item.id !== id))
+        setAttachmentsStatus(`Processed ${uploaded.fileName}`)
+      } catch (error) {
+        setAttachments(previous => previous.map(item => item.id === id ? {
+          ...item, processing: false, result: error instanceof Error ? error.message : 'Upload failed.',
+        } : item))
+      }
+    }
+  }
+
+  async function confirmSource(item: Source) {
+    setReviewing(true)
+    setReviewError('')
+    try {
+      const reviewed = azure ? await reviewInvoice(item.id) : { ...item, reviewed: true }
+      setSources(previous => previous.map(source => source.id === item.id ? reviewed : source))
+      setAttachmentsStatus(`Reviewed ${item.fileName}`)
+      close()
+    } catch (error) {
+      setReviewError(error instanceof Error ? error.message : 'Review could not be saved.')
+    } finally {
+      setReviewing(false)
+    }
   }
 
   return (
     <main className="invoice-page">
       <div className="invoice-shell print-hide">
         <header className="invoice-heading">
-          <Link to="/" className="invoice-back">← SovereignRisk AI</Link>
+          {!azure && <Link to="/" className="invoice-back">← SovereignRisk AI</Link>}
           <div className="invoice-row invoice-between">
-            <h1>Invoice Assistant</h1><span className="invoice-muted">Sample workspace</span>
+            <h1>Invoice Assistant</h1><span className="invoice-muted">{azure ? 'Azure workspace' : connection ? 'Sample workspace' : 'Connecting…'}</span>
           </div>
         </header>
-        <p className="invoice-demo-note">Sample invoices and simulated chat. Files you select stay in your browser.</p>
+        {connection?.mode === 'sample' && <p className="invoice-demo-note">Sample invoices and simulated chat. Files you select stay in your browser.</p>}
+        {connection?.mode === 'azure' && !connection.ready && <p className="invoice-demo-note" role="alert">
+          Set the missing or invalid Azure settings in the repo's .env file and restart. {connection.issues.join(' ')}
+        </p>}
+        {connectionError && <p className="invoice-demo-note" role="alert">{connectionError}</p>}
         <nav className="invoice-row invoice-space-switch" aria-label="Invoice chat spaces">
           {(['knowledge', 'generation'] as const).map(mode =>
             <button key={mode} type="button" aria-controls={`invoice-${mode}`} aria-pressed={space === mode} onClick={() => setSpace(mode)}>
@@ -318,21 +432,18 @@ export function InvoiceAssistant() {
           <section className="invoice-pane" id="invoice-knowledge" data-active={space === 'knowledge'} aria-labelledby="invoice-knowledge-title">
             <header className="invoice-row invoice-between invoice-pane-heading">
               <h2 id="invoice-knowledge-title">Invoice Knowledge</h2>
-              <button type="button" onClick={() => setOverlay({ type: 'collection' })}>RAG setup</button>
+              <button type="button" disabled={!enabled} onClick={() => setOverlay({ type: 'collection' })}>RAG setup</button>
             </header>
             {conversation('knowledge')}
             <section className="invoice-section" aria-labelledby="invoice-files-title">
               <div className="invoice-row invoice-between">
                 <h3 id="invoice-files-title">Source files</h3>
-                <button type="button" className="invoice-primary" onClick={() => fileInput.current?.click()}>Attach files</button>
+                <button type="button" className="invoice-primary" disabled={!enabled} onClick={() => fileInput.current?.click()}>Attach files</button>
               </div>
               <input type="file" multiple hidden ref={fileInput} aria-label="Choose invoice files" onChange={event => {
-                const selected = Array.from(event.currentTarget.files ?? [], file => ({ name: file.name, id: attachmentSequence.current++ }))
-                if (selected.length) {
-                  setAttachments(previous => [...previous, ...selected])
-                  setAttachmentsStatus('Selected locally. File processing requires the invoice backend.')
-                }
+                const selected = Array.from(event.currentTarget.files ?? [])
                 event.currentTarget.value = ''
+                void addFiles(selected)
               }} />
               <ul className="invoice-files">
                 {sources.map(item => <li key={item.id} className="invoice-row invoice-between">
@@ -341,14 +452,16 @@ export function InvoiceAssistant() {
                       setOverlay({ type: 'source', sourceId: item.id })}>{item.fileName}</button>
                     : <span>{item.fileName}</span>}
                   {item.reviewed ? <span className="invoice-muted">Reviewed</span>
-                    : <button type="button" onClick={() => setOverlay({ type: 'source', sourceId: item.id })}>Review OCR</button>}
+                    : <button type="button" onClick={() => setOverlay({ type: 'source', sourceId: item.id })}>
+                      {['pdf', 'image'].includes(item.format) ? 'Review OCR' : 'Review source'}
+                    </button>}
                 </li>)}
                 {attachments.map(file => <li key={file.id} className="invoice-row invoice-between">
-                  <span>{file.name}<small className="invoice-muted">Selected locally</small></span>
-                  <button type="button" className="invoice-link" aria-label={`Remove ${file.name}`} onClick={() => {
+                  <span>{file.name}<small className="invoice-muted" role="status">{file.result}</small></span>
+                  {!file.processing && <button type="button" className="invoice-link" aria-label={`Remove ${file.name}`} onClick={() => {
                     setAttachments(previous => previous.filter(item => item.id !== file.id))
                     setAttachmentsStatus(`Removed ${file.name}`)
-                  }}>Remove</button>
+                  }}>Remove</button>}
                 </li>)}
               </ul>
               <p className="invoice-muted invoice-status" role="status">{attachmentsStatus}</p>
@@ -359,7 +472,7 @@ export function InvoiceAssistant() {
           <section className="invoice-pane" id="invoice-generation" data-active={space === 'generation'} aria-labelledby="invoice-generation-title">
             <header className="invoice-row invoice-between invoice-pane-heading">
               <h2 id="invoice-generation-title">Invoice Generation</h2>
-              <button type="button" className="invoice-document-button" onClick={() => {
+              <button type="button" className="invoice-document-button" disabled={pending.generation} onClick={() => {
                 setDraft(newDraft(selectedTemplate))
                 setApproved(false)
                 setChats(previous => ({ ...previous, generation: [
@@ -371,18 +484,23 @@ export function InvoiceAssistant() {
             </header>
             <div className="invoice-template-bar">
               <label className="invoice-template-picker">Invoice template
-                <select value={selectedTemplate.id} onChange={event => {
+                <select value={selectedTemplate.id} disabled={pending.generation} onChange={event => {
                   const template = templates.find(item => item.id === event.target.value)
                   if (template) chooseTemplate(template)
                 }}>
                   {templates.map(template => <option key={template.id} value={template.id}>{templateLabel(template)}</option>)}
                 </select>
               </label>
-              <button type="button" className="invoice-template-button" onClick={() => setOverlay({ type: 'template' })}>Add company template</button>
+              <button type="button" className="invoice-template-button" disabled={pending.generation} onClick={() => setOverlay({ type: 'template' })}>Add company template</button>
             </div>
             <p className="invoice-muted invoice-status" role="status">{templateStatus}</p>
+            {azure && <div className="invoice-row invoice-between">
+              <p className="invoice-muted">Knowledge: {collection?.name ?? 'All reviewed invoices'}</p>
+              <button type="button" className="invoice-link" disabled={!enabled || pending.generation}
+                onClick={() => setOverlay({ type: 'collection' })}>Choose sources</button>
+            </div>}
             {reference && <div className="invoice-row invoice-between">
-              <p className="invoice-muted">Reference · {reference.invoiceNumber}</p>
+              <p className="invoice-muted">Reference · {reference.invoiceNumber || reference.fileName}</p>
               <button type="button" className="invoice-link" onClick={() => setReference(null)}>Remove reference</button>
             </div>}
             {conversation('generation')}
@@ -392,14 +510,14 @@ export function InvoiceAssistant() {
                   <h3 id="invoice-draft-title">Invoice preview</h3>
                   <span className="invoice-muted">{approved ? 'Approved' : 'Draft'}</span>
                 </div>
-                <button type="button" className="invoice-document-button" onClick={() => setOverlay({ type: 'edit' })}>Edit fields</button>
+                <button type="button" className="invoice-document-button" disabled={pending.generation} onClick={() => setOverlay({ type: 'edit' })}>Edit fields</button>
               </header>
               <DraftDetails draft={draft} />
               <div className="invoice-row invoice-between">
                 <p className="invoice-muted invoice-status" role="status">{status}</p>
                 {approved
                   ? <button type="button" className="invoice-document-button" onClick={() => window.print()}>Print / Save PDF</button>
-                  : <button type="button" className="invoice-document-button" onClick={() =>
+                  : <button type="button" className="invoice-document-button" disabled={pending.generation} onClick={() =>
                     setOverlay(missingDraftFields(draft).length ? { type: 'edit', forApproval: true } : { type: 'approval' })}>Review &amp; approve</button>}
               </div>
             </section>}
@@ -421,22 +539,21 @@ export function InvoiceAssistant() {
           close()
         }} />
       </Dialog>}
-      {source && <Dialog title={source.reviewed ? 'Source evidence' : 'Review sample OCR'} close={close} wide>
+      {source && <Dialog title={source.reviewed ? 'Source evidence' : azure ? 'Review extracted fields' : 'Review sample OCR'} close={close} wide>
         <div className="invoice-form">
           <div className="invoice-row invoice-between">
             <p>{source.fileName} · Page {source.page}</p>
             <div className="invoice-row">
-              {source.url && <a className="invoice-button" href={source.format === 'pdf' ? `${source.url}#page=${source.page}` : source.url}
-                target="_blank" rel="noreferrer">Open original ↗</a>}
+              {source.url && <a className="invoice-button" href={!azure && source.format === 'pdf' ? `${source.url}#page=${source.page}` : source.url}
+                target="_blank" rel="noreferrer">{azure ? 'Download original' : 'Open original ↗'}</a>}
               {source.reviewed ? <button type="button" className="invoice-primary" onClick={() => handoff(source)}>Use in generation</button>
-                : <button type="button" className="invoice-primary" onClick={() => {
-                  setSources(previous => previous.map(item => item.id === source.id ? { ...item, reviewed: true } : item))
-                  setAttachmentsStatus('Freight scan reviewed')
-                  close()
-                }}>Confirm extracted fields</button>}
+                : <button type="button" className="invoice-primary" disabled={reviewing} onClick={() => { void confirmSource(source) }}>
+                  {reviewing ? 'Saving review…' : 'Confirm extracted fields'}
+                </button>}
             </div>
           </div>
-          <SourceEvidence key={source.id} source={source} />
+          {reviewError && <p role="alert">{reviewError}</p>}
+          {azure ? <AzureSourceEvidence key={source.id} source={source} /> : <SourceEvidence key={source.id} source={source} />}
         </div>
       </Dialog>}
       {draft && overlay?.type === 'edit' && <Dialog title="Edit invoice" close={close}>
@@ -449,21 +566,21 @@ export function InvoiceAssistant() {
           else close()
         }} />
       </Dialog>}
-      {draft && overlay?.type === 'approval' && <Dialog title="Review sample invoice" close={close}>
+      {draft && overlay?.type === 'approval' && <Dialog title={azure ? 'Review invoice' : 'Review sample invoice'} close={close}>
         <div className="invoice-form">
           <DraftDetails draft={draft} showSeller />
           <div className="invoice-row">
             <button type="button" className="invoice-document-button" onClick={() => {
               if (missingDraftFields(draft).length) return
               setApproved(true)
-              setStatus('Sample invoice approved')
+              setStatus(azure ? 'Invoice approved for this session' : 'Sample invoice approved')
               close()
-            }}>Approve sample invoice</button>
+            }}>{azure ? 'Approve invoice' : 'Approve sample invoice'}</button>
           </div>
         </div>
       </Dialog>}
       {draft && approved && <article className="invoice-print">
-        <h1>Sample invoice</h1>
+        <h1>{azure ? 'Invoice' : 'Sample invoice'}</h1>
         <DraftDetails draft={draft} showSeller />
       </article>}
     </main>

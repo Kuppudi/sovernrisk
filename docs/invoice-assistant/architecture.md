@@ -1,6 +1,38 @@
 # Invoice assistant: two-chat architecture
 
-Design date: December 8, 2026. The React workspace is available at `/invoices` in sample mode. The production services in this architecture are proposed.
+Design date: December 8, 2026. The React workspace runs in sample mode on the standard app and in Azure mode with the dedicated local launcher. The multi-user production services in this architecture are proposed.
+
+## Run the Invoice Assistant locally
+
+Open the repo in VS Code. From its root:
+
+```powershell
+npm --prefix app run invoices:setup
+npm --prefix app run invoices:check
+npm --prefix app run invoices
+```
+
+Use Node 22.12+ and Python 3.13. Open [the local invoice workspace](http://127.0.0.1:8010/invoices). To use another port, run `npm --prefix app run invoices -- --port 8011`. The launcher binds to loopback and does not require PostgreSQL, the simulator, training or Azure deployment. Setup is needed on a fresh checkout or after dependency changes. The Azure-backed app is separate from the published/sample frontend.
+
+Add only missing variables from [the example](../../.env.example) to the existing, ignored root `.env`. Enter credentials locally. Keep the approved private endpoint or VPN connection active.
+
+| Connection | Environment variables | What to supply |
+| --- | --- | --- |
+| Document Intelligence | `AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT`, `AZURE_DOCUMENT_INTELLIGENCE_API_KEY` | Existing HTTPS resource endpoint and its key |
+| Azure OpenAI | `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, `AZURE_OPENAI_API_KEY` | Existing root URL or `/openai/v1` endpoint, chat deployment name supporting JSON output, and its key |
+| Blob | `AZURE_STORAGE_CONNECTION_STRING`, `BLOB_INVOICES_CONTAINER` | Existing account connection string and a verified private container reserved for invoices |
+| Cosmos DB for NoSQL | `COSMOS_ENDPOINT`, `COSMOS_KEY`, `COSMOS_DATABASE`, `COSMOS_INVOICES_CONTAINER` | Existing account HTTPS endpoint, key, database and invoice container with partition key `/tenant_id` |
+| Local workspace | `INVOICE_WORKSPACE_ID` | Stable workspace ID. This becomes the partition value and part of the Blob prefix |
+
+`invoices:check` validates configuration and reads the Blob and Cosmos container metadata. It does not create resources or test model inference. Verify live OCR and chat from the workspace with a fictional file such as `docs/sample-invoices/pdf/03_international_goods.pdf`: attach it, review the extracted fields, ask for its total with a source citation, select **Use in generation**, and ask for a draft that uses its line items. Refresh and confirm the reviewed document remains listed. This smoke test writes the sample file and its record to the configured Azure containers. Leave cloud resources and networking unchanged if a check fails.
+
+The local path accepts PDF, PNG and JPEG for invoice OCR, DOCX and XLSX for layout extraction, and UTF-8 TXT and CSV for text parsing. PDF and image previews show available source coordinates. Sources become retrievable after manual review. Both chats use the same Azure-backed, keyword-ranked search over reviewed Cosmos documents. Generation uses the active collection and can also use a pinned reviewed document. This first local version does not need an embedding deployment or a separate search index. Draft editing, approval and print-to-PDF are local session actions, and company templates are browser settings. The single local workspace is intended for one operator and should stay on loopback.
+
+Azure references: [Document Intelligence analyze API](https://learn.microsoft.com/en-us/rest/api/aiservices/document-models/analyze-document?view=rest-aiservices-v4.0+%282024-11-30%29), [Azure OpenAI chat API](https://learn.microsoft.com/en-us/azure/foundry/openai/latest), [Cosmos DB for NoSQL Python SDK](https://learn.microsoft.com/en-us/azure/cosmos-db/quickstart-python).
+
+### Prompt for VS Code Copilot
+
+> Set up and run only the Azure-backed Invoice Assistant using the "Run the Invoice Assistant locally" section in docs/invoice-assistant/architecture.md. Preserve the root .env and fill in only missing settings using our existing, verified Azure resources. If a value is unavailable, list the variable name so I can enter it locally. Never display credentials. Run invoices:setup, invoices:check and invoices from the repo root. Once the read-only checks pass, verify upload, OCR, reviewed Knowledge retrieval and Generation with the fictional sample PDF in the dedicated invoice workspace. Report which live checks passed and the local URL. Keep Azure provisioning, networking, deployment and the sovereign-risk simulator out of this setup.
 
 One invoice workspace has two separate chat spaces: **Invoice Knowledge** for upload, extraction, OCR, review and RAG; and **Invoice Generation** for creating an editable invoice and exporting a reviewed version. They share identity, authorized invoice records and source references, but keep separate conversations and operations.
 

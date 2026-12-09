@@ -1,5 +1,8 @@
 # Copilot runbook: local setup, then Blob/Cosmos migration
 
+For the Invoice Assistant only, use the [local Azure invoice setup](../docs/invoice-assistant/architecture.md#run-the-invoice-assistant-locally).
+It uses its own local start command and does not require this simulator or storage migration runbook.
+
 Execute this runbook in **Copilot Agent inside Windows VS Code**, using a session
 on the computer where the app will run. Perform the work, not just a proposed plan.
 The objective is a verified local baseline, implementation of the Blob/Cosmos-only

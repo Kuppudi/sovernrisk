@@ -261,6 +261,7 @@
 .invoice-evidence-fields dl { display: grid; gap: 3px; margin: 0; }
 .invoice-evidence-fields dt { color: var(--invoice-muted); font-size: 12px; }
 .invoice-evidence-fields dd { margin: 0; font-size: 13px; line-height: 1.4; }
+.invoice-extracted-text { white-space: pre-wrap; }
 .invoice-print { display: none; }
 .site-header .site-invoice-link { margin-inline-start: auto; color: #1454c3; font-weight: 600; }
 .site-invoice-link:hover { text-decoration: underline; }

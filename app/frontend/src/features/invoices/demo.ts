@@ -6,10 +6,11 @@ import freightRegions from './evidence/freight.json'
 
 export type HighlightCategory = 'company' | 'item' | 'amount' | 'detail'
 export type DocumentEvidence = {
-  image: string
+  image?: string | null
+  text?: string
   // Positions are fractions of the source page, measured from its top left.
   regions: Array<{
-    category: string; label: string; value: string; x: number; y: number; width: number; height: number
+    category: string; label: string; value: string; x?: number; y?: number; width?: number; height?: number
   }>
 }
 
@@ -18,14 +19,15 @@ export type Source = {
   fileName: string
   invoiceNumber: string
   currency: string
-  total: number
-  balance: number
+  total?: number
+  balance?: number
   page: number
+  pageCount?: number
   url?: string
-  format: 'pdf' | 'image'
+  format: 'pdf' | 'image' | 'word' | 'spreadsheet' | 'text'
   evidence?: DocumentEvidence
   reviewed: boolean
-  terms: RegExp
+  terms?: RegExp
 }
 
 export const sampleSources: Source[] = [
@@ -184,7 +186,7 @@ export function draftFromMessage(message: string, current: Draft | null, selecte
 }
 
 export function answerFromSources(question: string, sources: readonly Source[], scope: string[] | null) {
-  const matches = sources.filter(source => source.terms.test(question))
+  const matches = sources.filter(source => source.terms?.test(question))
   const accessible = matches.filter(source => source.reviewed && (scope === null || scope.includes(source.id)))
   if (accessible.length > 1) return { text: 'Which invoice should I look up? Ask about the international goods or freight invoice.' }
   const source = accessible[0]
@@ -192,6 +194,9 @@ export function answerFromSources(question: string, sources: readonly Source[], 
     if (matches.some(match => !match.reviewed)) return { text: 'Review the sample OCR fields before asking about that invoice.' }
     if (matches.length) return { text: 'That invoice is outside this collection. Add it in RAG setup to ask about it.' }
     return { text: 'Try a sample question about the balance or total on the international goods or freight invoice.' }
+  }
+  if (source.balance === undefined || source.total === undefined) {
+    return { text: 'This invoice does not have sample amount data.' }
   }
   return {
     text: `Invoice ${source.invoiceNumber} has ${formatMoney(source.balance, source.currency)} due. Its total is ${formatMoney(source.total, source.currency)}.`,
