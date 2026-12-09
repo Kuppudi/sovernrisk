@@ -1,0 +1,92 @@
+[
+  {
+    "category": "company",
+    "label": "Seller",
+    "value": "Redwood Freight Logistics LLC",
+    "x": 0.0792,
+    "y": 0.1197,
+    "width": 0.2523,
+    "height": 0.0152
+  },
+  {
+    "category": "company",
+    "label": "Buyer",
+    "value": "Oakline Manufacturing Inc.",
+    "x": 0.0792,
+    "y": 0.2686,
+    "width": 0.2007,
+    "height": 0.0152
+  },
+  {
+    "category": "detail",
+    "label": "Invoice number",
+    "value": "RFL-2026-8041",
+    "x": 0.14,
+    "y": 0.1793,
+    "width": 0.1218,
+    "height": 0.0152
+  },
+  {
+    "category": "detail",
+    "label": "Due date",
+    "value": "December 16, 2026",
+    "x": 0.1137,
+    "y": 0.2013,
+    "width": 0.1499,
+    "height": 0.0152
+  },
+  {
+    "category": "item",
+    "label": "Service",
+    "value": "Pallet linehaul",
+    "x": 0.0858,
+    "y": 0.4802,
+    "width": 0.098,
+    "height": 0.0139
+  },
+  {
+    "category": "item",
+    "label": "Service",
+    "value": "Fuel surcharge",
+    "x": 0.0858,
+    "y": 0.5047,
+    "width": 0.1046,
+    "height": 0.0139
+  },
+  {
+    "category": "item",
+    "label": "Service",
+    "value": "Liftgate service",
+    "x": 0.0858,
+    "y": 0.5292,
+    "width": 0.1054,
+    "height": 0.0139
+  },
+  {
+    "category": "item",
+    "label": "Service",
+    "value": "Delivery appointment",
+    "x": 0.0858,
+    "y": 0.5537,
+    "width": 0.1446,
+    "height": 0.0139
+  },
+  {
+    "category": "amount",
+    "label": "Invoice total",
+    "value": "1,146.60",
+    "x": 0.8509,
+    "y": 0.6307,
+    "width": 0.0637,
+    "height": 0.0139
+  },
+  {
+    "category": "amount",
+    "label": "Balance due",
+    "value": "1,146.60",
+    "x": 0.8509,
+    "y": 0.6826,
+    "width": 0.0637,
+    "height": 0.0139
+  }
+]

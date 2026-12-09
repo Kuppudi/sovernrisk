@@ -33,5 +33,6 @@ def add_frontend_routes(app: FastAPI, directory: Path) -> None:
     @app.get("/reports", include_in_schema=False)
     @app.get("/explorer", include_in_schema=False)
     @app.get("/simulator", include_in_schema=False)
+    @app.get("/invoices", include_in_schema=False)
     def frontend_page():
         return FileResponse(index_file, headers={"Cache-Control": "no-cache"})

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1250" viewBox="0 0 1680 1250">
+<title>Invoice assistant | service architecture</title>
+<desc>Two chat spaces, one authorized API, shared evidence and independent background processing</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="38" font-family="Arial, DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Invoice assistant | service architecture</text>
+<text x="40" y="88" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">Two chat spaces, one authorized API, shared evidence and independent background processing</text>
+<text x="40" y="135" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">BROWSER  /  React + TypeScript</text>
+<rect x="40" y="170" width="770" height="115" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="187" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">1  Invoice Knowledge chat</text>
+<text x="60" y="223" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Upload files, review extraction, configure RAG, ask with citations</text>
+<rect x="850" y="170" width="790" height="115" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="870" y="187" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">2  Invoice Generation chat</text>
+<text x="870" y="223" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Describe an invoice, edit a draft, review, approve and export</text>
+<polyline points="425,285 425,350" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="425.00,350.00 419.92,340.24 430.08,340.24" fill="#7890a6"/>
+<polyline points="1245,285 1245,350" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1245.00,350.00 1239.92,340.24 1250.08,340.24" fill="#7890a6"/>
+<text x="650" y="308" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#50647a" text-anchor="middle" dominant-baseline="text-before-edge">HTTPS + user token</text>
+<rect x="40" y="350" width="1600" height="115" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="367" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">FastAPI | shared API and chat orchestration</text>
+<text x="60" y="403" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Entra user-token validation + workspace/record authorization | Separate conversation modes | Job status + streamed answers</text>
+<polyline points="840,465 840,500" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="280,500 1400,500" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="280,500 280,540" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="280.00,540.00 274.92,530.24 285.08,530.24" fill="#7890a6"/>
+<polyline points="840,500 840,540" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="840.00,540.00 834.92,530.24 845.08,530.24" fill="#7890a6"/>
+<polyline points="1400,500 1400,540" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1400.00,540.00 1394.92,530.24 1405.08,530.24" fill="#7890a6"/>
+<rect x="40" y="540" width="480" height="135" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="557" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Document ingestion</text>
+<text x="60" y="593" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Upload, scan, route and normalize</text>
+<text x="60" y="623" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Field validation + human review</text>
+<rect x="600" y="540" width="480" height="135" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="620" y="557" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">Knowledge / RAG service</text>
+<text x="620" y="593" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Collections + exact invoice lookup</text>
+<text x="620" y="623" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Scoped retrieval + cited answers</text>
+<rect x="1160" y="540" width="480" height="135" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="1180" y="557" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Invoice generation service</text>
+<text x="1180" y="593" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Structured drafts + decimal totals</text>
+<text x="1180" y="623" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Versioned approval + export jobs</text>
+<polyline points="280,675 280,740" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="280.00,740.00 274.92,730.24 285.08,730.24" fill="#7890a6"/>
+<polyline points="840,675 840,740" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="840.00,740.00 834.92,730.24 845.08,730.24" fill="#7890a6"/>
+<polyline points="1400,675 1400,740" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1400.00,740.00 1394.92,730.24 1405.08,730.24" fill="#7890a6"/>
+<rect x="40" y="740" width="480" height="145" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="60" y="757" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">Queue + Python worker</text>
+<text x="60" y="793" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Storage Queue (proposed) + outbox</text>
+<text x="60" y="822" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">OCR / index / render jobs</text>
+<text x="60" y="851" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Leases, retries, poison queue</text>
+<rect x="600" y="740" width="1040" height="145" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="620" y="757" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">Protected adapters | shared code used by API and workers</text>
+<text x="620" y="793" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Blob / Cosmos / OCR / model / template-renderer adapters</text>
+<text x="620" y="823" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Private data access; existing service keys remain server-side</text>
+<text x="620" y="853" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Index and export requests also enqueue durable worker jobs</text>
+<polyline points="520,812 600,812" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="600.00,812.00 590.24,817.08 590.24,806.92" fill="#7890a6"/>
+<text x="40" y="927" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">AZURE DEPENDENCIES  /  Calls are made from the server, never directly from the browser</text>
+<polyline points="1120,885 1120,980" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="225,980 1455,980" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="225,980 225,1020" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="225.00,1020.00 219.92,1010.24 230.08,1010.24" fill="#7890a6"/>
+<polyline points="635,980 635,1020" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="635.00,1020.00 629.92,1010.24 640.08,1010.24" fill="#7890a6"/>
+<polyline points="1045,980 1045,1020" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1045.00,1020.00 1039.92,1010.24 1050.08,1010.24" fill="#7890a6"/>
+<polyline points="1455,980 1455,1020" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1455.00,1020.00 1449.92,1010.24 1460.08,1010.24" fill="#7890a6"/>
+<rect x="40" y="1020" width="370" height="155" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="1037" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Blob Storage</text>
+<text x="60" y="1073" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Originals + derived artifacts</text>
+<text x="60" y="1101" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Approved PDF/DOCX exports</text>
+<text x="60" y="1129" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Quarantine + versioned files</text>
+<rect x="450" y="1020" width="370" height="155" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="470" y="1037" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">Cosmos DB for NoSQL</text>
+<text x="470" y="1073" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Invoices, chats, drafts, jobs</text>
+<text x="470" y="1101" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Collections, chunks, vectors</text>
+<text x="470" y="1129" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Approvals + durable audit</text>
+<rect x="860" y="1020" width="370" height="155" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="880" y="1037" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Document Intelligence</text>
+<text x="880" y="1073" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Invoice OCR + field extraction</text>
+<text x="880" y="1101" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Page evidence + confidence</text>
+<text x="880" y="1129" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Read / Layout when needed</text>
+<rect x="1270" y="1020" width="370" height="155" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="1290" y="1037" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Azure OpenAI</text>
+<text x="1290" y="1073" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Embeddings + grounded chat</text>
+<text x="1290" y="1101" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Schema-constrained drafting</text>
+<text x="1290" y="1129" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">No authority over payments</text>
+<text x="40" y="1210" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">PROPOSED DESIGN  |  December 8, 2026  |  Components and flows are not deployed</text>
+</svg>

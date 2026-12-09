@@ -13,6 +13,7 @@ import {
 import { ErrorBoundary } from './components/UI'
 import { Layout } from './components/Layout'
 import { Dashboard } from './pages/Dashboard'
+import { InvoiceAssistant } from './pages/InvoiceAssistant'
 import { Simulator } from './pages/Simulator'
 import './styles.css'
 
@@ -40,6 +41,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
       <QueryClientProvider client={client}>
         <BrowserRouter>
           <Routes>
+            <Route path="invoices" element={<InvoiceAssistant />} />
             <Route element={<Layout />}>
               <Route index element={<Dashboard />} />
               <Route path="simulator" element={<Simulator />} />

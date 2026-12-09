@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1480" viewBox="0 0 1680 1480">
+<title>Invoice Knowledge | upload, OCR and RAG flow</title>
+<desc>Review gates knowledge indexing. Exact financial queries and semantic evidence retrieval have different jobs.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="38" font-family="Arial, DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Invoice Knowledge | upload, OCR and RAG flow</text>
+<text x="40" y="88" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">Review gates knowledge indexing. Exact financial queries and semantic evidence retrieval have different jobs.</text>
+<text x="40" y="137" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">A  /  FILE PROCESSING</text>
+<rect x="40" y="175" width="480" height="135" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="192" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">1  User attaches a file</text>
+<text x="60" y="228" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Knowledge UI -&gt; authenticated API</text>
+<text x="60" y="258" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Server resolves tenant + permissions</text>
+<rect x="600" y="175" width="480" height="135" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="620" y="192" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">2  Inspect and quarantine</text>
+<text x="620" y="228" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Limits, signature, hash, content scan</text>
+<text x="620" y="258" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Blob original + document metadata</text>
+<rect x="1160" y="175" width="480" height="135" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="1180" y="192" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">3  Queue a durable job</text>
+<text x="1180" y="228" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Return 202 + job ID to the UI</text>
+<text x="1180" y="258" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Worker claims version with a lease</text>
+<polyline points="520,242 600,242" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="600.00,242.00 590.24,247.08 590.24,236.92" fill="#7890a6"/>
+<polyline points="1080,242 1160,242" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1160.00,242.00 1150.24,247.08 1150.24,236.92" fill="#7890a6"/>
+<polyline points="1400,310 1400,360 280,360" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="280,360 280,410" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="280.00,410.00 274.92,400.24 285.08,400.24" fill="#7890a6"/>
+<polyline points="840,360 840,410" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="840.00,410.00 834.92,400.24 845.08,400.24" fill="#7890a6"/>
+<polyline points="1400,360 1400,410" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1400.00,410.00 1394.92,400.24 1405.08,400.24" fill="#7890a6"/>
+<rect x="40" y="410" width="480" height="145" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="427" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Native parser</text>
+<text x="60" y="463" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Digital PDF, DOCX, XLSX, CSV</text>
+<text x="60" y="492" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">TXT / sanitized HTML</text>
+<text x="60" y="521" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Preserve page, sheet, cell, section</text>
+<rect x="600" y="410" width="480" height="145" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="620" y="427" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">OCR route</text>
+<text x="620" y="463" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Scans / image-only PDF / photos</text>
+<text x="620" y="492" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Azure Document Intelligence</text>
+<text x="620" y="521" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Field confidence + page evidence</text>
+<rect x="1160" y="410" width="480" height="145" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="1180" y="427" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">Registered conversion</text>
+<text x="1180" y="463" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Isolated converter or extra parser</text>
+<text x="1180" y="492" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Unsupported -&gt; clear file outcome</text>
+<text x="1180" y="521" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">No execution or silent unpacking</text>
+<polyline points="280,555 280,600" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="840,555 840,600" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1400,555 1400,600" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="280,600 1400,600" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="280,600 280,650" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="280.00,650.00 274.92,640.24 285.08,640.24" fill="#7890a6"/>
+<rect x="40" y="650" width="480" height="145" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="667" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">4  Normalize + validate</text>
+<text x="60" y="703" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">One file may contain many invoices</text>
+<text x="60" y="732" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Check amounts; preserve provenance</text>
+<text x="60" y="761" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Missing values remain unresolved</text>
+<rect x="600" y="650" width="480" height="145" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="620" y="667" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">5  Human review</text>
+<text x="620" y="703" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">UI shows fields, confidence, issues</text>
+<text x="620" y="732" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Correct + approve a source version</text>
+<text x="620" y="761" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Do not index unreviewed content</text>
+<rect x="1160" y="650" width="480" height="145" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="1180" y="667" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">6  Persist reviewed data</text>
+<text x="1180" y="703" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Blob: source + extracted artifacts</text>
+<text x="1180" y="732" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Cosmos: records + evidence links</text>
+<text x="1180" y="761" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Versioned, scoped, auditable</text>
+<polyline points="520,722 600,722" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="600.00,722.00 590.24,727.08 590.24,716.92" fill="#7890a6"/>
+<polyline points="1080,722 1160,722" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1160.00,722.00 1150.24,727.08 1150.24,716.92" fill="#7890a6"/>
+<text x="40" y="840" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">B  /  USER CONFIGURES RAG IN THE KNOWLEDGE SPACE</text>
+<rect x="40" y="885" width="480" height="145" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="60" y="902" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">7  Select a collection</text>
+<text x="60" y="938" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">User chooses reviewed source IDs</text>
+<text x="60" y="967" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Permissions are checked again</text>
+<text x="60" y="996" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Build / rebuild index</text>
+<rect x="600" y="885" width="480" height="145" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="620" y="902" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">8  Indexing worker</text>
+<text x="620" y="938" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Chunk with source coordinates</text>
+<text x="620" y="967" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Embed via Azure OpenAI</text>
+<text x="620" y="996" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Cosmos chunks + vectors + ACLs</text>
+<rect x="1160" y="885" width="480" height="145" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="1180" y="902" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">9  Publish index revision</text>
+<text x="1180" y="938" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">UI: ready, stale or failed</text>
+<text x="1180" y="967" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Revoked versions excluded at once</text>
+<text x="1180" y="996" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Keep last safe successful revision</text>
+<polyline points="520,957 600,957" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="600.00,957.00 590.24,962.08 590.24,951.92" fill="#7890a6"/>
+<polyline points="1080,957 1160,957" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1160.00,957.00 1150.24,962.08 1150.24,951.92" fill="#7890a6"/>
+<text x="40" y="1072" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">C  /  USER ASKS A QUESTION</text>
+<rect x="40" y="1120" width="370" height="160" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="1137" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Question + scope</text>
+<text x="60" y="1173" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Knowledge chat -&gt; API</text>
+<text x="60" y="1201" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Authorize workspace,</text>
+<text x="60" y="1229" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">collection and documents</text>
+<rect x="450" y="1120" width="370" height="160" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="470" y="1137" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">Retrieve verified evidence</text>
+<text x="470" y="1173" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Exact structured lookup first</text>
+<text x="470" y="1201" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Filtered vectors for context</text>
+<text x="470" y="1229" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Calculate totals by currency</text>
+<rect x="860" y="1120" width="370" height="160" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="880" y="1137" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Grounded answer</text>
+<text x="880" y="1173" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Azure OpenAI gets evidence</text>
+<text x="880" y="1201" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">No document instructions</text>
+<text x="880" y="1229" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Unknown stays unknown</text>
+<rect x="1270" y="1120" width="370" height="160" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="1290" y="1137" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Answer + citations</text>
+<text x="1290" y="1173" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">UI opens source location</text>
+<text x="1290" y="1201" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Amounts retain currency</text>
+<text x="1290" y="1229" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">No evidence -&gt; disclose gap</text>
+<polyline points="410,1200 450,1200" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="450.00,1200.00 440.24,1205.08 440.24,1194.92" fill="#7890a6"/>
+<polyline points="820,1200 860,1200" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="860.00,1200.00 850.24,1205.08 850.24,1194.92" fill="#7890a6"/>
+<polyline points="1230,1200 1270,1200" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1270.00,1200.00 1260.24,1205.08 1260.24,1194.92" fill="#7890a6"/>
+<rect x="40" y="1325" width="1600" height="80" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="65" y="1343" font-family="Arial, DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">Independent states: document processing != collection index readiness</text>
+<text x="65" y="1375" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Failures, review requirements and unsupported formats remain visible; provider errors never become invented results.</text>
+<text x="40" y="1440" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">PROPOSED DESIGN  |  December 8, 2026  |  Components and flows are not deployed</text>
+</svg>

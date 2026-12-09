@@ -1,0 +1,74 @@
+[
+  {
+    "category": "company",
+    "label": "Seller",
+    "value": "Baltic Precision Components GmbH",
+    "x": 0.0672,
+    "y": 0.1293,
+    "width": 0.4105,
+    "height": 0.019
+  },
+  {
+    "category": "company",
+    "label": "Buyer",
+    "value": "Atlas Manufacturing Inc.",
+    "x": 0.0672,
+    "y": 0.298,
+    "width": 0.1823,
+    "height": 0.0131
+  },
+  {
+    "category": "detail",
+    "label": "Invoice number",
+    "value": "BPC-EXP-2026-209",
+    "x": 0.7446,
+    "y": 0.0837,
+    "width": 0.1882,
+    "height": 0.0166
+  },
+  {
+    "category": "detail",
+    "label": "Due date",
+    "value": "2026-12-20",
+    "x": 0.8488,
+    "y": 0.1519,
+    "width": 0.084,
+    "height": 0.0131
+  },
+  {
+    "category": "item",
+    "label": "Line item",
+    "value": "Sealed ball bearing, model 6204",
+    "x": 0.084,
+    "y": 0.4678,
+    "width": 0.2353,
+    "height": 0.0131
+  },
+  {
+    "category": "item",
+    "label": "Line item",
+    "value": "Flexible shaft coupling, 25 mm",
+    "x": 0.084,
+    "y": 0.5248,
+    "width": 0.2269,
+    "height": 0.0131
+  },
+  {
+    "category": "amount",
+    "label": "Invoice total",
+    "value": "3,420.20",
+    "x": 0.8504,
+    "y": 0.6923,
+    "width": 0.0656,
+    "height": 0.0131
+  },
+  {
+    "category": "amount",
+    "label": "Balance due",
+    "value": "EUR 2,420.20",
+    "x": 0.7827,
+    "y": 0.756,
+    "width": 0.1333,
+    "height": 0.0166
+  }
+]

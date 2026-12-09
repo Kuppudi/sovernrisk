@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1170" viewBox="0 0 1680 1170">
+<title>Invoice assistant | frontend workspace</title>
+<desc>Desktop: two chat spaces side by side. Small screens: two tabs with the same scoped backend.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="38" font-family="Arial, DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Invoice assistant | frontend workspace</text>
+<text x="40" y="88" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">Desktop: two chat spaces side by side. Small screens: two tabs with the same scoped backend.</text>
+<rect x="40" y="145" width="1600" height="75" rx="14" fill="#17324d" stroke="#17324d"/>
+<text x="65" y="166" font-family="Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="white" text-anchor="start" dominant-baseline="text-before-edge">INVOICE ASSISTANT</text>
+<text x="550" y="171" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="white" text-anchor="start" dominant-baseline="text-before-edge">Company / department  |  Authorized workspace</text>
+<text x="1580" y="171" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="white" text-anchor="end" dominant-baseline="text-before-edge">History  /  Profile</text>
+<rect x="40" y="245" width="780" height="630" rx="14" fill="#fbfdff" stroke="#2367ad"/>
+<rect x="860" y="245" width="780" height="630" rx="14" fill="#fdfbff" stroke="#7453a2"/>
+<text x="65" y="266" font-family="Arial, DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">1  INVOICE KNOWLEDGE</text>
+<text x="885" y="266" font-family="Arial, DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">2  INVOICE GENERATION</text>
+<rect x="65" y="325" width="330" height="215" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="85" y="342" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Documents</text>
+<text x="85" y="378" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Attach any file</text>
+<text x="85" y="406" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Show capability / errors</text>
+<text x="85" y="434" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Extraction + review status</text>
+<text x="85" y="462" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Open source and fields</text>
+<rect x="420" y="325" width="375" height="215" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="440" y="342" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">RAG setup drawer</text>
+<text x="440" y="378" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Collection + selected sources</text>
+<text x="440" y="406" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Reviewed documents only</text>
+<text x="440" y="434" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Build / rebuild index</text>
+<text x="440" y="462" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Ready / stale / failed</text>
+<rect x="65" y="565" width="730" height="160" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="85" y="582" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Knowledge conversation</text>
+<text x="85" y="618" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">User: What is the balance on invoice INV-42?</text>
+<text x="85" y="646" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Assistant: Verified amount + currency + source citation</text>
+<text x="85" y="674" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Evidence opens the authorized page, sheet or section</text>
+<rect x="65" y="750" width="730" height="95" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="85" y="767" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Ask about selected invoices...</text>
+<text x="85" y="803" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Attach files  |  Choose collection  |  Send</text>
+<rect x="885" y="325" width="730" height="180" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="905" y="342" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Generation conversation</text>
+<text x="905" y="378" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">User: Create an invoice for these items and this buyer.</text>
+<text x="905" y="406" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Assistant: Please confirm currency and payment terms.</text>
+<text x="905" y="434" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Inputs: organization profile + optional selected evidence</text>
+<rect x="885" y="530" width="730" height="195" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="905" y="547" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Editable invoice preview | DRAFT v3</text>
+<text x="905" y="583" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Seller / buyer / line items / dates / terms</text>
+<text x="905" y="611" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Calculated subtotal, discount, tax, total and balance</text>
+<text x="905" y="639" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Missing fields and validation warnings stay visible</text>
+<text x="905" y="667" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Review -&gt; approve this version -&gt; export PDF / DOCX</text>
+<rect x="885" y="750" width="730" height="95" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="905" y="767" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Describe or revise the invoice...</text>
+<text x="905" y="803" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Select template  |  Add details  |  Send</text>
+<rect x="40" y="900" width="1600" height="75" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="65" y="922" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">Selected reviewed fields</text>
+<polyline points="365,938 640,938" fill="none" stroke="#137e76" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="640.00,938.00 630.24,943.08 630.24,932.92" fill="#137e76"/>
+<text x="495" y="910" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#137e76" text-anchor="middle" dominant-baseline="text-before-edge">Use in generation</text>
+<text x="665" y="922" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">API reauthorizes + pins source versions; chat histories remain separate</text>
+<rect x="40" y="1010" width="1600" height="90" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="1027" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Frontend connection</text>
+<text x="60" y="1063" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">/api/invoices/*  |  HTTPS JSON + multipart upload  |  202 + job polling  |  Authenticated chat stream or JSON</text>
+<text x="40" y="1130" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">PROPOSED DESIGN  |  December 8, 2026  |  Components and flows are not deployed</text>
+</svg>

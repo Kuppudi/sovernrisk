@@ -33,6 +33,7 @@ export function Layout() {
           </span>
           <span>SovereignRisk AI</span>
         </Link>
+        <Link to="/invoices" className="site-invoice-link">Invoice Assistant</Link>
         <span
           title={connectionLabel}
           aria-label={connectionLabel}

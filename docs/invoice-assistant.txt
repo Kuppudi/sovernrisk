@@ -1,6 +1,14 @@
-The invoice assistant documentation has moved to:
+Invoice assistant implementation documentation:
 
-  docs/invoice-assist/
+  invoice-assist/  (repository root)
 
 Start with README.txt, then use instructions.txt, test-report.txt and
 implementation-notes.txt.
+
+Two-chat frontend, backend services, OCR/RAG and invoice-generation architecture:
+
+  docs/invoice-assistant/architecture.md
+
+Four diagrams, with PNG previews, editable SVGs and rendering source:
+
+  docs/diagrams/invoice-assistant/README.md

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1540" viewBox="0 0 1680 1540">
+<title>Invoice Generation | user-to-service sequence</title>
+<desc>Create a new invoice from confirmed details; optional Knowledge evidence is explicitly selected and reauthorized.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="38" font-family="Arial, DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Invoice Generation | user-to-service sequence</text>
+<text x="40" y="88" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">Create a new invoice from confirmed details; optional Knowledge evidence is explicitly selected and reauthorized.</text>
+<rect x="20" y="155" width="260" height="65" rx="14" fill="#f4f7fb" stroke="#2367ad"/>
+<text x="150" y="175" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#2367ad" text-anchor="middle" dominant-baseline="text-before-edge">User / reviewer</text>
+<polyline points="150,225 150,1370" fill="none" stroke="#bdc9d4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<rect x="345" y="155" width="260" height="65" rx="14" fill="#f4f7fb" stroke="#7453a2"/>
+<text x="475" y="175" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#7453a2" text-anchor="middle" dominant-baseline="text-before-edge">Generation UI</text>
+<polyline points="475,225 475,1370" fill="none" stroke="#bdc9d4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<rect x="670" y="155" width="260" height="65" rx="14" fill="#f4f7fb" stroke="#2367ad"/>
+<text x="800" y="175" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#2367ad" text-anchor="middle" dominant-baseline="text-before-edge">FastAPI</text>
+<polyline points="800,225 800,1370" fill="none" stroke="#bdc9d4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<rect x="995" y="155" width="260" height="65" rx="14" fill="#f4f7fb" stroke="#7453a2"/>
+<text x="1125" y="175" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#7453a2" text-anchor="middle" dominant-baseline="text-before-edge">Generation service</text>
+<polyline points="1125,225 1125,1370" fill="none" stroke="#bdc9d4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<rect x="1370" y="155" width="260" height="65" rx="14" fill="#f4f7fb" stroke="#137e76"/>
+<text x="1500" y="175" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#137e76" text-anchor="middle" dominant-baseline="text-before-edge">Data / worker</text>
+<polyline points="1500,225 1500,1370" fill="none" stroke="#bdc9d4" stroke-width="2" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<polyline points="150,285 475,285" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="475.00,285.00 465.24,290.08 465.24,279.92" fill="#7890a6"/>
+<text x="312.5" y="258" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">1  Describe buyer, seller, items, currency, terms</text>
+<polyline points="475,360 800,360" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="800.00,360.00 790.24,365.08 790.24,354.92" fill="#7890a6"/>
+<text x="637.5" y="333" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">2  Send message + optional handoff ID</text>
+<polyline points="800,435 1125,435" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1125.00,435.00 1115.24,440.08 1115.24,429.92" fill="#7890a6"/>
+<text x="962.5" y="408" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">3  Authorize workspace and selected sources</text>
+<polyline points="1125,510 1500,510" fill="none" stroke="#137e76" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1500.00,510.00 1490.24,515.08 1490.24,504.92" fill="#137e76"/>
+<text x="1312.5" y="483" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">4  Read profile + pinned evidence</text>
+<polyline points="1500,575 1125,575" fill="none" stroke="#137e76" stroke-width="2" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<polygon points="1125.00,575.00 1134.76,569.92 1134.76,580.08" fill="#137e76"/>
+<text x="1312.5" y="548" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">Authorized versioned data</text>
+<rect x="830" y="605" width="790" height="100" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="850" y="621" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">5  Structured draft + deterministic validation</text>
+<text x="850" y="655" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">LLM proposes wording; Decimal rules calculate amounts.</text>
+<text x="850" y="681" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Missing fields -&gt; follow-up questions, not invented values.</text>
+<polyline points="1125,755 1500,755" fill="none" stroke="#137e76" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1500.00,755.00 1490.24,760.08 1490.24,749.92" fill="#137e76"/>
+<text x="1312.5" y="728" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">6  Save draft revision + provenance</text>
+<polyline points="1125,815 800,815" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<polygon points="800.00,815.00 809.76,809.92 809.76,820.08" fill="#7890a6"/>
+<text x="962.5" y="788" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">7  Draft revision + review warnings</text>
+<polyline points="800,880 475,880" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<polygon points="475.00,880.00 484.76,874.92 484.76,885.08" fill="#7890a6"/>
+<text x="637.5" y="853" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">8  Editable preview + missing fields</text>
+<polyline points="150,950 475,950" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="475.00,950.00 465.24,955.08 465.24,944.92" fill="#7890a6"/>
+<text x="312.5" y="923" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">9  Edit / confirm details and review</text>
+<polyline points="475,1015 800,1015" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="800.00,1015.00 790.24,1020.08 790.24,1009.92" fill="#7890a6"/>
+<text x="637.5" y="988" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">10  Approve exact revision + If-Match</text>
+<polyline points="800,1080 1125,1080" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1125.00,1080.00 1115.24,1085.08 1115.24,1074.92" fill="#7890a6"/>
+<text x="962.5" y="1053" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">11  Validate reviewer + version; reserve number</text>
+<polyline points="1125,1145 1500,1145" fill="none" stroke="#137e76" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1500.00,1145.00 1490.24,1150.08 1490.24,1139.92" fill="#137e76"/>
+<text x="1312.5" y="1118" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">12  Queue approved PDF/DOCX export</text>
+<polyline points="1500,1210 800,1210" fill="none" stroke="#137e76" stroke-width="2" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<polygon points="800.00,1210.00 809.76,1204.92 809.76,1215.08" fill="#137e76"/>
+<text x="1150.0" y="1183" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">13  Render -&gt; Blob; job ready for authorized polling</text>
+<polyline points="800,1275 475,1275" fill="none" stroke="#137e76" stroke-width="2" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<polygon points="475.00,1275.00 484.76,1269.92 484.76,1280.08" fill="#137e76"/>
+<text x="637.5" y="1248" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">14  Status + authorized download</text>
+<polyline points="475,1340 150,1340" fill="none" stroke="#137e76" stroke-width="2" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<polygon points="150.00,1340.00 159.76,1334.92 159.76,1345.08" fill="#137e76"/>
+<text x="312.5" y="1313" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="middle" dominant-baseline="text-before-edge">Approved invoice document</text>
+<rect x="40" y="1400" width="1600" height="70" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="65" y="1415" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">Edits invalidate approval. Exports pin the approved version. Retries reuse the same reserved number.</text>
+<text x="65" y="1445" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Downloads pass through FastAPI; the worker does not call the browser. Sending and payment are future integrations.</text>
+<text x="40" y="1500" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">PROPOSED DESIGN  |  December 8, 2026  |  Components and flows are not deployed</text>
+</svg>
