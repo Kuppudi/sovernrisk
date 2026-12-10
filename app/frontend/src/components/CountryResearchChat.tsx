@@ -10,6 +10,11 @@ export function CountryResearchChat({ iso3, country, available }: { iso3: string
   const [turns, setTurns] = useState<Turn[]>([])
   const [pending, setPending] = useState(false)
   const log = useRef<HTMLDivElement>(null)
+  const suggestions = [
+    `How is ${country}’s debt-to-GDP expected to change?`,
+    `What is putting the most pressure on ${country}’s public finances?`,
+    `What support options for ${country} are described in the available sources?`,
+  ]
 
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight
@@ -40,6 +45,10 @@ export function CountryResearchChat({ iso3, country, available }: { iso3: string
         {pending && index === turns.length - 1 && !turn.answer && !turn.error && <p role="status" className="vega-note">Checking sources…</p>}
       </div>)}
     </div>}
+    <div className="vega-chat-suggestions" aria-label={`${country} question suggestions`}>
+      {suggestions.map(prompt => <button key={prompt} type="button" className="vega-chat-suggestion"
+        disabled={!available || pending} onClick={() => setDraft(prompt)}>{prompt}</button>)}
+    </div>
     <form className="vega-chat-form" onSubmit={async event => {
       event.preventDefault()
       const question = draft.trim()
@@ -62,7 +71,13 @@ export function CountryResearchChat({ iso3, country, available }: { iso3: string
     }}>
       <label htmlFor="vega-research-question" className="sr-only">Ask a question about {country}</label>
       <input id="vega-research-question" value={draft} maxLength={1000} disabled={!available}
-        onChange={event => setDraft(event.target.value)} placeholder="What is driving the debt outlook?" />
+        onChange={event => setDraft(event.target.value)}
+        onKeyDown={event => {
+          if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+          event.preventDefault()
+          if (!event.shiftKey) event.currentTarget.form?.requestSubmit()
+        }}
+        enterKeyHint="send" placeholder={`Ask about ${country}’s finances`} />
       <button className="button" type="submit" disabled={!available || pending || draft.trim().length < 5}>Send</button>
     </form>
   </section>
