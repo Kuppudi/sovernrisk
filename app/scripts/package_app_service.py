@@ -15,6 +15,8 @@ APP_FILES = (
     "requirements.lock",
     "alembic.ini",
 )
+ROOT_FILES = ("startup.sh", "run_app.py", ".env.example")
+RELEASE_GUIDE = "app/infrastructure/azure/README.md"
 BUNDLED_PREDICTIONS_PATH = "backend/app/data/frontend_predictions.json"
 REPOSITORY_PREDICTIONS_PATH = "app/deploy/frontend_predictions.json"
 
@@ -55,7 +57,11 @@ def create_package(project: Path, output: Path, predictions_file: Path | None = 
             raise ValueError(
                 "Put the ZIP outside the application folders, for example app/dist/app-service.zip."
             )
-    required = ("frontend/dist/index.html", "frontend/dist/maps/world-countries.json")
+    required = (
+        "frontend/dist/index.html",
+        "frontend/dist/maps/world-countries.json",
+        "frontend/dist/vega/risk.json",
+    )
     for name in (*APP_FILES, *required):
         if not (source / name).is_file():
             raise ValueError(
@@ -63,9 +69,11 @@ def create_package(project: Path, output: Path, predictions_file: Path | None = 
             )
 
     files = [source / name for name in APP_FILES]
-    startup = project / "startup.sh"
-    if not startup.is_file():
-        raise ValueError("Required file missing: startup.sh")
+    root_files = {project / name: name for name in ROOT_FILES}
+    root_files[project / RELEASE_GUIDE] = "DEPLOYMENT.md"
+    for path in root_files:
+        if not path.is_file():
+            raise ValueError(f"Required file missing: {path.relative_to(project)}")
     for folder in APP_FOLDERS:
         directory = source / folder
         if not directory.is_dir():
@@ -87,8 +95,8 @@ def create_package(project: Path, output: Path, predictions_file: Path | None = 
     if not any(path.parent.name == "assets" and path.suffix == ".js" for path in files):
         raise ValueError("Frontend JavaScript missing. Run npm run build first.")
 
-    for path in [*files, startup]:
-        base = project if path == startup else source
+    for path in [*files, *root_files]:
+        base = project if path in root_files else source
         if path.is_symlink() or not path.resolve().is_relative_to(base.resolve()):
             raise ValueError(
                 f"Deployment files must stay inside the project: {path.relative_to(project)}"
@@ -96,7 +104,8 @@ def create_package(project: Path, output: Path, predictions_file: Path | None = 
 
     output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(output, "w", compression=ZIP_DEFLATED) as archive:
-        archive.write(startup, arcname="startup.sh")
+        for path, name in root_files.items():
+            archive.write(path, arcname=name)
         for path in files:
             archive.write(path, arcname=path.relative_to(source).as_posix())
         if results is not None:

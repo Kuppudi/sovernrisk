@@ -63,6 +63,15 @@ at `app/deploy/frontend_predictions.json`.
 
 ## Documentation
 
+VEGA and the Azure-backed Invoice Assistant share the same FastAPI server and
+App Service release: VEGA at `/`, invoices at `/invoices`, and the invoice API at
+`/api/invoices`. Use `npm --prefix app run serve` for combined local testing without
+training. The release ZIP also includes `run_app.py` for Windows/macOS/Linux local
+testing with existing Azure services. Azure uses `bash startup.sh`.
+The standalone `npm --prefix app run invoices` launcher remains available for
+local invoice work. Configure invoice services and App Service authentication
+before using hosted invoices; see [shared hosting setup](app/infrastructure/azure/README.md).
+
 - [Repository layout, migration and commands](docs/REPOSITORY_LAYOUT.md)
 - [Copilot: local setup, then implement Blob/Cosmos migration](.github/COPILOT_LOCAL_SETUP.md)
 - [Blob/Cosmos migration implementation phases](.github/COPILOT_BLOB_COSMOS_MIGRATION.md)

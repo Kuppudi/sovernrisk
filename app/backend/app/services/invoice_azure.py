@@ -1,4 +1,4 @@
-"""Azure adapters for the loopback-only Invoice Assistant."""
+"""Azure adapters for the shared and standalone Invoice Assistant."""
 
 import base64
 import hashlib
@@ -17,7 +17,9 @@ from fastapi import HTTPException
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[3]
+if (ROOT.parent / "startup.sh").is_file():
+    ROOT = ROOT.parent  # Source checkout; the release keeps backend/ at its root.
 API_VERSION = "2024-11-30"
 DOC_LIMIT = 200
 

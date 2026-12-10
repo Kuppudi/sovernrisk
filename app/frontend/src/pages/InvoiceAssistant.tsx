@@ -412,14 +412,14 @@ export function InvoiceAssistant() {
     <main className="invoice-page">
       <div className="invoice-shell print-hide">
         <header className="invoice-heading">
-          {!azure && <Link to="/" className="invoice-back">← SovereignRisk AI</Link>}
+          <Link to="/" className="invoice-back">← VEGA</Link>
           <div className="invoice-row invoice-between">
             <h1>Invoice Assistant</h1><span className="invoice-muted">{azure ? 'Azure workspace' : connection ? 'Sample workspace' : 'Connecting…'}</span>
           </div>
         </header>
         {connection?.mode === 'sample' && <p className="invoice-demo-note">Sample invoices and simulated chat. Files you select stay in your browser.</p>}
         {connection?.mode === 'azure' && !connection.ready && <p className="invoice-demo-note" role="alert">
-          Set the missing or invalid Azure settings in the repo's .env file and restart. {connection.issues.join(' ')}
+          The invoice services are not configured. Contact the workspace administrator.
         </p>}
         {connectionError && <p className="invoice-demo-note" role="alert">{connectionError}</p>}
         <nav className="invoice-row invoice-space-switch" aria-label="Invoice chat spaces">

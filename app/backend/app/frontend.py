@@ -13,8 +13,8 @@ def add_frontend_routes(app: FastAPI, directory: Path) -> None:
         # Backend development still works before the frontend has been built.
         return
 
-    # Vite puts JavaScript/CSS in assets and the country outlines in maps.
-    for folder_name in ("assets", "maps"):
+    # Serve the Vite build, country outlines, and the VEGA notebook export.
+    for folder_name in ("assets", "maps", "vega"):
         folder = directory / folder_name
         if folder.is_dir():
             app.mount(

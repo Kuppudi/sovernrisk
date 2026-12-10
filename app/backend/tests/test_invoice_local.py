@@ -6,12 +6,9 @@ import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
-# This standalone service has additional dependencies beyond the hosted app.
-pytest.importorskip("azure.cosmos")
-pytest.importorskip("pypdfium2")
-pytest.importorskip("PIL")
-
-from backend.app import invoice_local as local
+from backend.app import invoice_local
+from backend.app.main import app as shared_app
+from backend.app.api import invoices as local
 from backend.app.services import invoice_azure as azure
 from backend.app.services.invoice_azure import InvoiceSettings
 
@@ -68,13 +65,15 @@ class FakeModels:
         return response
 
 
-@pytest.fixture
-def client(monkeypatch):
+@pytest.fixture(params=["standalone", "shared"])
+def client(monkeypatch, request):
+    monkeypatch.delenv("WEBSITE_INSTANCE_ID", raising=False)
     store = FakeStore()
     monkeypatch.setattr(local, "configured", lambda: store)
     monkeypatch.setattr(local, "AzureInvoiceModels", FakeModels)
     FakeModels.calls.clear()
-    return TestClient(local.app, base_url="http://127.0.0.1:8010", client=("127.0.0.1", 54321))
+    app = invoice_local.app if request.param == "standalone" else shared_app
+    return TestClient(app, base_url="http://127.0.0.1:8000", client=("127.0.0.1", 54321))
 
 
 def test_upload_review_and_both_chats_share_pinned_evidence(client):

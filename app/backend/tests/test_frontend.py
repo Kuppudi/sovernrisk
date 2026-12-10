@@ -19,6 +19,8 @@ def website(tmp_path, db):
     (tmp_path / "maps" / "world-countries.json").write_text(
         '{"type":"FeatureCollection","features":[]}'
     )
+    (tmp_path / "vega").mkdir()
+    (tmp_path / "vega" / "risk.json").write_text('{"countries":[]}')
     app = FastAPI()
     app.dependency_overrides[get_db] = lambda: db
     app.include_router(router)
@@ -36,6 +38,8 @@ def website(tmp_path, db):
         "/compare",
         "/reports?country=USA",
         "/explorer",
+        "/invoices",
+        "/simulator",
     ],
 )
 def test_pages_support_direct_links_and_refresh(website, url):
@@ -49,6 +53,7 @@ def test_pages_support_direct_links_and_refresh(website, url):
 def test_files_and_api_share_one_server(website):
     assert website.get("/assets/app.js").text == "// Synthetic test asset"
     assert website.get("/maps/world-countries.json").json()["features"] == []
+    assert website.get("/vega/risk.json").json()["countries"] == []
     assert website.get("/favicon.svg").status_code == 200
     assert website.get("/api/models/status").json()["status"] == "unavailable"
     assert "/api/countries" in website.get("/openapi.json").json()["paths"]

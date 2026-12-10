@@ -1284,3 +1284,38 @@ td a {
     padding: 8px 12px;
   }
 }
+
+.vega-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.vega-overview { display: grid; grid-template-columns: minmax(0, 1fr) clamp(265px, 29%, 335px); gap: 18px; }
+.vega-map-heading { padding: 16px 18px; border-bottom: 1px solid #e5ebf0; }
+.vega-map-heading h2, .vega-card h3 { font-size: 15px; }
+.vega-note { color: #536b7d; font-size: 12px; line-height: 1.5; }
+.vega-map .world-map { min-height: 360px; }
+.vega-map .world-map svg { max-height: none; }
+.vega-map .map-legend { flex-wrap: wrap; gap: 8px 18px; color: #536b7d; }
+.vega-sidebar { display: grid; align-content: start; gap: 14px; min-width: 0; }
+.vega-card { min-width: 0; padding: 17px 18px; background: #fff; border: 1px solid #e1e8ee; border-radius: 9px; }
+.vega-card h2 { font-size: 18px; }
+.vega-score { margin: 12px 0 4px; }
+.vega-score h3 { font-size: 12px; color: #536b7d; }
+.vega-score p { color: #536b7d; }
+.vega-score strong { color: #1b4769; font-size: 38px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.vega-score .vega-unavailable { font-size: 19px; }
+.vega-method { margin-top: 8px; font-size: 12px; }
+.vega-method summary { cursor: pointer; color: #1b4769; }
+.vega-method p { margin-top: 4px; }
+.vega-chart-heading { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+.vega-projection { text-align: right; display: grid; color: #536b7d; font-size: 11px; }
+.vega-projection strong { color: #1b4769; font-size: 19px; }
+.vega-chart { height: 160px; min-width: 0; }
+.vega-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; color: #536b7d; font-size: 11px; }
+.vega-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.vega-legend i { width: 15px; border-top: 2px solid #23618b; }
+.vega-legend span + span i { border-top-style: dashed; }
+@media (max-width: 720px) {
+  .vega-overview { grid-template-columns: minmax(0, 1fr); }
+  .vega-map .world-map { min-height: 250px; padding-top: 32px; }
+}
+@media (max-width: 560px) {
+  .vega-heading { flex-direction: column; gap: 4px; }
+}

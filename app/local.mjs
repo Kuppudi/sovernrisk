@@ -89,6 +89,7 @@ export async function main(command, args = []) {
   npm run prepare  Download numerical inputs, citation PDFs and historical reports
   npm run train    Train both local models; do not start the server
   npm start        Build and serve the prepared simulator at http://127.0.0.1:8000
+  npm run serve    Build and serve VEGA and invoices together, without training
   npm run dev      Serve Vite at http://127.0.0.1:5173 with the model API on port 8000
   npm run check    Run orchestration, frontend, backend and ML checks
   npm run package Create the manual-release ZIP under app/dist (no deployment)
@@ -139,6 +140,9 @@ Use npm start -- --port 8001 for another API port. No automatic downloads or tra
     ].flatMap(query => ['--query', query])])
   } else if (command === 'train') {
     await py('app.scripts.run_local_simulator', ['--train', '--train-text', '--no-serve', ...args])
+  } else if (command === 'serve') {
+    await npm(['run', 'build'])
+    await run(python, [path.join(root, 'run_app.py'), ...args])
   } else if (command === 'start') {
     await npm(['run', 'build'])
     await py('app.scripts.run_local_simulator', args)

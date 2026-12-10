@@ -21,6 +21,7 @@ interface WorldMapProps {
   mapLabel?: string
   emptyLabel?: string
   missingLabel?: string
+  valueDomain?: { minimum: number; maximum: number }
   selectedCountry: string | null
   onSelectCountry: (country: MapPlace) => void
 }
@@ -66,7 +67,7 @@ function svgPoint(svg: SVGSVGElement, clientX: number, clientY: number) {
 export function WorldMap({
   shapes, countries, indicator, unit, year,
   mapLabel = 'Indicator map', emptyLabel = 'No reported values for this year',
-  missingLabel = 'No data', selectedCountry, onSelectCountry,
+  missingLabel = 'No data', selectedCountry, onSelectCountry, valueDomain,
 }: WorldMapProps) {
   const [hoveredCountry, setHoveredCountry] = useState<MapPlace | null>(null)
   const [viewport, setViewport] = useState<Viewport>({ scale: 1, x: 0, y: 0 })
@@ -74,7 +75,7 @@ export function WorldMap({
   const drag = useRef<DragStart | null>(null)
   const suppressClick = useRef(false)
   const countryValues = new Map(countries.map((country) => [country.iso3, country.value]))
-  const range = getValueRange(countries.map((country) => country.value))
+  const range = valueDomain ?? getValueRange(countries.map((country) => country.value))
 
   function valueLabel(value: number | null) {
     if (value === null) return missingLabel

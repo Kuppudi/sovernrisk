@@ -17,6 +17,8 @@ from app.scripts.package_app_service import (
     BUNDLED_PREDICTIONS_PATH,
     REPOSITORY_PREDICTIONS_PATH,
     PROJECT_ROOT,
+    ROOT_FILES,
+    RELEASE_GUIDE,
     create_package,
 )
 
@@ -31,12 +33,16 @@ def project(tmp_path):
         "frontend/dist/index.html",
         "frontend/dist/assets/app.js",
         "frontend/dist/maps/world-countries.json",
+        "frontend/dist/vega/risk.json",
     ]
     for name in files:
         path = tmp_path / "app" / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("Synthetic packaging fixture")
-    (tmp_path / "startup.sh").write_text("Synthetic startup fixture")
+    for name in (*ROOT_FILES, RELEASE_GUIDE):
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("Synthetic root file fixture")
     return tmp_path
 
 
@@ -61,9 +67,11 @@ def test_package_contains_the_whole_app_but_not_local_secrets(project):
     assert "frontend/dist/index.html" in names
     assert "frontend/dist/assets/app.js" in names
     assert "frontend/dist/maps/world-countries.json" in names
+    assert "frontend/dist/vega/risk.json" in names
     assert "requirements.txt" in names and "startup.sh" in names
+    assert "run_app.py" in names and "DEPLOYMENT.md" in names and ".env.example" in names
     assert not any(
-        ".env" in name
+        (".env" in name and name != ".env.example")
         or "node_modules" in name
         or "__pycache__" in name
         or name.startswith("app/data/")
@@ -128,6 +136,7 @@ def test_invalid_prediction_file_preserves_previous_release(project):
         "frontend/dist/index.html",
         "frontend/dist/assets/app.js",
         "frontend/dist/maps/world-countries.json",
+        "frontend/dist/vega/risk.json",
     ],
 )
 def test_incomplete_frontend_build_cannot_be_packaged(project, missing):
@@ -182,17 +191,28 @@ import os
 import re
 from fastapi.testclient import TestClient
 import backend.app.main as server
+from backend.app.api import invoices
+from backend.app.services.invoice_azure import ROOT as invoice_root
 from backend.app.services import predictions
 def no_cloud_access(url):
     raise AssertionError("Packaged results must not access Blob Storage")
 predictions.load_bundle = no_cloud_access
 assert Path(server.__file__).resolve().is_relative_to(Path.cwd())
-with TestClient(server.app) as client:
+assert invoice_root == Path.cwd()
+from dotenv import dotenv_values
+from backend.app.services.invoice_azure import InvoiceSettings
+assert set(InvoiceSettings.model_fields) <= {key.lower() for key in dotenv_values(".env.example")}
+with TestClient(server.app, base_url="http://127.0.0.1:8000", client=("127.0.0.1", 54321)) as client:
     page = client.get("/")
     assert page.status_code == 200 and "SovereignRisk AI" in page.text
     for asset in re.findall(r'(?:src|href)="(/assets/[^\"]+)"', page.text):
         assert client.get(asset).status_code == 200
     assert client.get("/countries/IND").text == page.text
+    assert client.get("/invoices").text == page.text
+    assert client.get("/api/invoices/status").json()["mode"] == "azure"
+    assert client.get("/vega/risk.json").json()["countries"]
+    invoices.configured = lambda: type("Store", (), {"documents": lambda self: []})()
+    assert client.get("/api/invoices/documents").json() == []
     assert client.get("/maps/world-countries.json").status_code == 200
     model = client.get("/api/models/status").json()
     if os.environ["EXPECT_PREDICTIONS"] == "yes":
@@ -214,6 +234,7 @@ with TestClient(server.app) as client:
         "EXPECT_PREDICTIONS": "yes" if include_predictions else "no",
     }
     environment.pop("FRONTEND_DIR", None)
+    environment.pop("WEBSITE_INSTANCE_ID", None)
     engine = create_engine(environment["DATABASE_URL"])
     Base.metadata.create_all(engine)
     engine.dispose()
@@ -225,3 +246,10 @@ with TestClient(server.app) as client:
         text=True,
     )
     assert result.returncode == 0, result.stderr
+
+    # The release supports the same cross-platform launcher Copilot can run locally.
+    help_result = subprocess.run(
+        [sys.executable, "run_app.py", "--help"], cwd=unpacked, env=environment,
+        capture_output=True, text=True,
+    )
+    assert help_result.returncode == 0 and "--check-azure" in help_result.stdout

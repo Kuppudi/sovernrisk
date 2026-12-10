@@ -10,6 +10,7 @@
     "prepare": "node local.mjs prepare",
     "train": "node local.mjs train",
     "start": "node local.mjs start",
+    "serve": "node local.mjs serve",
     "dev": "node local.mjs dev",
     "build": "node local.mjs build",
     "invoices:setup": "node local.mjs invoices:setup",
