@@ -97,8 +97,8 @@ def wb_projects(get, iso3, iso2):
     seen = set()
     offset = 0
     while True:
-        page = json.loads(get(WORLD_BANK, "wb-projects.json", format="json", rows=100, os=offset,
-                              countrycode_exact=iso2, sort="id", order="asc"))
+        page = json.loads(get(WORLD_BANK, "wb-projects.json", format="json", rows=1000, os=offset,
+                              countrycode_exact=iso2, srt="id", order="asc"))
         total = int(page["total"])
         records = page.get("projects", {})
         if not isinstance(records, dict) or (offset < total and not records):

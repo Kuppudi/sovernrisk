@@ -59,11 +59,12 @@ Cosmos and the Azure OpenAI v1 endpoint for model calls.
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python -m pip install -r app/requirements.txt
-.\.venv\Scripts\python app/vega/ingest_project_rag.py collect --countries VNM ZAF --reports-per-country 1 --output app/vega/data/project-rag-smoke
+.\.venv\Scripts\python app/vega/ingest_project_rag.py collect --countries IND BRA ETH ZAF VNM --output app/vega/data/project-rag-five
 ```
 
-The five focus economies are the default without `--countries`. Use
-`--countries all` for every economy returned by the World Bank country catalog.
+India, Brazil, Ethiopia, South Africa, and Vietnam are the default without
+`--countries`. Use `--countries all` to expand the collection to the full
+World Bank country catalog.
 Each output directory is a collected snapshot. Use a new directory to refresh
 the public data. Inspect `manifest.json` for counts, source URLs, hashes,
 country coverage, and report gaps.
@@ -92,13 +93,11 @@ adapter that preserves the original PDF page numbers before reindexing.
 ## 3. Publish and activate
 
 ```powershell
-.\.venv\Scripts\python app/vega/ingest_project_rag.py publish --snapshot app/vega/data/project-rag-smoke --create-containers
+.\.venv\Scripts\python app/vega/ingest_project_rag.py publish --snapshot app/vega/data/project-rag-five --create-containers
 ```
 
-Once the two-country run is confirmed, collect the target coverage with
-`--countries all` and a new output directory. Publish that directory to switch
-the active snapshot to the broader corpus. Review costs and count data before
-the full publish. The importer checks both model deployments, archives raw
+Review the five-country manifest and record counts before publishing. The
+importer checks both model deployments, archives raw
 responses, the MPO export, PDFs and JSONL in Blob, and writes structured rows and
 embedded evidence to Cosmos. Successful runs report exact row counts and a
 working vector query before switching the active release. Retry the same
@@ -141,9 +140,10 @@ corpus and the active pointer. The app integration reads it as follows.
    evidence and require citations for factual statements. Render exact lists
    from query results and report missing source coverage explicitly.
 
-Check with “List ADB-funded projects in Vietnam,” “List IMF programs for South
-Africa,” and “What was the South Africa 2020 IMF financing meant to support?”
-Compare the returned IDs against the snapshot and open the cited PDF page.
+Check project lists for India, Brazil, and Ethiopia with the World Bank as
+funder. In Vietnam, ask for ADB projects. In South Africa, ask for IMF programs
+and what the 2020 emergency financing was meant to support. Compare the returned
+IDs with the snapshot and open the cited PDF page.
 
 ## 5. Fine-tune only if evaluations show a behavior gap
 

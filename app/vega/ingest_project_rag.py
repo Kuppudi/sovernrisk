@@ -30,7 +30,7 @@ MPO_SOURCE = "https://data360.worldbank.org/en/dataset/WB_MPO"
 COUNTRIES_SOURCE = "https://api.worldbank.org/v2/country"
 PDF_LIMIT = 32 * 1024 * 1024
 PUBLIC_DOMAINS = ("worldbank.org", "adb.org", "imf.org")
-DEFAULT_COUNTRIES = ["BRA", "IDN", "IND", "VNM", "ZAF"]
+DEFAULT_COUNTRIES = ["BRA", "ETH", "IND", "VNM", "ZAF"]
 # IMF spellings that differ from the World Bank country catalog.
 IMF_ALIASES = {
     "BHS": "Bahamas, The", "CPV": "Cabo Verde", "EGY": "Egypt",
@@ -490,7 +490,8 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     build = commands.add_parser("collect", help="Pull official public sources into a local snapshot")
     build.add_argument("--output", type=Path, required=True)
-    build.add_argument("--countries", nargs="+", default=DEFAULT_COUNTRIES, metavar="ISO3")
+    build.add_argument("--countries", nargs="+", default=DEFAULT_COUNTRIES, metavar="ISO3",
+                       help="Country codes or 'all'. Default: BRA ETH IND VNM ZAF.")
     build.add_argument("--reports-per-country", type=int, default=3, metavar="N",
                        help="Up to N PDFs of each World Bank report type and N ADB PDFs per country")
     build.add_argument("--reports", type=Path, help="JSON list of additional official report links")
