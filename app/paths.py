@@ -3,7 +3,13 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "app" / "data"
+DATA = ROOT / "app/backend/data"
+LOCAL_PATHS = {
+    "app/backend/data": ("app/data", "data"),
+    "app/backend/ml/artifacts": ("app/ml/artifacts", "ml/artifacts"),
+    "app/vega/data": ("VEGA/data",),
+    "app/vega/outputs": ("VEGA/outputs",),
+}
 
 
 def resolve_run_path(value: str, root: Path = ROOT) -> Path:
@@ -11,9 +17,10 @@ def resolve_run_path(value: str, root: Path = ROOT) -> Path:
     path = Path(value)
     if not path.is_absolute():
         path = root / path
-    for previous in ("data", "ml/artifacts"):
-        if path.is_relative_to(root / previous):
-            return root / "app" / previous / path.relative_to(root / previous)
+    for current, previous_paths in LOCAL_PATHS.items():
+        for previous in previous_paths:
+            if path.is_relative_to(root / previous):
+                return root / current / path.relative_to(root / previous)
     return path
 
 

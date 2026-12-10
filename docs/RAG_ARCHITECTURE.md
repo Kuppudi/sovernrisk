@@ -1,8 +1,17 @@
 # VEGA data and explanation flow
 
-The current user interface shows AI / RAG as Coming soon. Country fundamentals
-are visible directly below the map. The report processing and explanation
-services below are backend groundwork for the planned AI card.
+## Country Research Chat
+
+The chat below the VEGA map uses the selected country, its published MPO figures,
+and available country report excerpts with source links. The route is
+`POST /api/vega/countries/{iso3}/chat`. It reads the same snapshot as the map
+and uses Azure OpenAI for answer generation when configured. The local fallback
+shows a source-backed summary. Cosmos DB vector retrieval remains planned for VEGA.
+
+## Earlier report pipeline
+
+This flow describes the separate WDI dashboard, default-risk research, and the
+database-backed report pipeline.
 
 ```mermaid
 flowchart LR
@@ -20,7 +29,7 @@ flowchart LR
     MODEL --> AZURE
     QUESTION --> AZURE
     AZURE --> ANSWER[Explanation with dated context<br/>and clickable PDF page citations]
-    ANSWER -. Planned AI card .-> UI
+    ANSWER -. Report explanation .-> UI
 ```
 
 World Bank frontend reads use the official WDI download API and a bounded

@@ -2,7 +2,7 @@
 
 Run training on the Windows laptop. With no Blob upload role, include the result
 JSON in the App Service deployment ZIP by committing the reviewed file at
-`app/deploy/frontend_predictions.json`, or using the explicit local packaging option.
+`app/backend/deploy/frontend_predictions.json`, or using the explicit local packaging option.
 App Service discovers that file automatically for the map and country card.
 Blob publishing remains an optional alternative when the caller has access.
 Training needs neither Docker nor a database nor an Azure ML compute job.
@@ -52,11 +52,11 @@ run on the laptop CPU. It
 does not submit a cloud job, write SQL or upload results. Allow time for provider
 downloads. The frontend's economic display window remains 2015–2025.
 
-Outputs under ignored `app/ml/artifacts/default-onset/` include `metrics.json`,
+Outputs under ignored `app/backend/ml/artifacts/default-onset/` include `metrics.json`,
 `research_model.joblib` and `historical_test_predictions.csv` for evaluation,
 plus `latest_research_model.joblib`, `latest_research_metadata.json` and
 `frontend_predictions.json` for latest estimates. Keep source datasets and generated outputs out of
-Git, with the single reviewed JSON copy under `app/deploy/` as the user-approved exception.
+Git, with the single reviewed JSON copy under `app/backend/deploy/` as the user-approved exception.
 
 For subsequent runs, reuse the downloaded files:
 
@@ -76,8 +76,8 @@ For the historical held-out export only, rather than latest-data estimates:
 
 ```powershell
 .\app\backend\.venv\Scripts\python.exe -m ml.prediction_bundle export `
-  --snapshot "app/data/raw/global-wdi-1960-2025.json" `
-  --output "app/ml/artifacts/default-onset"
+  --snapshot "app/backend/data/raw/global-wdi-1960-2025.json" `
+  --output "app/backend/ml/artifacts/default-onset"
 ```
 
 Latest bundles use schema 2 and contain one row per catalog country, with score
@@ -90,7 +90,7 @@ The risk palette uses fixed presentation bands: green below 10%, yellow from
 10% to below 50%, red at 50% or above. Labels say lower/elevated/higher model
 estimate. These are display bands, not validated credit categories or claims
 that a red country will default. GDP growth retains its independent blue scale.
-See [2025 data and source accuracy](DATA_SOURCES_2025.md) before adding substitutes.
+See [2025 data and source accuracy](DATA.md#2025-coverage-and-model-accuracy) before adding substitutes.
 
 ## 3. Deploy results without Blob access
 
@@ -106,17 +106,17 @@ Use the file generated on the Windows laptop. From that repository's root:
 git switch main
 git pull --ff-only origin main
 New-Item -ItemType Directory -Force deploy | Out-Null
-Copy-Item -LiteralPath "app/ml/artifacts/default-onset/frontend_predictions.json" -Destination "app/deploy/frontend_predictions.json"
-git add -- app/deploy/frontend_predictions.json
-git diff --cached --stat -- app/deploy/frontend_predictions.json
-git commit -m "Update research predictions from Windows training" -- app/deploy/frontend_predictions.json
+Copy-Item -LiteralPath "app/backend/ml/artifacts/default-onset/frontend_predictions.json" -Destination "app/backend/deploy/frontend_predictions.json"
+git add -- app/backend/deploy/frontend_predictions.json
+git diff --cached --stat -- app/backend/deploy/frontend_predictions.json
+git commit -m "Update research predictions from Windows training" -- app/backend/deploy/frontend_predictions.json
 git push origin main
 ```
 
 If the source file is missing, complete the local training/export step first.
 If Git reports nothing to commit, that JSON is already up to date. Do not force
-add `app/ml/artifacts/` or download folders. The allowed tracked file is
-`app/deploy/frontend_predictions.json`; its contents follow repository visibility.
+add `app/backend/ml/artifacts/` or download folders. The allowed tracked file is
+`app/backend/deploy/frontend_predictions.json`; its contents follow repository visibility.
 
 After CI passes, open Actions → **Build and deploy Python app to Azure Web App -
 sovernriskAI** → Run workflow → main. No release tag is needed. The package builder
@@ -139,8 +139,8 @@ Push-Location frontend
 npm ci
 npm run build
 Pop-Location
-.\app\backend\.venv\Scripts\python.exe -m app.scripts.package_app_service `
-  --predictions-file "app/ml/artifacts/default-onset/frontend_predictions.json"
+.\app\backend\.venv\Scripts\python.exe -m app.backend.scripts.package_app_service `
+  --predictions-file "app/backend/ml/artifacts/default-onset/frontend_predictions.json"
 ```
 
 This creates `dist/app-service.zip` with results at
@@ -163,7 +163,7 @@ above, or deploy the ZIP you just built.
 After release, open `/api/models/status` to verify `available`, then refresh the
 dashboard. Each result update uses a newly built ZIP and an App Service release;
 training can be reused when the existing result file is already correct.
-Without an explicit flag, the packager uses `app/deploy/frontend_predictions.json`
+Without an explicit flag, the packager uses `app/backend/deploy/frontend_predictions.json`
 when present. If neither source is supplied, the package has no result file.
 
 Source order is an explicit `PREDICTIONS_FILE` override, the packaged file, then
@@ -225,7 +225,7 @@ the current JSON bundle. Model binaries are not uploaded by this command.
 ```powershell
 $predictionBlobUrl = "https://sovernriskaiv1.blob.core.windows.net/$predictionContainer/predictions/current.json"
 .\app\backend\.venv\Scripts\python.exe -m ml.prediction_bundle publish `
-  --file "app/ml/artifacts/default-onset/frontend_predictions.json" `
+  --file "app/backend/ml/artifacts/default-onset/frontend_predictions.json" `
   --blob-url $predictionBlobUrl
 ```
 
@@ -249,7 +249,7 @@ npm ci
 npm test
 npm run build
 Pop-Location
-.\app\backend\.venv\Scripts\python.exe -m app.scripts.package_app_service
+.\app\backend\.venv\Scripts\python.exe -m app.backend.scripts.package_app_service
 ```
 
 After confirming managed-identity access and publishing a valid bundle, configure

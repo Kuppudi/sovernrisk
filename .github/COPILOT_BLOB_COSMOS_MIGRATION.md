@@ -45,8 +45,8 @@ removed is the relational database/ORM/session stack, not Cosmos query support.
 
 ## 1. Record the baseline and audit every active SQL dependency
 
-Read the main runbook, `.github/copilot-instructions.md`, `docs/PROJECT_STATE.md`,
-`docs/DECISIONS.md`, `docs/MODEL_CARD.md`, `docs/AZURE_HANDOFF.md`,
+Read the main runbook, `.github/copilot-instructions.md`, `docs/PROJECT.md`,
+`docs/PROJECT.md#architecture-decision-history`, `docs/MODEL_CARD.md`, `docs/AZURE_HANDOFF.md`,
 `.github/AZURE_SERVICES.md`, API schemas, root npm tooling and packaging workflows.
 Latest instructions here supersede older SQL/assessment-only guidance.
 
@@ -69,7 +69,7 @@ Current migration owners include:
 | Scenario history/export and evidence | `app/backend/app/services/scenarios.py`, `scenario_evidence.py`, `app/backend/app/api/scenarios.py` |
 | Ingestion/refresh/audits | `app/backend/ingestion/cli.py`, `pipelines/storage.py`, `pipelines/runs.py`, source pipelines |
 | Publication/training entry points | `ml/publish_local_predictions.py`, `ml/prediction_bundle.py`, `ml/run_training.py`, `ml/notebooks/` |
-| Build/tests/release | `app/scripts/package_app_service.py`, `startup.sh`, root dependencies, `app/backend/tests/conftest.py`, CI workflows |
+| Build/tests/release | `app/backend/scripts/package_app_service.py`, `startup.sh`, root dependencies, `app/backend/tests/conftest.py`, CI workflows |
 
 List routes and request/response shapes before changing them. Preserve country
 lookup/paging, indicators/history/CSV, coverage/freshness, comparison, country
@@ -230,14 +230,14 @@ complete cache files and reproduce baselines before readiness. Load models once
 per process, not per request. Do not train during startup/HTTP requests. Keep
 model-version changes explicit and recover to a reviewed complete version.
 
-Update `app/scripts/package_app_service.py`, startup, dependencies and tests so the
+Update `app/backend/scripts/package_app_service.py`, startup, dependencies and tests so the
 package includes the required inference code (`ml` inference/features and any
 `app.paths` support) and compatible lightweight scenario dependencies. Exclude
 raw data, local binaries, credentials, virtual environments and `test_junk`.
 Do not ship unrelated heavyweight research tools simply to enable inference.
 
 After active imports are removed, archive the old SQL-only ORM/session/migrations,
-publishers and obsolete setup material under `app/test_junk/legacy/postgresql/` as
+publishers and obsolete setup material under `app/backend/.local-archive/legacy/postgresql/` as
 appropriate. Remove SQLAlchemy/Alembic/psycopg from active runtime dependencies and
 their CI/database-service prerequisites. Do not archive reusable HTTP connectors
 or the current model pipeline. Archive `app/alembic.ini` when no longer active,
@@ -302,7 +302,7 @@ status accurately. Remove obsolete claims that SQL is the desired storage target
 Keep honest research/model limitations. Push the tested feature branch and inspect
 CI; merge main only when requested. Do not deploy as part of source delivery.
 
-Write `app/data/scenario-verification/copilot-local-azure-report.md` with:
+Write `app/backend/data/scenario-verification/copilot-local-azure-report.md` with:
 
 1. Code changes and active SQL paths/dependencies removed versus any remaining gap.
 2. Verified existing services, database/container names, actual partition keys,

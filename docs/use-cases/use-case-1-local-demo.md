@@ -22,7 +22,7 @@ production calibration, causal shock transmission and Azure storage are not comp
 - Local audit records and JSON exports preserve input/output/model provenance.
 - All local scenario paths work without a SQL connection, Azure or an LLM service.
 
-The existing Windows bundle under `app/deploy/` is unchanged. A separate ignored local
+The existing Windows bundle under `app/backend/deploy/` is unchanged. A separate ignored local
 run uses the existing real 1990–2025 WDI snapshot and BoC–BoE workbook. Its refit
 uses 1,510 eligible rows across 101 issuers, and scores 194 of 217 catalog economies.
 Reference year 2025 maps to outcome year 2027 under the existing two-year lag.
@@ -72,7 +72,7 @@ The experiment is exploratory, not a production probability model.
 From the repository root:
 
 ```sh
-app/backend/.venv/bin/python -m app.scripts.run_local_simulator
+app/backend/.venv/bin/python -m app.backend.scripts.run_local_simulator
 ```
 
 Open [the simulator](http://127.0.0.1:8000/simulator?country=IND) or the root URL.
@@ -81,7 +81,7 @@ The local map and profile use the frozen model inputs; they do not require a liv
 World Bank fetch. The original app's live-data routes and SQL-backed health check
 retain their existing behavior. Local model status is checked separately.
 
-The launcher reuses `app/ml/artifacts/local-simulator/local-run.json` and optional
+The launcher reuses `app/backend/ml/artifacts/local-simulator/local-run.json` and optional
 `text-run.json`, which pin trusted model hashes and matching dataset/corpus files.
 It sets process-local configuration, never overwrites `.env` or the tracked
 Windows JSON, and binds only to `127.0.0.1`. Ctrl+C stops it. Restart after model,
@@ -102,14 +102,14 @@ npm --prefix app start
 
 Setup creates/reuses `app/backend/.venv`, installs dependencies, builds the frontend,
 and preserves/migrates previous local files. Preparation downloads the numerical
-inputs and BoC-BoE labels to `app/data/raw/local-simulator/`, citation PDFs/index
-to `app/data/scenario-evidence/`, and historical report corpus to
-`app/data/scenario-corpus/reports.json`. A corpus is the dated collection of report
+inputs and BoC-BoE labels to `app/backend/data/raw/local-simulator/`, citation PDFs/index
+to `app/backend/data/scenario-evidence/`, and historical report corpus to
+`app/backend/data/scenario-corpus/reports.json`. A corpus is the dated collection of report
 text used to train the second model; the recent citation PDFs are separate context.
 
-Training evaluates/refits both models under `app/ml/artifacts/local-simulator/`, writes
+Training evaluates/refits both models under `app/backend/ml/artifacts/local-simulator/`, writes
 `local-run.json` and `text-run.json`, then exits. It does not overwrite
-`app/deploy/frontend_predictions.json`. The launcher can reuse an existing matching
+`app/backend/deploy/frontend_predictions.json`. The launcher can reuse an existing matching
 snapshot configured in the run manifest. Startup builds and serves the prepared
 app without downloading data or retraining. Open
 <http://127.0.0.1:8000/simulator?country=IND> and leave its terminal running.
@@ -122,13 +122,13 @@ flow requires Azure, SQL, Docker or a hosted language model.
 For explicit custom training paths:
 
 ```powershell
-npm --prefix app run train -- --snapshot "app/data/raw/local-simulator/wdi-snapshot.json" --default-workbook "app/data/raw/local-simulator/BoC-BoE-Database-2026.xlsx" --output "app/ml/artifacts/local-simulator"
+npm --prefix app run train -- --snapshot "app/backend/data/raw/local-simulator/wdi-snapshot.json" --default-workbook "app/backend/data/raw/local-simulator/BoC-BoE-Database-2026.xlsx" --output "app/backend/ml/artifacts/local-simulator"
 ```
 
 Raw inputs and model files are local, ignored artifacts; `git pull` transfers code,
 not another computer's data/models. Setup recognizes this checkout's older saved
 paths; it does not infer foreign machine paths or overwrite conflicting datasets.
-See [the complete layout/migration guide](../REPOSITORY_LAYOUT.md) and
+See [the complete layout/migration guide](../DEVELOPMENT.md) and
 [Copilot's execution runbook](../../.github/COPILOT_LOCAL_SETUP.md).
 
 ## API and audit behavior
@@ -141,7 +141,7 @@ See [the complete layout/migration guide](../REPOSITORY_LAYOUT.md) and
 - `GET /api/scenarios/history?country=IND`: up to 20 recent complete local records.
 - `GET /api/scenarios/runs/{run_id}` and `/export`: retrieve/export a saved result.
 
-Results are atomically published under ignored `app/data/scenario-runs/`. A missing
+Results are atomically published under ignored `app/backend/data/scenario-runs/`. A missing
 optional text model or evidence index does not fabricate results or replace the
 primary calculation. Invalid core model provenance or baseline mismatch blocks
 the calculation. Both ingestion-style manifest hashes and the existing downloader's
@@ -160,5 +160,5 @@ real-data local HTTP flows covered all three presets individually and combined
 for IND/KEN/PAK, with both models, country citations and byte-equivalent saved JSON
 exports. Browser checks covered country changes clearing results, combined shocks,
 all three demo countries and an actual downloaded JSON file. Verification records
-remain local under `app/data/scenario-verification/`; they do not establish predictive
+remain local under `app/backend/data/scenario-verification/`; they do not establish predictive
 accuracy, causal validity or production probability calibration.

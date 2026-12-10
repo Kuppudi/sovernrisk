@@ -1,6 +1,6 @@
 # VEGA · country economic data and sovereign default-risk research
 
-Read this file, `docs/PROJECT_STATE.md`, `docs/DECISIONS.md`,
+Read this file, `docs/PROJECT.md`, `docs/PROJECT.md#architecture-decision-history`,
 `docs/AZURE_HANDOFF.md`, `ml/README.md` and `docs/MODEL_CARD.md`
 before changing the project. The latest decisions below supersede older
 PostgreSQL, Docker, dashboard-tab and automatic-merge instructions.
@@ -35,10 +35,10 @@ old root environments and stop apps/kernels first. Consolidate only nonconflicti
 inputs, preserve exports separately and never delete database sidecars to bypass a
 migration check. This local cleanup does not install dependencies or retrain models.
 Python lives in `app/backend/.venv`; ingestion is `backend.ingestion`; orchestration is
-`app.scripts`; local data is `app/data`; tested notebooks are `app/ml/notebooks`.
+`app.backend.scripts`; local data is `app/data`; tested notebooks are `app/backend/ml/notebooks`.
 Archive only inactive files under `test_junk`; do not import or package them.
-Preserve prior models/data and the reviewed `app/deploy/frontend_predictions.json`.
-See `docs/REPOSITORY_LAYOUT.md` before changing paths or saved-run configuration.
+Preserve prior models/data and the reviewed `app/backend/deploy/frontend_predictions.json`.
+See `docs/DEVELOPMENT.md` before changing paths or saved-run configuration.
 
 ## Product and current implementation
 
@@ -82,7 +82,7 @@ See `docs/REPOSITORY_LAYOUT.md` before changing paths or saved-run configuration
   not a clean attribution to text. Use training-time vocabulary only, date-aware
   report selection, trusted artifact hashes and matching snapshot/corpus versions.
 
-- Start with `app/ml/notebooks/default_training.ipynb` and `ml/default_training.py`.
+- Start with `app/backend/ml/notebooks/default_training.ipynb` and `ml/default_training.py`.
   The notebook calls the shared offline training pipeline. It has no saved
   outputs. Install optional dependencies with `python -m pip install -e '.[ml]'`.
   See `ml/README.md` for Windows commands and required input files.
@@ -94,7 +94,7 @@ See `docs/REPOSITORY_LAYOUT.md` before changing paths or saved-run configuration
   reviewed Windows prediction JSON without a Blob upload; key-based private
   storage access is the current cloud integration direction. The user explicitly
   authorized committing the Windows prediction JSON at
-  `app/deploy/frontend_predictions.json`. This is the single exception to generated
+  `app/backend/deploy/frontend_predictions.json`. This is the single exception to generated
   result exclusion. The package builder validates and automatically includes
   that file. The app discovers it with no Blob access or extra setting. Keep
   datasets, label downloads, metrics, model binaries and credentials excluded.

@@ -36,11 +36,11 @@ jobs:
       - name: Check shared hosting and packaging
         run: python -m pytest -q app/backend/tests/test_frontend.py app/backend/tests/test_app_service_package.py app/backend/tests/test_invoice_local.py app/backend/tests/test_invoice_hosting.py
       - name: Create one deployment ZIP
-        run: python -m app.scripts.package_app_service
+        run: python -m app.backend.scripts.package_app_service
       - uses: actions/upload-artifact@v4
         with:
           name: app-service
-          path: app/dist/app-service.zip
+          path: app/backend/dist/app-service.zip
           retention-days: 7
 
   # A push builds an artifact only. Deployment requires an explicit manual run.

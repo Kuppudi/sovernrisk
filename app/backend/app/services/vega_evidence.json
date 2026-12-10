@@ -1,0 +1,25 @@
+{
+  "reports": [
+    {
+      "country_iso3": "BRA",
+      "title": "World Bank Macro Poverty Outlook: Brazil",
+      "document_date": "2026-10-01",
+      "available_date": "2026-10-15",
+      "pdf_url": "https://documents1.worldbank.org/curated/en/099727310152615571/pdf/Bulk-75841d21-2fa6-4d4b-8316-d3d232381029.pdf",
+      "chunks": [
+        {"page": 1, "topics": "risk pressure drivers financing rates fiscal debt", "text": "The outlook identifies expensive borrowing, limits on changing the budget, and spending linked to inflation as pressures on Brazil's public finances."},
+        {"page": 2, "topics": "why debt rising drivers projection growth interest primary balance", "text": "The outlook links rising debt to high financing costs and a budget balance before interest that is too weak to stabilize debt. It projects an improvement in that balance over the medium term."}
+      ]
+    },
+    {
+      "country_iso3": "BRA",
+      "title": "Brazil Treasury: 2026 borrowing plan and 2025 debt report",
+      "document_date": "2026-01-28",
+      "available_date": "2026-01-28",
+      "pdf_url": "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/53700_2496558/anexos/27515_1647999/Apresenta%C3%A7%C3%A3o%20PAF%2026%20RAD25%20-%20EN.pdf",
+      "chunks": [
+        {"page": 18, "topics": "refinancing domestic borrowing repay maturity maturities help support assistance debt", "text": "Brazil's Treasury identifies domestic federal debt coming due as the largest component of its 2026 borrowing needs. This describes federal debt managed by the Treasury."}
+      ]
+    }
+  ]
+}

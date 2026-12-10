@@ -11,7 +11,7 @@ from sqlalchemy import create_engine
 
 from backend.app.db.session import Base
 
-from app.scripts.package_app_service import (
+from app.backend.scripts.package_app_service import (
     APP_FILES,
     APP_FOLDERS,
     BUNDLED_PREDICTIONS_PATH,
@@ -49,7 +49,7 @@ def project(tmp_path):
 def test_package_contains_the_whole_app_but_not_local_secrets(project):
     for name in [
         ".env",
-        "app/data/raw/download.json",
+        "app/backend/data/raw/download.json",
         "app/frontend/node_modules/example/index.js",
         "app/backend/app/__pycache__/main.pyc",
         "app/backend/app/.env",
@@ -74,7 +74,7 @@ def test_package_contains_the_whole_app_but_not_local_secrets(project):
         (".env" in name and name != ".env.example")
         or "node_modules" in name
         or "__pycache__" in name
-        or name.startswith("app/data/")
+        or name.startswith("backend/data/")
         or name == BUNDLED_PREDICTIONS_PATH
         for name in names
     )
@@ -92,7 +92,7 @@ def test_package_can_include_only_vetted_results(project, bundle_data):
         included = json.loads(archive.read(BUNDLED_PREDICTIONS_PATH))
         assert included["predictions"][0]["risk_score"] == 0.125
         assert "unrecognized_field" not in included["predictions"][0]
-        assert not any(name.endswith(".joblib") or name.startswith("app/data/") for name in archive.namelist())
+        assert not any(name.endswith(".joblib") or name.startswith("backend/data/") for name in archive.namelist())
 
 
 def test_package_auto_includes_committed_results(project, bundle_data):
@@ -106,17 +106,17 @@ def test_package_auto_includes_committed_results(project, bundle_data):
         included = json.loads(archive.read(BUNDLED_PREDICTIONS_PATH))
         assert included["model_version"] == "synthetic-model"
         assert included["predictions"][0]["risk_score"] == 0.125
-        assert not any(name.startswith("app/deploy/") for name in archive.namelist())
+        assert not any(name.startswith("backend/deploy/") for name in archive.namelist())
     path.write_text('{"invalid": true}')
     with pytest.raises(ValueError):
         create_package(project, output)
 
 
 def test_invalid_prediction_filename_is_rejected(project, bundle_data):
-    path = project / "app" / "deploy" / "frontend_prediction.json"
+    path = project / "app/backend/deploy/frontend_prediction.json"
     path.parent.mkdir(parents=True)
     path.write_text(json.dumps(bundle_data))
-    with pytest.raises(ValueError, match="Rename app/deploy/frontend_prediction.json"):
+    with pytest.raises(ValueError, match="Rename app/backend/deploy/frontend_prediction.json"):
         create_package(project, project / "dist" / "app-service.zip")
 
 
@@ -178,7 +178,7 @@ def test_real_frontend_and_api_run_from_the_extracted_package(tmp_path, bundle_d
     if results is not None:
         results.write_text(json.dumps(bundle_data))
     # Ignore any actual committed research data; this check uses synthetic inputs.
-    monkeypatch.setattr("app.scripts.package_app_service.REPOSITORY_PREDICTIONS_PATH", "app/deploy/no-test-results.json")
+    monkeypatch.setattr("app.backend.scripts.package_app_service.REPOSITORY_PREDICTIONS_PATH", "app/backend/deploy/no-test-results.json")
     create_package(PROJECT_ROOT, output, results)
     unpacked = tmp_path / "unpacked"
     with ZipFile(output) as archive:

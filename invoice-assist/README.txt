@@ -26,9 +26,9 @@ files are demonstration data only.
 Current implementation
 ----------------------
 - Local format-native extraction script:
-    app/scripts/extract_invoices.py
+    app/backend/scripts/extract_invoices.py
 - Local pytest coverage:
-    app/tests/test_invoice_extraction.py
+    app/backend/scripts/tests/test_invoice_extraction.py
 - Azure Document Intelligence integration:
     Used with the prebuilt-invoice model for forced OCR testing.
 - Credentials:
@@ -60,9 +60,9 @@ future local tests may require allowlist updates. Private/VNet access remains an
 alternative for later hosted or secure testing.
 
 Run local native and OCR tests:
-  backend\.venv\Scripts\python.exe -m pytest -q app/tests/test_invoice_extraction.py
-  backend\.venv\Scripts\python.exe app\scripts\extract_invoices.py --json
-  backend\.venv\Scripts\python.exe app\scripts\extract_invoices.py --file "docs/sample-invoices/pdf/01_office_equipment.pdf" --force-ocr --json
+  backend\.venv\Scripts\python.exe -m pytest -q app/backend/scripts/tests/test_invoice_extraction.py
+  backend\.venv\Scripts\python.exe app\backend\scripts\extract_invoices.py --json
+  backend\.venv\Scripts\python.exe app\backend\scripts\extract_invoices.py --file "docs/sample-invoices/pdf/01_office_equipment.pdf" --force-ocr --json
 
 Operating rules
 ---------------

@@ -1319,3 +1319,17 @@ td a {
 @media (max-width: 560px) {
   .vega-heading { flex-direction: column; gap: 4px; }
 }
+
+.vega-chat { margin-top: 18px; }
+.vega-chat-form { display: flex; align-items: stretch; gap: 8px; margin-top: 12px; }
+.vega-chat-form input { min-width: 0; flex: 1; border: 1px solid #b7c8d5; border-radius: 6px; padding: 9px 12px; color: #243e52; background: #fff; font: inherit; }
+.vega-chat-log { display: grid; gap: 12px; max-height: 380px; overflow-y: auto; margin-top: 12px; padding: 4px 5px 4px 0; }
+.vega-chat-turn { display: grid; gap: 7px; }
+.vega-chat-question { justify-self: end; max-width: 90%; padding: 7px 10px; border-radius: 8px; background: #edf5fa; overflow-wrap: anywhere; }
+.vega-chat-answer { max-width: 76ch; }
+.vega-chat-answer > p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.vega-chat-answer details { margin-top: 6px; font-size: 12px; color: #536b7d; }
+.vega-chat-answer summary { cursor: pointer; }
+.vega-chat-answer ul { padding-left: 18px; }
+.vega-chat-answer a { color: #1b4769; text-decoration: underline; }
+.vega-chat-error { color: #963d36; }

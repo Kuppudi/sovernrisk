@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: '22'
       - name: Check cross-platform local command runner
-        run: node --test app/tests/local.test.mjs
+        run: node --test app/backend/tests/local.test.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -24,7 +24,7 @@ jobs:
           cache-dependency-path: pyproject.toml
       - run: python -m pip install -r app/requirements.lock -e '.[dev,ml]'
       - name: Check synthetic labels, timing and notebook exports
-        run: python -m pytest -q app/ml/tests
+        run: python -m pytest -q app/backend/ml/tests
       - name: Check local scenarios and migration without SQL
         run: python -m pytest -q app/backend/tests/test_scenarios.py app/backend/tests/test_local_layout.py
       - name: Check explicit result packaging on Windows and Linux

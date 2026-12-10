@@ -19,7 +19,7 @@ Test action: the public IP was added to the existing wbgpoc-foundry resource net
 Verification: no credential values were printed or committed.
 
 Command:
-  backend\.venv\Scripts\python.exe app\scripts\extract_invoices.py --file "docs/sample-invoices/pdf/01_office_equipment.pdf" --force-ocr --json
+  backend\.venv\Scripts\python.exe app\backend\scripts\extract_invoices.py --file "docs/sample-invoices/pdf/01_office_equipment.pdf" --force-ocr --json
 
 Result: PASS
 - invoice_number: NSS-2026-1148
@@ -32,7 +32,7 @@ Result: PASS
 2. Excel workbook native extraction
 -----------------------------------
 Command:
-  backend\.venv\Scripts\python.exe app\scripts\extract_invoices.py --file "docs/sample-invoices/excel/sample_purchase_invoices.xlsx" --json
+  backend\.venv\Scripts\python.exe app\backend\scripts\extract_invoices.py --file "docs/sample-invoices/excel/sample_purchase_invoices.xlsx" --json
 
 Result: PASS · 3/3 sheets
 - Office equipment: NSS-2026-1148 · USD · 6564.19 · 6564.19
@@ -45,7 +45,7 @@ Each worksheet is returned as one normalized invoice record.
 3. Word freight invoice native extraction
 -----------------------------------------
 Command:
-  backend\.venv\Scripts\python.exe app\scripts\extract_invoices.py --file "docs/sample-invoices/word/04_freight_transport.docx" --json
+  backend\.venv\Scripts\python.exe app\backend\scripts\extract_invoices.py --file "docs/sample-invoices/word/04_freight_transport.docx" --json
 
 Result: PASS · 1/1
 - invoice_number: RFL-2026-8041
@@ -58,7 +58,7 @@ Result: PASS · 1/1
 4. HTML contractor progress invoice native extraction
 -----------------------------------------------------
 Command:
-  backend\.venv\Scripts\python.exe app\scripts\extract_invoices.py --file "docs/sample-invoices/html/05_contractor_progress.html" --json
+  backend\.venv\Scripts\python.exe app\backend\scripts\extract_invoices.py --file "docs/sample-invoices/html/05_contractor_progress.html" --json
 
 Result: PASS · 1/1
 - invoice_number: MFW-2026-003
@@ -71,7 +71,7 @@ Result: PASS · 1/1
 5. Automated pytest result
 --------------------------
 Command:
-  backend\.venv\Scripts\python.exe -m pytest -q app/tests/test_invoice_extraction.py
+  backend\.venv\Scripts\python.exe -m pytest -q app/backend/scripts/tests/test_invoice_extraction.py
 
 Result: PASS
 - 2 tests passed

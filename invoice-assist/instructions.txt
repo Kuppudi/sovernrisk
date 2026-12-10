@@ -93,13 +93,13 @@ RAG rules
 Test commands
 -------------
 pytest:
-  backend\.venv\Scripts\python.exe -m pytest -q app/tests/test_invoice_extraction.py
+  backend\.venv\Scripts\python.exe -m pytest -q app/backend/scripts/tests/test_invoice_extraction.py
 
 All sample formats:
-  backend\.venv\Scripts\python.exe app\scripts\extract_invoices.py --json
+  backend\.venv\Scripts\python.exe app\backend\scripts\extract_invoices.py --json
 
 Forced OCR smoke test:
-  backend\.venv\Scripts\python.exe app\scripts\extract_invoices.py --file "docs/sample-invoices/pdf/01_office_equipment.pdf" --force-ocr --json
+  backend\.venv\Scripts\python.exe app\backend\scripts\extract_invoices.py --file "docs/sample-invoices/pdf/01_office_equipment.pdf" --force-ocr --json
 
 Acceptance criteria
 -------------------

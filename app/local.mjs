@@ -78,7 +78,7 @@ async function ensureEnvironment() {
 }
 
 const py = (module, args = []) => run(python, ['-m', module, ...args], {
-  env: { ...process.env, PYTHONPATH: [path.join(root, 'app'), process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) },
+  env: { ...process.env, PYTHONPATH: [path.join(root, 'app'), path.join(root, 'app/backend'), process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) },
 })
 
 export async function main(command, args = []) {
@@ -92,7 +92,7 @@ export async function main(command, args = []) {
   npm run serve    Build and serve VEGA and invoices together, without training
   npm run dev      Serve Vite at http://127.0.0.1:5173 with the model API on port 8000
   npm run check    Run orchestration, frontend, backend and ML checks
-  npm run package Create the manual-release ZIP under app/dist (no deployment)
+  npm run package Create the manual-release ZIP under app/backend/dist (no deployment)
   npm run invoices:setup  Install dependencies and build the Azure-backed invoice workspace
   npm run invoices:check Check the existing Azure Blob and Cosmos configuration
   npm run invoices        Run the invoice workspace at http://127.0.0.1:8010/invoices
@@ -102,19 +102,19 @@ Use npm start -- --port 8001 for another API port. No automatic downloads or tra
   if (command === 'clean') {
     requireInactiveLegacyEnvironment()
     await ensureEnvironment()
-    await py('app.scripts.migrate_local_layout', ['--archive-environment'])
+    await py('app.backend.scripts.migrate_local_layout', ['--archive-environment'])
     return
   }
   if (command === 'setup') {
     requireInactiveLegacyEnvironment()
     await ensureEnvironment()
-    await py('app.scripts.migrate_local_layout')
+    await py('app.backend.scripts.migrate_local_layout')
     await py('pip', ['install', '-r', 'app/requirements.lock', '-e', '.[dev,scenario]'])
     await py('pip', ['check'])
     await npm(['ci'])
     await npm(['run', 'build'])
-    await py('app.scripts.migrate_local_layout', ['--archive-environment'])
-    console.log('Setup ready. First run: npm run prepare, npm run train, npm start. Prepared models can be reused.')
+    await py('app.backend.scripts.migrate_local_layout', ['--archive-environment'])
+    console.log('Setup ready. Run npm run serve to open VEGA and invoices. The legacy simulator uses npm run prepare, npm run train, then npm start.')
     return
   }
   if (command === 'build') return npm(['run', 'build'])
@@ -133,37 +133,37 @@ Use npm start -- --port 8001 for another API port. No automatic downloads or tra
     return py('backend.app.invoice_local', args)
   }
   if (command === 'prepare') {
-    await py('app.scripts.prepare_scenario_inputs', ['--start-year', '1990', '--end-year', '2025'])
-    await py('app.scripts.prepare_scenario_evidence', ['--sources', 'docs/use-cases/scenario-evidence-sources.json'])
-    await py('app.scripts.collect_scenario_corpus', ['--start-year', '1990', ...[
+    await py('app.backend.scripts.prepare_scenario_inputs', ['--start-year', '1990', '--end-year', '2025'])
+    await py('app.backend.scripts.prepare_scenario_evidence', ['--sources', 'docs/use-cases/scenario-evidence-sources.json'])
+    await py('app.backend.scripts.collect_scenario_corpus', ['--start-year', '1990', ...[
       'macro poverty outlook', 'economic update', 'country economic memorandum', 'economic monitor', 'public expenditure review',
     ].flatMap(query => ['--query', query])])
   } else if (command === 'train') {
-    await py('app.scripts.run_local_simulator', ['--train', '--train-text', '--no-serve', ...args])
+    await py('app.backend.scripts.run_local_simulator', ['--train', '--train-text', '--no-serve', ...args])
   } else if (command === 'serve') {
     await npm(['run', 'build'])
     await run(python, [path.join(root, 'run_app.py'), ...args])
   } else if (command === 'start') {
     await npm(['run', 'build'])
-    await py('app.scripts.run_local_simulator', args)
+    await py('app.backend.scripts.run_local_simulator', args)
   } else if (command === 'dev') {
     const portIndex = args.indexOf('--port')
     const port = portIndex >= 0 ? args[portIndex + 1] : '8000'
     console.log(`Local development: http://127.0.0.1:5173 (API on port ${port})`)
     try {
       await Promise.race([
-        py('app.scripts.run_local_simulator', ['--reload', ...args]),
+        py('app.backend.scripts.run_local_simulator', ['--reload', ...args]),
         npm(['run', 'dev', '--', '--port', '5173', '--strictPort'], { env: { ...process.env, API_PROXY_TARGET: `http://127.0.0.1:${port}` } }),
       ])
     } finally { stopChildren() }
   } else if (command === 'check') {
-    await run(process.execPath, ['--test', 'app/tests/local.test.mjs'])
+    await run(process.execPath, ['--test', 'app/backend/tests/local.test.mjs'])
     await npm(['test'])
     await npm(['run', 'build'])
-    await py('pytest', ['-q', 'app/backend/tests', 'app/ml/tests'])
+    await py('pytest', ['-q', 'app/backend/tests', 'app/backend/ml/tests'])
   } else if (command === 'package') {
     await npm(['run', 'build'])
-    await py('app.scripts.package_app_service', args)
+    await py('app.backend.scripts.package_app_service', args)
   } else throw new Error(`Unknown command: ${command}. Run npm run help.`)
 }
 

@@ -8,6 +8,9 @@ export function CountryDebtPanel({ country, name, year, assessed }: {
   assessed: number
 }) {
   const score = country?.risk_score ?? null
+  const scoreNote = score !== null ? `Higher scores mean more debt pressure relative to ${assessed} economies in ${year - 1}.`
+    : country ? `The World Bank release has ${country.risk_inputs} of the 4 indicators needed for a score.`
+      : 'This country is outside the coverage of this World Bank Macro Poverty Outlook release.'
   const points = [
     { year: year - 2, historical: country?.prior_debt ?? null, outlook: null, status: 'Historical' },
     { year: year - 1, historical: country?.government_debt_pct_gdp ?? null,
@@ -25,7 +28,7 @@ export function CountryDebtPanel({ country, name, year, assessed }: {
         {score === null ? <strong className="vega-unavailable">Unavailable</strong>
           : <p><strong>{Math.round(score)}</strong> <span>/ 100</span></p>}
       </div>
-      <p className="vega-note">{score === null ? 'The score needs all four indicators.' : `Higher scores mean more debt pressure relative to ${assessed} economies in ${year - 1}.`}</p>
+      <p className="vega-note">{scoreNote}</p>
       {score !== null && <details className="vega-method">
         <summary>How the score works</summary>
         <p className="vega-note">Four measures count equally: debt, interest relative to revenue, the budget balance before interest, and real growth. The score compares these measures with the other economies in this release. It shows relative pressure.</p>

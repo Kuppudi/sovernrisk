@@ -13,7 +13,7 @@ from sqlalchemy import create_engine, func, select
 from sqlalchemy.orm import Session
 
 pd = pytest.importorskip(
-    "pandas", reason="Install ml/notebooks/requirements.txt for notebook tests"
+    "pandas", reason="Install app/backend/ml/notebooks/requirements.txt for notebook tests"
 )
 pytest.importorskip("IPython")
 nbformat = pytest.importorskip("nbformat")
@@ -22,7 +22,7 @@ from backend.app.models import DataSnapshot, IngestionRun, Observation
 from backend.app.db.session import Base
 from backend.ingestion.indicators import INDICATORS
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOK = ROOT / "ml" / "notebooks" / "data_extract.ipynb"
 REAL_ASYNC_CLIENT = httpx.AsyncClient
 

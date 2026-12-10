@@ -19,13 +19,13 @@ merely by updating this runbook.
    local models/the simulator, then implement the PostgreSQL-to-Blob/Cosmos migration
    by executing .github/COPILOT_BLOB_COSMOS_MIGRATION.md. Keep deployment manual.**
 
-Read `.github/copilot-instructions.md`, `docs/PROJECT_STATE.md`, `docs/DECISIONS.md`,
-`docs/MODEL_CARD.md`, `docs/REPOSITORY_LAYOUT.md`, the local demo guide,
+Read `.github/copilot-instructions.md`, `docs/PROJECT.md`, `docs/PROJECT.md#architecture-decision-history`,
+`docs/MODEL_CARD.md`, `docs/DEVELOPMENT.md`, the local demo guide,
 `.github/AZURE_SERVICES.md` and `docs/AZURE_HANDOFF.md` first. Recent local-demo and
 key-access decisions supersede older unavailable-model/identity-based plans.
 
 Preserve user edits, `.env`, prior artifacts and
-`app/deploy/frontend_predictions.json`. Keep data/models/reports ignored. Do not
+`app/backend/deploy/frontend_predictions.json`. Keep data/models/reports ignored. Do not
 import archived code from `test_junk`. Repository code/test changes are authorized.
 Do not provision/deploy Azure, assign roles, change networking or start cloud
 compute. Discovery is read-only; live writes/publishing require the exact app-owned
@@ -35,7 +35,7 @@ print them or commit them. Existing deployment authentication stays.
 
 Use real inputs and check command exit codes/output files. Resolve routine setup
 problems and give short progress updates. Record outcomes under ignored
-`app/data/scenario-verification/copilot-local-azure-report.md`. If a source fix is
+`app/backend/data/scenario-verification/copilot-local-azure-report.md`. If a source fix is
 needed, follow the repository's feature-branch rules. Do not silently substitute
 dummy results or omit the second model to declare completion.
 
@@ -75,11 +75,11 @@ npm --prefix app run setup
 This creates/reuses `app/backend/.venv`, installs locked backend + scenario dependencies,
 installs/builds the frontend and migrates older local paths. The old root virtual
 environment is archived only after successful setup. Root `data/` moves to
-`app/data/`; original run manifests are backed up before path conversion. Model,
+`app/backend/data/`; original run manifests are backed up before path conversion. Model,
 corpus and numerical snapshot bytes/hashes are preserved. Disjoint data merges and
 identical overlaps are supported; differing files stop with an explanation. Old
 `.venv` and `.deployvenv` are archived only when inactive. Do not delete inputs to
-resolve a conflict blindly. A root SQLite database moves under `app/data/databases`
+resolve a conflict blindly. A root SQLite database moves under `app/backend/data/databases`
 with legacy relative URL compatibility; external database paths are unchanged.
 
 Check the new environment, successful dependency check, and
@@ -91,7 +91,7 @@ Check the new environment, successful dependency check, and
 npm --prefix app run prepare
 ```
 
-This runs the three preparation modules under `app.scripts` sequentially:
+This runs the three preparation modules under `app.backend.scripts` sequentially:
 
 1. World Bank numerical indicators and BoC-BoE default-history labels (1990-2025).
 2. Reviewed India/Kenya/Pakistan citation PDFs, extracted with physical page numbers.
@@ -101,11 +101,11 @@ Verify:
 
 | Location | Purpose |
 | --- | --- |
-| `app/data/raw/local-simulator/wdi-snapshot.json` | Nine numerical model inputs |
-| `app/data/raw/local-simulator/BoC-BoE-Database-2026.xlsx` | Supervised default-outcome labels |
-| `app/data/raw/local-simulator/inputs.json` | Version, scope and integrity metadata |
-| `app/data/scenario-evidence/index.json` | Country-scoped citation passages/PDF references |
-| `app/data/scenario-corpus/reports.json` | Dated historical report text for the second model |
+| `app/backend/data/raw/local-simulator/wdi-snapshot.json` | Nine numerical model inputs |
+| `app/backend/data/raw/local-simulator/BoC-BoE-Database-2026.xlsx` | Supervised default-outcome labels |
+| `app/backend/data/raw/local-simulator/inputs.json` | Version, scope and integrity metadata |
+| `app/backend/data/scenario-evidence/index.json` | Country-scoped citation passages/PDF references |
+| `app/backend/data/scenario-corpus/reports.json` | Dated historical report text for the second model |
 
 A **corpus** is a collection of documents used as a dataset. Historical report text
 trains the second model; the few recent citation PDFs serve the summary and cannot
@@ -128,7 +128,7 @@ Train on the local CPU; no language-model download or Azure ML job is involved.
 Retain chronological splits, report availability dates and preprocessing boundaries.
 Do not tune on the test period or invent a higher stressed score.
 
-Verify under `app/ml/artifacts/local-simulator/`:
+Verify under `app/backend/ml/artifacts/local-simulator/`:
 `latest_research_model.joblib`, matching `frontend_predictions.json`,
 `text_enhanced_model.joblib`, `metrics.json`, `text_metrics.json`,
 `local-run.json` and `text-run.json`. Report model/dependency versions, dataset/corpus
@@ -163,7 +163,7 @@ npm --prefix app run check
 
 This checks the command runner, frontend tests/build, and backend/ML tests using
 isolated synthetic fixtures. Optional notebook checks need
-`app/ml/notebooks/requirements.txt`. Report skipped checks, failures and runtime used.
+`app/backend/ml/notebooks/requirements.txt`. Report skipped checks, failures and runtime used.
 Do not install a database merely to satisfy the legacy SQL-backed `/health` route;
 `/api/scenarios/status` is this local simulator's readiness endpoint.
 
@@ -181,7 +181,7 @@ Require `ready: true`. Run each preset and all three combined for IND/KEN/PAK:
 12 real-data calls. Verify baseline reproduction, finite probabilities/deltas,
 actual input/source years, `text_enhanced.status`, summary, country citations and
 saved run ID. Verify `/api/scenarios/runs/{run_id}/export` matches the saved record.
-Save an example under ignored `app/data/scenario-verification/`.
+Save an example under ignored `app/backend/data/scenario-verification/`.
 
 In the browser check map/country selection, indicators, shock controls, both
 estimates, citations, country changes clearing prior results, and JSON download.
@@ -238,7 +238,7 @@ verification, not repository code/test work. Never label an untested stage compl
 
 ## 11. Deliver the migration and exact settings/cutover handoff
 
-Save `app/data/scenario-verification/copilot-local-azure-report.md` and summarize:
+Save `app/backend/data/scenario-verification/copilot-local-azure-report.md` and summarize:
 
 1. What code was replaced, remaining SQL gaps (if any), tests/build/package results.
 2. Verified existing resources/namespaces/partitions and access/network evidence.
@@ -258,5 +258,5 @@ migration. Existing model quality/calibration limitations remain unchanged.
 
 - [Blob/Cosmos implementation phases](COPILOT_BLOB_COSMOS_MIGRATION.md)
 - [Existing resource inventory](AZURE_SERVICES.md)
-- [Local layout and commands](../docs/REPOSITORY_LAYOUT.md)
+- [Local layout and commands](../docs/DEVELOPMENT.md)
 - [Simulator/model details](../docs/use-cases/use-case-1-local-demo.md)

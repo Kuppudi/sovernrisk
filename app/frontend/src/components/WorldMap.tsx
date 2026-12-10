@@ -5,7 +5,7 @@ import { formatIndicatorValue } from '../services/indicatorLabels'
 import {
   getMapColor,
   getValueRange,
-  mapColors,
+  getMapColors,
   riskBands,
   getRiskBand,
   type MapPlace,
@@ -219,7 +219,7 @@ export function WorldMap({
                 {riskBands.map((band) => <span key={band.label}><i style={{ background: band.color }} />{band.label} {band.range}</span>)}
               </div>
             ) : <div className="legend-scale">
-              <div className="legend-colors">{mapColors.map((color) => <span key={color} style={{ background: color }} />)}</div>
+              <div className="legend-colors">{getMapColors(indicator).map((color) => <span key={color} style={{ background: color }} />)}</div>
               <div className="legend-values">
                 <span>{valueLabel(range.minimum)}</span><span>{valueLabel(range.maximum)}</span>
               </div>

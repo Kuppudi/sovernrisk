@@ -37,8 +37,8 @@ JSON with the App Service release using
 authorized deployment channel and needs no storage role assignment.
 
 GitHub Releases are disallowed. The user now authorizes the reviewed Windows
-JSON at `app/deploy/frontend_predictions.json` in Git. Packaging automatically
-includes it; see `app/deploy/README.md` for copy/commit/push instructions. Other
+JSON at `app/backend/deploy/frontend_predictions.json` in Git. Packaging automatically
+includes it; see `app/backend/deploy/README.md` for copy/commit/push instructions. Other
 generated artifacts remain excluded, and Azure deployment remains manual.
 
 ## Azure service plan
@@ -48,7 +48,7 @@ generated artifacts remain excluded, and Azure deployment remains manual.
 | Existing Azure App Service | Serve the React build and FastAPI together. Fetch World Bank data, serve country data, load a trained model for lightweight inference, and later coordinate RAG answers. | Current hosting |
 | Existing Azure Blob Storage | Store original API downloads, versioned training datasets, original report PDFs, extracted page files, model artifacts and exports. | Storage migration |
 | Existing Azure Cosmos DB | Store country/report metadata, run status, model-version references, country predictions and searchable report chunks. | Storage migration |
-| Azure Machine Learning | Run structured-data training and evaluation on managed Azure compute. Batch app/data/PDF preparation can also run as Python jobs there. Export versioned model artifacts into Blob Storage. Discover and reuse a workspace if one exists. | ML phase |
+| Azure Machine Learning | Run structured-data training and evaluation on managed Azure compute. Batch app/backend/data/PDF preparation can also run as Python jobs there. Export versioned model artifacts into Blob Storage. Discover and reuse a workspace if one exists. | ML phase |
 | Azure OpenAI | Generate cited explanations from retrieved report passages and actual model outputs. An embedding deployment can support semantic retrieval later. Discover existing resources/deployments first. | RAG phase |
 
 Azure ML supports Blob-backed data assets; verify the existing key-based datastore
@@ -107,7 +107,7 @@ flowchart LR
 - The production default-risk model is unavailable. A local retrospective
   experiment exists, with research artifacts and historical test predictions.
 - The ML starter delivery includes `ml/default_training.py`,
-  `app/ml/notebooks/default_training.ipynb`, tests and optional ML dependencies.
+  `app/backend/ml/notebooks/default_training.ipynb`, tests and optional ML dependencies.
   Raw datasets, the label workbook and generated research models
   remain outside Git and must be supplied separately.
 - Both `.github/workflows/main_sovernriskai.yml` and
@@ -321,8 +321,8 @@ is separate from the local numerical + TF-IDF prediction model.
    checks and their isolated test namespaces before running them.
 6. Provide remaining key-setting/network/adapter requirements and a separate
    manual deployment procedure for user review.
-7. Update `.github/copilot-instructions.md`, `.env.example`, `docs/PROJECT_STATE.md`
-   and `docs/DECISIONS.md` to reflect the current Blob/Cosmos architecture.
+7. Update `.github/copilot-instructions.md`, `.env.example`, `docs/PROJECT.md`
+   and `docs/PROJECT.md#architecture-decision-history` to reflect the current Blob/Cosmos architecture.
 
 ## Windows PowerShell discovery commands
 
@@ -347,7 +347,7 @@ git clone git@github.com:Kuppudi/sovernrisk.git
 Set-Location .\sovernrisk
 git status --short
 git switch -c feature/azure-blob-cosmos-storage
-git ls-files ml/default_training.py app/ml/notebooks/default_training.ipynb
+git ls-files ml/default_training.py app/backend/ml/notebooks/default_training.ipynb
 code .
 ```
 
@@ -362,7 +362,7 @@ Push-Location frontend
 npm ci
 npm run build
 Pop-Location
-.\app\backend\.venv\Scripts\python.exe -m app.scripts.package_app_service
+.\app\backend\.venv\Scripts\python.exe -m app.backend.scripts.package_app_service
 ```
 
 ## Proposed application settings

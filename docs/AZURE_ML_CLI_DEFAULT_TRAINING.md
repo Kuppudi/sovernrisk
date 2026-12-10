@@ -37,7 +37,7 @@ From repository root:
 az ml job create `
   --resource-group wbg-poc-rg `
   --workspace-name sovernriskAI-diviml `
-  --file app/infrastructure/azure/ml/default_training_job.yml `
+  --file .github/azure/default_training_job.yml `
   --stream
 ```
 
@@ -77,7 +77,7 @@ Expected artifacts:
 
 ## 4) Optional: change compute or output path
 
-Update these in `app/infrastructure/azure/ml/default_training_job.yml`:
+Update these in `.github/azure/default_training_job.yml`:
 
 - `compute: azureml:cpu-cluster`
 - `outputs.trained_artifacts.path`

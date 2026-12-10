@@ -6,9 +6,9 @@ Branch: feature/local-invoice-assistant
 
 Code locations
 --------------
-- app/scripts/extract_invoices.py
+- app/backend/scripts/extract_invoices.py
   Local format-native extraction and forced Azure Document Intelligence OCR.
-- app/tests/test_invoice_extraction.py
+- app/backend/scripts/tests/test_invoice_extraction.py
   Automated sample totals and format coverage.
 - docs/sample-invoices/
   Fictional input documents.

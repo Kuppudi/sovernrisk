@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useSearchParams } from 'react-router-dom'
 import { WorldMap } from '../components/WorldMap'
 import { CountryDebtPanel } from '../components/CountryDebtPanel'
+import { CountryResearchChat } from '../components/CountryResearchChat'
 import { useWorldShapes } from '../hooks/useData'
 import { request } from '../services/api'
 import type { RiskBundle } from '../types/vega'
@@ -43,5 +44,6 @@ export function Simulator() {
       </section>
       <CountryDebtPanel country={country} name={countryName} year={bundle.outlook_year - 1} assessed={bundle.assessed} />
     </div>}
+    {bundle && <CountryResearchChat key={countryCode} iso3={countryCode} country={countryName} available={Boolean(country)} />}
   </div>
 }

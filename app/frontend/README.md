@@ -14,7 +14,7 @@ npm --prefix app run dev
 ```
 
 Vite opens at <http://127.0.0.1:5173> and proxies to the model API on port 8000.
-For the built frontend/API together on port 8000 use `npm --prefix app start` instead.
+For the built frontend/API together on port 8000 use `npm --prefix app run serve` instead.
 `npm --prefix app run dev -- --port 8001` changes the API port and proxy together.
 
 Frontend-only commands inside this folder remain `npm ci`, `npm run dev`,
@@ -23,10 +23,8 @@ running. `API_PROXY_TARGET` can configure its target.
 
 `src/main.tsx` defines routes; `Simulator.tsx`/`ScenarioPanel.tsx` implement the
 local flow; `Dashboard.tsx`, `MapExplorer.tsx` and `CountryAnalysis.tsx` provide the
-unconfigured dashboard; `WorldMap.tsx` handles interaction and outlines. Old
-unimported comparison/explorer/report pages and CountryPreview are preserved in
-`app/test_junk/legacy/frontend/`, outside TypeScript's source/build tree.
+unconfigured dashboard; `WorldMap.tsx` handles interaction and outlines.
 
 API requests are same-origin and world outlines are bundled locally. See
 [map source details](public/maps/README.md) and
-[the root command guide](../../docs/REPOSITORY_LAYOUT.md).
+[the root command guide](../../docs/DEVELOPMENT.md).

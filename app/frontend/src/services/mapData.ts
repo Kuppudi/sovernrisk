@@ -14,13 +14,18 @@ interface ValueRange {
   maximum: number
 }
 
-export const mapColors = ['#d2e5f5', '#a5cce8', '#73add6', '#428ac0', '#1b5e97']
+const mapColors = ['#d2e5f5', '#a5cce8', '#73add6', '#428ac0', '#1b5e97']
 export const missingDataColor = '#e4e9ed'
 export const riskBands = [
   { color: '#16a34a', label: 'Lower estimate', range: '<10%' },
   { color: '#eab308', label: 'Elevated estimate', range: '10–<50%' },
   { color: '#dc2626', label: 'Higher estimate', range: '≥50%' },
 ]
+const debtPressureColors = riskBands.map((band) => band.color)
+
+export function getMapColors(indicator: string) {
+  return indicator === 'vega-risk-score' ? debtPressureColors : mapColors
+}
 
 export function getRiskBand(value: number) {
   return riskBands[value < 0.1 ? 0 : value < 0.5 ? 1 : 2]
@@ -88,12 +93,13 @@ export function getMapColor(
 ): string {
   if (indicator === 'default-risk') return value === null ? missingDataColor : getRiskBand(value).color
   if (value === null || range === null) return missingDataColor
-  if (range.minimum === range.maximum) return mapColors[2]
+  const colors = getMapColors(indicator)
+  if (range.minimum === range.maximum) return colors[Math.floor(colors.length / 2)]
 
   const position = (value - range.minimum) / (range.maximum - range.minimum)
   const colorIndex = Math.min(
-    Math.floor(position * mapColors.length),
-    mapColors.length - 1,
+    Math.floor(position * colors.length),
+    colors.length - 1,
   )
-  return mapColors[colorIndex]
+  return colors[colorIndex]
 }

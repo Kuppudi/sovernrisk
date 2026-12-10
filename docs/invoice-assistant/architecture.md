@@ -208,7 +208,7 @@ An invoice's immutable evidence includes `tenant_id`, department/relationship pe
 
 ## 7. Delivery sequence and current evidence
 
-The React workspace supports sample questions, source review with highlighted fields, company invoice templates stored in the browser, and draft approval and printing. The sample collection uses predefined sources, and selected local files stay in the browser. The separate extraction prototype in `app/scripts/extract_invoices.py` includes hard-coded fallbacks for sample invoice numbers and amounts. Historical extraction and OCR smoke-test results are recorded in [the invoice test report](../../invoice-assist/test-report.txt).
+The React workspace supports sample questions, source review with highlighted fields, company invoice templates stored in the browser, and draft approval and printing. The sample collection uses predefined sources, and selected local files stay in the browser. The separate extraction prototype in `app/backend/scripts/extract_invoices.py` includes hard-coded fallbacks for sample invoice numbers and amounts. Historical extraction and OCR smoke-test results are recorded in [the invoice test report](../../invoice-assist/test-report.txt).
 
 1. **Document foundation:** implement auth/scoped records, safe upload, durable jobs, parser adapters and evidence coordinates. Replace sample-specific fallbacks with independent validation and review.
 2. **Knowledge chat:** deliver upload progress, source previews and corrections; add collection setup, exact queries and cited retrieval. Verify failure and permission behavior before connecting live documents.

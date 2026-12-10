@@ -24,4 +24,4 @@ readiness endpoint is `/api/scenarios/status`. Migrations remain an explicit
 `python -m alembic -c app/alembic.ini upgrade head` operation in an appropriately configured environment.
 Tests use SQLite by default, or isolated schemas when `TEST_DATABASE_URL` is set.
 
-See [the layout/command guide](../../docs/REPOSITORY_LAYOUT.md).
+See [the layout/command guide](../../docs/DEVELOPMENT.md).

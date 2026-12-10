@@ -21,9 +21,8 @@ data/
 /.ruff_cache/
 /app/backend/.build/*
 !/app/backend/.build/.gitkeep
-app/test_junk/generated/
-app/test_junk/local-data/
-app/test_junk/local-artifacts/
-app/test_junk/local-environments/
-app/ml/artifacts/*
-!app/ml/artifacts/.gitkeep
+/app/backend/.local-archive/
+/app/backend/ml/artifacts/*
+!/app/backend/ml/artifacts/.gitkeep
+/app/ml/artifacts/
+/app/test_junk/
