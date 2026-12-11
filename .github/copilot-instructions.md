@@ -11,6 +11,9 @@ For the requested Windows setup and Blob/Cosmos migration, execute
 cover local preparation/verification, actual storage-code migration and an Azure
 cutover report. Do not run setup for unrelated tasks or deploy automatically.
 
+For VEGA project evidence, use the separate [project RAG runbook](../docs/VEGA_RAG_COPILOT.md)
+to collect and verify the six-country snapshot, then embed and stage it in Cosmos DB.
+
 ## Selected storage target · December 2, 2026
 
 The user explicitly wants **Blob Storage/ADLS + Cosmos DB, without PostgreSQL**.

@@ -30,7 +30,7 @@ MPO_SOURCE = "https://data360.worldbank.org/en/dataset/WB_MPO"
 COUNTRIES_SOURCE = "https://api.worldbank.org/v2/country"
 PDF_LIMIT = 32 * 1024 * 1024
 PUBLIC_DOMAINS = ("worldbank.org", "adb.org", "imf.org")
-DEFAULT_COUNTRIES = ["BRA", "ETH", "IND", "VNM", "ZAF"]
+DEFAULT_COUNTRIES = ["BRA", "ETH", "HND", "IND", "VNM", "ZAF"]
 # IMF spellings that differ from the World Bank country catalog.
 IMF_ALIASES = {
     "BHS": "Bahamas, The", "CPV": "Cabo Verde", "EGY": "Egypt",
@@ -135,9 +135,11 @@ def collect(args):
             unknown = set(selected) - countries.keys()
             if unknown:
                 raise ValueError(f"Unknown country codes: {', '.join(sorted(unknown))}")
+            if args.world_bank_only and args.imf_members:
+                raise ValueError("--imf-members requires IMF collection")
             ratings = wb_ratings(get)
-            adb = adb_feeds(get)
-            members, imf_date = imf_index(get)
+            adb = {} if args.world_bank_only else adb_feeds(get)
+            members, imf_date = ({}, None) if args.world_bank_only else imf_index(get)
             overrides = json.loads(args.imf_members.read_text(encoding="utf-8")) if args.imf_members else {}
             if not isinstance(overrides, dict) or any(
                 key not in countries or not re.fullmatch(r"\d+", str(value)) for key, value in overrides.items()
@@ -265,6 +267,7 @@ def collect(args):
         files.append(save_file(root, "chunks.jsonl", b"".join(map(json_bytes, chunks))))
         manifest = {
             "schema_version": 1, "collected_on": today, "countries": selected,
+                "providers": ["World Bank"] if args.world_bank_only else ["World Bank", "ADB", "IMF"],
             "coverage": coverage, "reports_per_country": args.reports_per_country,
             "record_counts": dict(Counter(row["record_type"] for row in records)),
             "chunk_counts": dict(Counter(row["record_type"] for row in chunks)),
@@ -308,7 +311,53 @@ def embed(client, inputs, deployment, dimensions, model=None):
     return returned_model, vectors
 
 
+def read_snapshot(directory, allow_report_gaps):
+    manifest_bytes = (directory / "manifest.json").read_bytes()
+    manifest = json.loads(manifest_bytes)
+    if manifest.get("schema_version") != 1 or not manifest.get("countries"):
+        raise ValueError("Expected a VEGA project RAG snapshot from collect")
+    names = {file["path"] for file in manifest["files"]}
+    if len(names) != len(manifest["files"]) or not {"records.jsonl", "chunks.jsonl"} <= names:
+        raise ValueError("The manifest must list each artifact once, including both JSONL files")
+    root = directory.resolve()
+    for file in manifest["files"]:
+        path = (directory / file["path"]).resolve()
+        if not path.is_relative_to(root) or digest(path.read_bytes()) != file["sha256"]:
+            raise ValueError(f"Missing or changed artifact: {file['path']}")
+    records = [json.loads(line) for line in (directory / "records.jsonl").read_text(encoding="utf-8").splitlines()]
+    search_rows = [json.loads(line) for line in (directory / "chunks.jsonl").read_text(encoding="utf-8").splitlines()]
+    if not search_rows or not records:
+        raise ValueError("The snapshot contains no searchable evidence")
+    countries = set(manifest["countries"])
+    for rows, count_field in ((records, "record_counts"), (search_rows, "chunk_counts")):
+        if Counter(row["record_type"] for row in rows) != manifest[count_field]:
+            raise ValueError(f"Snapshot rows do not match {count_field} in the manifest")
+        if len({(row["iso3"], row["id"]) for row in rows}) != len(rows):
+            raise ValueError("Duplicate snapshot document IDs within a country")
+        if any(row["iso3"] not in countries for row in rows):
+            raise ValueError("Snapshot row country is missing from the manifest")
+    operations = {(row["iso3"], row["id"]) for row in records if row["record_type"] in {"project", "program"}}
+    if any((row["iso3"], row["operation_id"]) not in operations for row in records + search_rows
+           if "operation_id" in row):
+        raise ValueError("A snapshot row references a missing project or program")
+    reports = {(row["iso3"], row["id"]): row for row in records if row["record_type"] == "report"}
+    for row in search_rows:
+        if row["record_type"] == "report_chunk":
+            report = reports.get((row["iso3"], row["report_id"]))
+            if (not report or row["operation_id"] != report["operation_id"]
+                    or row["pdf_path"] != report.get("pdf_path") or row["pdf_path"] not in names
+                    or row["page"] < 1 or row["source_url"] != f"{report['source_url']}#page={row['page']}"):
+                raise ValueError("A searchable passage is missing its original report or page citation")
+    if not allow_report_gaps:
+        if manifest["report_issues"]:
+            raise ValueError("Review report_issues in manifest.json and pass --allow-report-gaps to accept them")
+        if not manifest["chunk_counts"].get("report_chunk"):
+            raise ValueError("The snapshot has no searchable PDF passages. Review the scope before accepting this gap.")
+    return manifest_bytes, manifest, records, search_rows
+
+
 def publish(args):
+    manifest_bytes, manifest, records, search_rows = read_snapshot(args.snapshot, args.allow_report_gaps)
     from azure.core.exceptions import ResourceExistsError
     from azure.cosmos import CosmosClient, PartitionKey
     from azure.cosmos.exceptions import CosmosResourceNotFoundError
@@ -316,22 +365,6 @@ def publish(args):
 
     load_dotenv(ROOT / ".env", override=False)
     directory = args.snapshot
-    manifest_bytes = (directory / "manifest.json").read_bytes()
-    manifest = json.loads(manifest_bytes)
-    if manifest.get("schema_version") != 1 or not manifest.get("countries"):
-        raise ValueError("Expected a VEGA project RAG snapshot from collect")
-    for file in manifest["files"]:
-        path = (directory / file["path"]).resolve()
-        if not path.is_relative_to(directory.resolve()) or digest(path.read_bytes()) != file["sha256"]:
-            raise ValueError(f"Missing or changed artifact: {file['path']}")
-    records = [json.loads(line) for line in (directory / "records.jsonl").read_text(encoding="utf-8").splitlines()]
-    search_rows = [json.loads(line) for line in (directory / "chunks.jsonl").read_text(encoding="utf-8").splitlines()]
-    if not search_rows or not records:
-        raise ValueError("The snapshot contains no searchable evidence")
-    if manifest["report_issues"] and not args.allow_report_gaps:
-        raise ValueError("Review report_issues in manifest.json. Use --allow-report-gaps to publish with those gaps.")
-    if not any(row["record_type"] == "report_chunk" for row in search_rows) and not args.allow_report_gaps:
-        raise ValueError("The snapshot has no searchable PDF passages. Review the scope before using --allow-report-gaps.")
 
     endpoint = settings_url("AZURE_OPENAI_ENDPOINT")
     if not endpoint.endswith("/openai/v1"):
@@ -339,7 +372,6 @@ def publish(args):
             raise ValueError("Use the Azure OpenAI resource root or its /openai/v1 URL")
         endpoint += "/openai/v1"
     embedding_deployment = required("AZURE_OPENAI_EMBEDDING_DEPLOYMENT")
-    chat_deployment = required("AZURE_OPENAI_DEPLOYMENT")
     dimensions = int(os.getenv("VEGA_EMBEDDING_DIMENSIONS", "1536"))
     if not 1 <= dimensions <= 4096:
         raise ValueError("VEGA_EMBEDDING_DIMENSIONS must be between 1 and 4096")
@@ -374,13 +406,8 @@ def publish(args):
         rows_container = database.get_container_client(rows_name)
         vectors_container = database.get_container_client(vectors_name)
 
-        # Validate both deployments before holding a partial publish.
+        # Check the embedding deployment before writing a release.
         model, probe = embed(ai, ["VEGA project research lookup"], embedding_deployment, dimensions)
-        check = ai.post("chat/completions", json={"model": chat_deployment, "max_completion_tokens": 32,
-                       "messages": [{"role": "user", "content": "Reply with the word ready."}]})
-        check.raise_for_status()
-        if not check.json()["choices"][0]["message"].get("content"):
-            raise ValueError("The Azure chat deployment returned an empty preflight response")
 
         if args.create_containers:
             try:
@@ -463,19 +490,24 @@ def publish(args):
             ))
             if counts != [expected]:
                 raise ValueError(f"Cosmos count mismatch for {container.id}: expected {expected}, got {counts}")
-        iso3 = search_rows[0]["iso3"]
-        hits = list(vectors_container.query_items(
-            "SELECT TOP 1 c.id FROM c WHERE c.iso3 = @country AND c.release_id = @release "
-            "ORDER BY VectorDistance(c.embedding, @vector)",
-            parameters=release_param + [{"name": "@country", "value": iso3}, {"name": "@vector", "value": probe[0]}],
-            partition_key=iso3,
-        ))
-        if not hits:
-            raise ValueError("Cosmos vector check returned no record")
+        for iso3 in sorted({row["iso3"] for row in search_rows}):
+            hits = list(vectors_container.query_items(
+                "SELECT TOP 1 c.id FROM c WHERE c.iso3 = @country AND c.release_id = @release "
+                "ORDER BY VectorDistance(c.embedding, @vector)",
+                parameters=release_param + [{"name": "@country", "value": iso3}, {"name": "@vector", "value": probe[0]}],
+                partition_key=iso3,
+            ))
+            if not hits:
+                raise ValueError(f"Cosmos vector check returned no record for {iso3}")
+
+        if args.no_activate:
+            print(f"Staged {release}: {len(records)} records and {len(search_rows)} vectors. Active release unchanged.")
+            return
 
         rows_container.upsert_item({
             "id": "active", "iso3": "META", "record_type": "active_release", "active_release_id": release,
             "schema_version": manifest["schema_version"], "countries": manifest["countries"],
+            "providers": manifest.get("providers", ["World Bank", "ADB", "IMF"]),
             "collected_on": manifest["collected_on"], "coverage": manifest["coverage"],
             "record_counts": manifest["record_counts"], "chunk_counts": manifest["chunk_counts"],
             "report_issue_count": len(manifest["report_issues"]), "blob_container": blob_name,
@@ -491,21 +523,29 @@ def main():
     build = commands.add_parser("collect", help="Pull official public sources into a local snapshot")
     build.add_argument("--output", type=Path, required=True)
     build.add_argument("--countries", nargs="+", default=DEFAULT_COUNTRIES, metavar="ISO3",
-                       help="Country codes or 'all'. Default: BRA ETH IND VNM ZAF.")
+                       help=f"Country codes or 'all'. Default: {' '.join(DEFAULT_COUNTRIES)}.")
     build.add_argument("--reports-per-country", type=int, default=3, metavar="N",
                        help="Up to N PDFs of each World Bank report type and N ADB PDFs per country")
     build.add_argument("--reports", type=Path, help="JSON list of additional official report links")
+    build.add_argument("--world-bank-only", action="store_true", help="Collect World Bank sources without ADB or IMF dependencies")
     build.add_argument("--imf-members", type=Path, help="JSON mapping of ISO3 codes to verified IMF member IDs")
     build.add_argument("--mpo-snapshot", type=Path, default=ROOT / "app/frontend/public/vega/risk.json")
+    verify = commands.add_parser("verify", help="Check local snapshot integrity and page references without Azure")
     upload = commands.add_parser("publish", help="Archive the snapshot, embed evidence and activate it in Azure")
-    upload.add_argument("--snapshot", type=Path, required=True)
+    for command in (verify, upload):
+        command.add_argument("--snapshot", type=Path, required=True)
+        command.add_argument("--allow-report-gaps", action="store_true", help="Accept disclosed PDF download or text gaps")
     upload.add_argument("--create-containers", action="store_true", help="Create only the dedicated VEGA containers")
-    upload.add_argument("--allow-report-gaps", action="store_true", help="Accept disclosed PDF download or text gaps")
+    upload.add_argument("--no-activate", action="store_true", help="Stage and verify the Azure release without activating it")
     args = parser.parse_args()
     try:
         if args.command == "collect":
             args.countries = ["all" if code.lower() == "all" else code.upper() for code in args.countries]
             collect(args)
+        elif args.command == "verify":
+            _, manifest, records, search_rows = read_snapshot(args.snapshot, args.allow_report_gaps)
+            print(f"Verified {', '.join(manifest['countries'])}: {len(records)} records, "
+                  f"{len(search_rows)} search entries, {len(manifest['report_issues'])} report issues.")
         else:
             publish(args)
     except httpx.HTTPStatusError as error:

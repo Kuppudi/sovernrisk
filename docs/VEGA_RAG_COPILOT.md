@@ -2,7 +2,19 @@
 
 Run these steps from the SovereignRisk repo root on the machine with Azure
 access. The importer is [ingest_project_rag.py](../app/vega/ingest_project_rag.py).
-It runs as an operator job. The App Service chat reads the active snapshot.
+It runs as an operator job. App Service integration with the active snapshot is
+described in section 4.
+
+### Prompt for Copilot on Windows
+
+> Follow sections 1–3 of `docs/VEGA_RAG_COPILOT.md` on the latest `main` of
+> `Kuppudi/sovernrisk`. Collect Brazil, Ethiopia, Honduras, India, Viet Nam and
+> South Africa into a new directory. Run `verify` and inspect the coverage and
+> report issues in `manifest.json`. Use the existing approved Azure resources
+> and stage the release with `publish --no-activate`. Report the release ID,
+> record and vector counts, any PDF gaps, and the result of the vector check.
+> Activate the same release when activation is requested. Keep all values from
+> the local `.env` out of chat and logs.
 
 ## 1. Find the existing Azure resources
 
@@ -36,7 +48,7 @@ backend needs the same values for the chat integration.
 | `COSMOS_VEGA_RECORDS_CONTAINER` | Structured records. Default `vega_project_records` |
 | `COSMOS_VEGA_SEARCH_CONTAINER` | Vector search. Default `vega_project_search` |
 | `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY` | Existing Azure OpenAI resource and rotated key |
-| `AZURE_OPENAI_DEPLOYMENT` | Existing GPT‑4.1 mini deployment for questions and summaries |
+| `AZURE_OPENAI_DEPLOYMENT` | Chat deployment for section 4 |
 | `AZURE_OPENAI_EMBEDDING_DEPLOYMENT` | Existing embedding deployment. Use the deployed name for `text-embedding-3-small` if available |
 | `VEGA_EMBEDDING_DIMENSIONS` | Vector length for the chosen embedding deployment. Default `1536` |
 
@@ -59,15 +71,25 @@ Cosmos and the Azure OpenAI v1 endpoint for model calls.
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python -m pip install -r app/requirements.txt
-.\.venv\Scripts\python app/vega/ingest_project_rag.py collect --countries IND BRA ETH ZAF VNM --output app/vega/data/project-rag-five
+$snapshot = "app/vega/data/project-rag-six-$(Get-Date -Format yyyyMMdd-HHmmss)"
+.\.venv\Scripts\python app/vega/ingest_project_rag.py collect --world-bank-only --reports app/vega/project_rag_focus_reports.json --output $snapshot
+.\.venv\Scripts\python app/vega/ingest_project_rag.py verify --snapshot $snapshot
+Get-Content "$snapshot/manifest.json" -Raw | ConvertFrom-Json | Select-Object countries, coverage, record_counts, chunk_counts, report_issues | ConvertTo-Json -Depth 8
 ```
 
-India, Brazil, Ethiopia, South Africa, and Vietnam are the default without
-`--countries`. Use `--countries all` to expand the collection to the full
-World Bank country catalog.
+Brazil, Ethiopia, Honduras, India, Viet Nam, and South Africa are the default
+without `--countries`. Use `--countries all` to expand the collection to the
+full World Bank country catalog. The checked-in report list adds project-specific
+reports alongside the automatic selection and includes the Amaravati appraisal
+as a source for cofinancing. If you collect a different country set, omit that
+file or pass a report list for the selected countries.
+Omit `--world-bank-only` to include the available ADB and IMF feeds. Publishing
+a new active release replaces the active view, so use the broader collection if
+chat still needs the existing ADB projects and IMF programs.
 Each output directory is a collected snapshot. Use a new directory to refresh
 the public data. Inspect `manifest.json` for counts, source URLs, hashes,
-country coverage, and report gaps.
+country coverage, and report gaps. `verify` also checks the JSONL counts, project
+joins, PDF references, and page citation URLs. It runs without Azure credentials.
 
 | Source | What the importer pulls |
 | --- | --- |
@@ -92,20 +114,32 @@ adapter that preserves the original PDF page numbers before reindexing.
 
 ## 3. Publish and activate
 
+Stage the snapshot using the same `$snapshot` path from section 2.
+
 ```powershell
-.\.venv\Scripts\python app/vega/ingest_project_rag.py publish --snapshot app/vega/data/project-rag-five --create-containers
+.\.venv\Scripts\python app/vega/ingest_project_rag.py publish --snapshot $snapshot --no-activate
 ```
 
-Review the five-country manifest and record counts before publishing. The
-importer checks both model deployments, archives raw
-responses, the MPO export, PDFs and JSONL in Blob, and writes structured rows and
-embedded evidence to Cosmos. Successful runs report exact row counts and a
-working vector query before switching the active release. Retry the same
-snapshot after an interruption to reuse existing files and vectors. Run one
-publication at a time for any destination. Old releases remain available for
-rollback. Review the local manifest if PDF downloads or extraction failed.
-`--allow-report-gaps` explicitly accepts the recorded gaps and can also
-publish a structured-only initial corpus.
+If the dedicated VEGA containers are missing and container creation is
+authorized, add `--create-containers` to the staging command. The importer
+checks the embedding deployment, archives raw responses, the MPO export, PDFs
+and JSONL in Blob, and stores structured rows and page-level text embeddings in
+Cosmos. It checks exact release counts and runs a vector query for each country
+with searchable evidence.
+The staging command leaves the active release pointer unchanged.
+
+When ready to make the verified release active, rerun the command for the same
+snapshot without `--no-activate`.
+
+```powershell
+.\.venv\Scripts\python app/vega/ingest_project_rag.py publish --snapshot $snapshot
+```
+
+After an interruption, retry the same snapshot to reuse existing files and
+vectors. Run one publication at a time per destination. Old releases remain
+available for rollback. If a PDF failed to download or extract, review the
+manifest and retry collection where needed. For a release with accepted gaps,
+pass `--allow-report-gaps` to both `verify` and `publish`.
 
 ## 4. Connect the existing VEGA chat
 
@@ -141,9 +175,14 @@ corpus and the active pointer. The app integration reads it as follows.
    from query results and report missing source coverage explicitly.
 
 Check project lists for India, Brazil, and Ethiopia with the World Bank as
-funder. In Vietnam, ask for ADB projects. In South Africa, ask for IMF programs
-and what the 2020 emergency financing was meant to support. Compare the returned
-IDs with the snapshot and open the cited PDF page.
+funder. In Viet Nam, ask for ADB projects. In South Africa, ask about the Eskom
+transition project or the IMF emergency financing. For Honduras, look up
+P169901 and compare reported water access with the project target. Compare the
+returned IDs with the snapshot and open the cited PDF page. Explain project
+importance using the stated objective, beneficiaries, results and risks. Country
+GDP and fiscal indicators provide context. When a funder or amount appears only
+in a source PDF, cite that document. Cross-provider project IDs need a verified
+match before combining amounts.
 
 ## 5. Fine-tune only if evaluations show a behavior gap
 
