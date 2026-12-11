@@ -17,6 +17,9 @@ export function Simulator() {
   const bundle = assessment.data
   const countryCode = (params.get('country') || 'BRA').toUpperCase()
   const country = bundle?.countries.find(item => item.iso3 === countryCode)
+  const peerGroup = country?.peer_group == null ? undefined : bundle?.group_names?.[country.peer_group]
+  const alternateGroup = country?.alternate_peer_group == null
+    ? undefined : bundle?.group_names?.[country.alternate_peer_group]
   const countryName = country?.country ?? shapes.data?.features.find(item => item.properties.iso3 === countryCode)?.properties.name ?? countryCode
 
   return <div className="vega-page">
@@ -42,7 +45,8 @@ export function Simulator() {
               setParams(next)
             }} /> : <p role="status">Loading the map…</p>}
       </section>
-      <CountryDebtPanel country={country} name={countryName} year={bundle.outlook_year - 1} assessed={bundle.assessed} />
+      <CountryDebtPanel country={country} name={countryName} peerGroup={peerGroup} alternateGroup={alternateGroup}
+        year={bundle.outlook_year - 1} assessed={bundle.assessed} />
     </div>}
     {bundle && <CountryResearchChat key={countryCode} iso3={countryCode} country={countryName} available={Boolean(country)} />}
   </div>

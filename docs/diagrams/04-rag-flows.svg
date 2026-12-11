@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1530" viewBox="0 0 1680 1530" role="img" aria-labelledby="title desc">
+<title id="title">SovereignRisk AI | retrieval and grounded answers</title>
+<desc id="desc">Three implemented retrieval paths use different stores and ranking logic. Vector retrieval is a future extension.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="35" font-family="Arial, DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">SovereignRisk AI | retrieval and grounded answers</text>
+<text x="40" y="88" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">Three implemented retrieval paths use different stores and ranking logic. Vector retrieval is a future extension.</text>
+<text x="40" y="124" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">SOURCE REVIEW: DECEMBER 11, 2026   |   Blue/green/purple: code paths   |   Amber: planned or needs verification</text>
+<text x="40" y="185" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">A  /  CURRENT VEGA COUNTRY RESEARCH CHAT</text>
+<rect x="40" y="230" width="480" height="185" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="247" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Question + selected country</text>
+<text x="60" y="284" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">POST /api/vega/countries/{iso3}/chat</text>
+<text x="60" y="313" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Same risk.json figures as the map</text>
+<text x="60" y="342" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Bundled vega_evidence.json excerpts</text>
+<text x="60" y="371" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Optional local scenario evidence index</text>
+<rect x="600" y="230" width="480" height="185" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="620" y="247" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">Country + keyword retrieval</text>
+<text x="620" y="284" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Filter ISO3 and availability by today</text>
+<text x="620" y="313" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Rank question and previous-query terms</text>
+<text x="620" y="342" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Up to three matching report passages</text>
+<text x="620" y="371" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Add the published MPO figures as R1</text>
+<rect x="1160" y="230" width="480" height="185" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="1180" y="247" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">Cited answer</text>
+<text x="1180" y="284" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Optional Azure OpenAI generation</text>
+<text x="1180" y="313" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Otherwise a source-backed summary</text>
+<text x="1180" y="342" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Report URL + PDF page where available</text>
+<text x="1180" y="371" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Missing country evidence is disclosed</text>
+<text x="40" y="465" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">B  /  CURRENT INVOICE KNOWLEDGE AND GENERATION</text>
+<rect x="40" y="510" width="480" height="185" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="60" y="527" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Uploaded invoice -&gt; human review</text>
+<text x="60" y="564" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Document Intelligence OCR/layout</text>
+<text x="60" y="593" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">TXT/CSV decoded locally</text>
+<text x="60" y="622" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Blob originals; Cosmos text + regions</text>
+<text x="60" y="651" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Only reviewed records enter retrieval</text>
+<rect x="600" y="510" width="480" height="185" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="620" y="527" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Workspace-scoped retrieval</text>
+<text x="620" y="564" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Cosmos /tenant_id partition</text>
+<text x="620" y="593" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Optional sourceIds collection filter</text>
+<text x="620" y="622" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Keyword rank + invoice-number boost</text>
+<text x="620" y="651" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Top four; reviewed pinned source first</text>
+<rect x="1160" y="510" width="480" height="185" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="1180" y="527" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Grounded Azure OpenAI JSON</text>
+<text x="1180" y="564" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Reviewed text + field/page evidence</text>
+<text x="1180" y="593" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Validate returned S1/S2 source refs</text>
+<text x="1180" y="622" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Knowledge: answer and evidence links</text>
+<text x="1180" y="651" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Generation: provisional structured draft</text>
+<text x="40" y="745" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">C  /  LEGACY COUNTRY DEBT-REPORT PIPELINE</text>
+<rect x="40" y="790" width="480" height="185" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="807" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Official World Bank reports</text>
+<text x="60" y="844" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Discover + download official PDFs</text>
+<text x="60" y="873" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Native page text -&gt; overlapping chunks</text>
+<text x="60" y="902" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Local PDF files + SQL report tables</text>
+<text x="60" y="931" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">No integrated scanned-report OCR</text>
+<rect x="600" y="790" width="480" height="185" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="620" y="807" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">Country-scoped BM25</text>
+<text x="620" y="844" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Processed reports; optional report IDs</text>
+<text x="620" y="873" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Read chunks through SQLAlchemy</text>
+<text x="620" y="902" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Return up to six page passages</text>
+<text x="620" y="931" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Separate from VEGA keyword rank</text>
+<rect x="1160" y="790" width="480" height="185" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="1180" y="807" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">Optional OpenAI report answer</text>
+<text x="1180" y="844" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Question + passages + economic context</text>
+<text x="1180" y="873" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Keep research-model availability explicit</text>
+<text x="1180" y="902" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Clickable report/page citations</text>
+<text x="1180" y="931" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">SQL and local report storage still needed</text>
+<polyline points="520,322 600,322" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="600.00,322.00 590.24,327.08 590.24,316.92" fill="#7890a6"/>
+<polyline points="1080,322 1160,322" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1160.00,322.00 1150.24,327.08 1150.24,316.92" fill="#7890a6"/>
+<polyline points="520,602 600,602" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="600.00,602.00 590.24,607.08 590.24,596.92" fill="#7890a6"/>
+<polyline points="1080,602 1160,602" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1160.00,602.00 1150.24,607.08 1150.24,596.92" fill="#7890a6"/>
+<polyline points="520,882 600,882" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="600.00,882.00 590.24,887.08 590.24,876.92" fill="#7890a6"/>
+<polyline points="1080,882 1160,882" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1160.00,882.00 1150.24,887.08 1150.24,876.92" fill="#7890a6"/>
+<text x="40" y="1025" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">PLANNED  /  COSMOS VECTOR RETRIEVAL AND VEGA DSA EVIDENCE</text>
+<rect x="40" y="1070" width="480" height="185" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="60" y="1087" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">Evidence ingestion</text>
+<text x="60" y="1124" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Full DSA / MPO PDFs in private Blob</text>
+<text x="60" y="1153" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Extract native text; OCR if needed</text>
+<text x="60" y="1182" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Retain edition date and debt definition</text>
+<text x="60" y="1211" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">The DSA link register is not an index</text>
+<rect x="600" y="1070" width="480" height="185" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="620" y="1087" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">Embeddings + Cosmos vectors</text>
+<text x="620" y="1124" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Configure an embedding deployment</text>
+<text x="620" y="1153" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Verify vector policies and dimensions</text>
+<text x="620" y="1182" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Store chunks + metadata + vectors</text>
+<text x="620" y="1211" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Apply country, date and access filters</text>
+<rect x="1160" y="1070" width="480" height="185" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="1180" y="1087" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">Edition-aware explanations</text>
+<text x="1180" y="1124" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Evidence known by the forecast edition</text>
+<text x="1180" y="1153" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Show later information separately</text>
+<text x="1180" y="1182" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Pass exact model + reference + baselines</text>
+<text x="1180" y="1211" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Return dated source/page citations</text>
+<polyline points="520,1162 600,1162" fill="none" stroke="#9c6819" stroke-width="2" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<polygon points="600.00,1162.00 590.24,1167.08 590.24,1156.92" fill="#9c6819"/>
+<polyline points="1080,1162 1160,1162" fill="none" stroke="#9c6819" stroke-width="2" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<polygon points="1160.00,1162.00 1150.24,1167.08 1150.24,1156.92" fill="#9c6819"/>
+<rect x="40" y="1320" width="1600" height="100" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="60" y="1337" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">No active embedding or vector index in these code paths</text>
+<text x="60" y="1374" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Azure AI Search, a vector database and a new language-model training job are not prerequisites for the implemented keyword/BM25 retrieval.</text>
+<text x="40" y="1460" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">VEGA currently filters report availability by today&#x27;s date; publication-edition filtering remains a gap for forecasting research.</text>
+</svg>

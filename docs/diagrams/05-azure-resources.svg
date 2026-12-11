@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1570" viewBox="0 0 1680 1570" role="img" aria-labelledby="title desc">
+<title id="title">SovereignRisk AI | Azure resource map</title>
+<desc id="desc">Resource names come from the repository inventory. This is a code and documentation map, not a live Azure inventory.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="35" font-family="Arial, DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">SovereignRisk AI | Azure resource map</text>
+<text x="40" y="88" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">Resource names come from the repository inventory. This is a code and documentation map, not a live Azure inventory.</text>
+<text x="40" y="124" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">SOURCE REVIEW: DECEMBER 11, 2026   |   Blue/green/purple: code paths   |   Amber: planned or needs verification</text>
+<text x="40" y="185" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">DOCUMENTED RESOURCE GROUP  /  wbg-poc-rg</text>
+<rect x="40" y="230" width="770" height="165" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="247" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Application host</text>
+<text x="60" y="284" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">App Service: sovernriskAI  |  Plan: ASP-wbgpocrg-afce</text>
+<text x="60" y="314" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">One React + FastAPI release for VEGA and Invoice Assistant</text>
+<text x="60" y="344" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Microsoft Entra ID through App Service Authentication</text>
+<rect x="850" y="230" width="790" height="165" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="870" y="247" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">Service settings and private access</text>
+<text x="870" y="284" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Keys / connection strings remain in server-side configuration</text>
+<text x="870" y="314" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Existing private endpoint + VNet + DNS path must be reachable</text>
+<text x="870" y="344" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Documented networks: wbgpoc-vnet and vnet-cfouxtit</text>
+<polyline points="425,395 425,440" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="280,440 1400,440" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="280,440 280,485" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="280.00,485.00 274.92,475.24 285.08,475.24" fill="#7890a6"/>
+<polyline points="840,440 840,485" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="840.00,485.00 834.92,475.24 845.08,475.24" fill="#7890a6"/>
+<polyline points="1400,440 1400,485" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1400.00,485.00 1394.92,475.24 1405.08,475.24" fill="#7890a6"/>
+<rect x="40" y="485" width="480" height="195" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="502" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Blob  /  sovernriskaiv1</text>
+<text x="60" y="539" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Documented app/model file account</text>
+<text x="60" y="568" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Invoice adapter: connection string</text>
+<text x="60" y="597" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">BLOB_INVOICES_CONTAINER is configurable</text>
+<text x="60" y="626" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Originals under workspace/hash paths</text>
+<rect x="600" y="485" width="480" height="195" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="620" y="502" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">Cosmos DB  /  wbgpoc-cosmosdb</text>
+<text x="620" y="539" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">NoSQL application data account</text>
+<text x="620" y="568" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Invoice metadata/text/regions: implemented</text>
+<text x="620" y="597" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Existing container uses /tenant_id</text>
+<text x="620" y="626" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">VEGA report vectors: planned</text>
+<rect x="1160" y="485" width="480" height="195" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="1180" y="502" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Document Intelligence + OpenAI</text>
+<text x="1180" y="539" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Endpoint resource names: not established</text>
+<text x="1180" y="568" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">OCR/layout and chat adapters exist</text>
+<text x="1180" y="597" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">OpenAI chat settings shared by both apps</text>
+<text x="1180" y="626" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Embedding deployment is not consumed</text>
+<text x="40" y="725" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">OFFLINE DATA, TRAINING AND SUPPORTING RESOURCES</text>
+<rect x="40" y="770" width="480" height="185" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="60" y="787" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">ADLS Gen2  /  sovernriskai</text>
+<text x="60" y="824" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Documented source-data lake</text>
+<text x="60" y="853" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Raw/versioned datasets and manifests</text>
+<text x="60" y="882" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Current MPO notebooks use local CSVs</text>
+<text x="60" y="911" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Storage/datastore bindings need checking</text>
+<rect x="600" y="770" width="480" height="185" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="620" y="787" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">Azure ML  /  sovernriskAI-diviml</text>
+<text x="620" y="824" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Documented primary ML workspace</text>
+<text x="620" y="853" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Other listed workspace: wbgpoc-azml</text>
+<text x="620" y="882" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Offline legacy training job config exists</text>
+<text x="620" y="911" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Current jobs/compute are unverified</text>
+<rect x="1160" y="770" width="480" height="185" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="1180" y="787" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">Operations + deployment</text>
+<text x="1180" y="824" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">App Insights: sovernriskAI</text>
+<text x="1180" y="853" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Key Vault: wbgpocrgsovdiv6922738757</text>
+<text x="1180" y="882" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">GitHub OIDC: sovernrisk-gh-oidc</text>
+<text x="1180" y="911" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Connections/settings need live verification</text>
+<rect x="40" y="1000" width="770" height="185" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="1017" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Legacy database boundary</text>
+<text x="60" y="1054" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">PostgreSQL resource: sovernriskai-server</text>
+<text x="60" y="1084" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Legacy stored-data/report routes and /health still use SQLAlchemy</text>
+<text x="60" y="1114" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">The selected target is Blob + Cosmos; full migration is unfinished</text>
+<text x="60" y="1144" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">VEGA snapshot and invoice storage do not query PostgreSQL</text>
+<rect x="850" y="1000" width="790" height="185" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="870" y="1017" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">Listed resources with no proven runtime link</text>
+<text x="870" y="1054" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Data Factory: wbgpoc-df  |  no current runtime integration confirmed</text>
+<text x="870" y="1083" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Foundry: wbgpoc-foundry  |  ownership/use not established for this app</text>
+<text x="870" y="1112" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Do not infer a chat/OCR endpoint or running workflow from these names</text>
+<text x="870" y="1141" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Queue/worker and vector policies remain proposed additions</text>
+<rect x="40" y="1230" width="1600" height="155" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="60" y="1247" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">Runtime settings select the actual invoice resources</text>
+<text x="60" y="1284" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Blob: AZURE_STORAGE_CONNECTION_STRING + BLOB_INVOICES_CONTAINER  |  Cosmos: COSMOS_ENDPOINT / KEY / DATABASE / INVOICES_CONTAINER</text>
+<text x="60" y="1312" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Workspace: INVOICE_WORKSPACE_ID  |  OCR: AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT / API_KEY  |  Chat: AZURE_OPENAI_ENDPOINT / API_KEY / DEPLOYMENT</text>
+<text x="60" y="1340" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Account names above are documented candidates. Resolve settings, resource ownership, private DNS and container schema before cloud use.</text>
+<rect x="40" y="1430" width="1600" height="100" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="60" y="1447" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">Read the status labels as implementation evidence</text>
+<text x="60" y="1484" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Adapters existing in code do not establish a deployed release, reachable private endpoint, configured model deployment or running Azure ML job.</text>
+</svg>

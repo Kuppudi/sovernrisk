@@ -1301,6 +1301,10 @@ td a {
 .vega-score p { color: #536b7d; }
 .vega-score strong { color: #1b4769; font-size: 38px; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .vega-score .vega-unavailable { font-size: 19px; }
+.vega-peer { margin-top: 8px; }
+.vega-peer strong { margin-right: 4px; color: #1b4769; }
+.vega-peer-alternate { margin-top: 3px; }
+.vega-peer-alternate strong { color: #8a461c; }
 .vega-method { margin-top: 8px; font-size: 12px; }
 .vega-method summary { cursor: pointer; color: #1b4769; }
 .vega-method p { margin-top: 4px; }

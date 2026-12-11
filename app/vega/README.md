@@ -28,11 +28,11 @@ The source URL, retrieval time, last-modified header and ETag are retained.
 This workflow uses two notebooks with inline Python and scikit-learn as its only ML library.
 
 1. Run Blocks 1 and 7 in `notebooks/wbg_data_gathering.ipynb` with the prepared data in Git. Block 7 makes one table for country risk from a single World Bank release. Run the intervening preparation blocks when rebuilding the source panel. Block 6 is a standalone country evidence example.
-2. Run `notebooks/wbg_risk_assessment.ipynb` from top to bottom. It learns four peer groups from older country-years, compares experimental forecast errors on later years, and exports `app/frontend/public/vega/risk.json`. The export includes an equal-weight score based on where each country ranks on four debt-pressure measures.
+2. Run `notebooks/wbg_risk_assessment.ipynb` from top to bottom. It learns three peer groups from older country-years, compares experimental forecast errors on later years, and exports `app/frontend/public/vega/risk.json`. The export includes the group names and an equal-weight score based on where each country ranks on four debt-pressure measures.
 
 From the repository root, run `npm --prefix app run serve` and open `http://127.0.0.1:8000/simulator?country=BRA`. The dashboard reads the exported snapshot.
 
-Choose a country on the map to see its relative risk score and debt chart. The chart spans two prior years, the current-year World Bank estimate, and its next-year projection. The notebooks retain the peer groups and the experimental forecast. That forecast comparison uses revised historical figures from one release. A publication-date matched accuracy comparison with the World Bank remains open.
+Choose a country on the map to see its relative risk score, peer group, and debt chart. The chart spans two prior years, the current-year World Bank estimate, and its next-year projection. The experimental forecast comparison uses revised historical figures from one release. A publication-date matched accuracy comparison with the World Bank remains open.
 
 ## Earlier forecast experiments
 

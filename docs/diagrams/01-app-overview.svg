@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1190" viewBox="0 0 1680 1190" role="img" aria-labelledby="title desc">
+<title id="title">SovereignRisk AI | application overview</title>
+<desc id="desc">VEGA and Invoice Assistant share one React build, one FastAPI process and one deployment ZIP.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="35" font-family="Arial, DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">SovereignRisk AI | application overview</text>
+<text x="40" y="88" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">VEGA and Invoice Assistant share one React build, one FastAPI process and one deployment ZIP.</text>
+<text x="40" y="124" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">SOURCE REVIEW: DECEMBER 11, 2026   |   Blue/green/purple: code paths   |   Amber: planned or needs verification</text>
+<rect x="40" y="185" width="770" height="145" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="202" font-family="Arial, DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">VEGA  /  / and /simulator</text>
+<text x="60" y="239" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Country map, relative debt pressure and learned peer groups</text>
+<text x="60" y="270" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Government debt history, World Bank outlook and research chat</text>
+<rect x="850" y="185" width="790" height="145" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="870" y="202" font-family="Arial, DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Invoice Assistant  /  /invoices</text>
+<text x="870" y="239" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Knowledge: upload, inspect evidence, review and ask</text>
+<text x="870" y="270" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Generation: draft, edit, approve for this session and print</text>
+<polyline points="425,330 425,395" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="425.00,395.00 419.92,385.24 430.08,385.24" fill="#7890a6"/>
+<polyline points="1245,330 1245,395" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1245.00,395.00 1239.92,385.24 1250.08,385.24" fill="#7890a6"/>
+<rect x="40" y="395" width="1600" height="125" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="412" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">One Linux Python App Service  /  sovernriskAI</text>
+<text x="60" y="449" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">React static files + FastAPI routes on the same origin  |  bash startup.sh  |  Port 8000 locally</text>
+<text x="60" y="479" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Hosted invoice data: App Service authentication + principal header; permitted users share one configured workspace</text>
+<polyline points="840,520 840,555" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="280,555 1400,555" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="280,555 280,600" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="280.00,600.00 274.92,590.24 285.08,590.24" fill="#7890a6"/>
+<polyline points="840,555 840,600" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="840.00,600.00 834.92,590.24 845.08,590.24" fill="#7890a6"/>
+<polyline points="1400,555 1400,600" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1400.00,600.00 1394.92,590.24 1405.08,590.24" fill="#7890a6"/>
+<rect x="40" y="600" width="480" height="165" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="617" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">VEGA snapshot</text>
+<text x="60" y="654" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">/vega/risk.json -&gt; map and debt chart</text>
+<text x="60" y="683" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Notebook export; no SQL query needed</text>
+<text x="60" y="712" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">149 economies; 142 scored in this export</text>
+<rect x="600" y="600" width="480" height="165" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="620" y="617" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">Country Research Chat</text>
+<text x="620" y="654" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">POST /api/vega/countries/{iso3}/chat</text>
+<text x="620" y="683" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Snapshot + bundled/local report excerpts</text>
+<text x="620" y="712" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Optional Azure OpenAI cited answers</text>
+<rect x="1160" y="600" width="480" height="165" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="1180" y="617" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Invoice API</text>
+<text x="1180" y="654" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">/api/invoices/* -&gt; Azure adapters</text>
+<text x="1180" y="683" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Blob originals + Cosmos evidence records</text>
+<text x="1180" y="712" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Document Intelligence + OpenAI chat</text>
+<text x="40" y="810" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">RELEASE AND OPTIONAL LEGACY PATHS</text>
+<rect x="40" y="855" width="770" height="155" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="872" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Build once, deploy explicitly</text>
+<text x="60" y="909" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">React build + FastAPI + reviewed VEGA export -&gt; app-service.zip</text>
+<text x="60" y="939" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">GitHub Actions: push builds; manual workflow deploys</text>
+<text x="60" y="969" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Notebooks and training run separately from App Service startup</text>
+<rect x="850" y="855" width="790" height="155" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="870" y="872" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Legacy APIs remain in the server</text>
+<text x="870" y="909" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">WDI live reads use a five-minute memory cache</text>
+<text x="870" y="939" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Stored observations, reports and /health still use SQLAlchemy</text>
+<text x="870" y="969" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Scenario endpoints require separate trusted local model artifacts</text>
+<rect x="40" y="1050" width="1600" height="100" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="60" y="1067" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">Verification boundary</text>
+<text x="60" y="1104" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">These diagrams describe repository code. Hosted deployment, sign-in, Azure connectivity and live OCR/chat need separate verification.</text>
+</svg>

@@ -7,6 +7,7 @@
 - The research chat uses the published figures and available report excerpts. Azure OpenAI can generate cited answers when configured. Cosmos DB vector retrieval for VEGA is planned.
 - The [Invoice Assistant](invoice-assistant/architecture.md) shares the FastAPI server and React build. Its Azure configuration is covered in the [deployment guide](DEPLOYMENT.md).
 - The previous default-risk and policy-shock models remain available as local research tools. The [model card](MODEL_CARD.md) describes their limitations.
+- The [RFP Response Assistant](use-cases/rfp-response-assistant.md) is a proposed workflow for PDF analysis, cited questions and answers, and proposal drafting. The use-case document records scope and acceptance criteria.
 
 ## Architecture decision history
 
@@ -47,6 +48,20 @@ Use `npm run setup`, `npm run prepare`, `npm run train`, then `npm start`;
 with path-manifest backups and explicit migration-conflict errors. Model semantics,
 reviewed deployment predictions and manual Azure release boundaries are unchanged.
 See `docs/REPOSITORY_LAYOUT.md` for the movement inventory and commands.
+
+### 2026-12-01 · Select the three-agent RFP Response Assistant
+
+The user chose the RFP assistant after discussing World Bank and Cognizant-style
+workflows. Define one workspace with PDF analysis, evidence-backed RAG discussion,
+and response writing. The proposed MVP produces an editable proposal, a
+requirements-response matrix, and clarification questions from one RFP and a
+selected reference library. See `use-cases/rfp-response-assistant.md`.
+
+Keep requirements separate from evidence of supplier capabilities, preserve
+page-level references, and label missing information. Use distinct agent roles
+with shared structured evidence; separate model training is unnecessary. This
+records product direction, not completed implementation, cloud activation, or
+authorization to submit proposals. Preserve the existing sovereign-risk app.
 
 ### 2026-12-01 · Key-based Azure access over private endpoints
 

@@ -1,0 +1,45 @@
+Tool: built-in image_gen
+
+INITIAL GENERATION PROMPT
+
+Use case: infographic-diagram.
+Create a polished, highly legible architecture map IMAGE for the user's SovereignRisk AI project, explaining where each existing or planned resource belongs. Landscape canvas about 2400x1800, white/light gray background, professional restrained blue/teal and purple palette, flat vector-like icons, large crisp typography, generous whitespace. This is a technical data-flow infographic, not a geographic map. No decorative fake dashboards or tiny text. Carefully routed directional arrows, never through boxes. All labels spelled accurately.
+
+Title: "SovereignRisk AI — Resource & Data Flow"
+Subtitle: "Current implementation and proposed cloud architecture"
+Small legend: "Solid arrows: current code path" and "Dashed arrows: planned integration"
+Do NOT imply that cloud migration or latest release has been verified live.
+
+UPPER PANEL (roughly 40% height): blue heading "1  CURRENT PATH — train locally, deploy manually".
+Use two clear horizontal rows converging into one hosting block and one dashboard block on right.
+Row one: source card "World Bank WDI API" with subtext "Live economic indicators" --> hosting card "Azure App Service" resource name "sovernriskAI", subtext "FastAPI + React • 5-minute data cache" --> right card "Country dashboard", subtext "Map • fundamentals • history • research risk".
+Row two: source card "WDI snapshot + BoC–BoE labels" --> "Windows laptop", subtext "Train • evaluate • export JSON" --> "GitHub / CI", subtext "Reviewed prediction JSON • manual release" --> SAME Azure App Service block. Label the incoming release arrow "Packaged predictions".
+A neat small note below row two: "Model binaries stay local. The app serves exported research results."
+Small gray strip at bottom of upper panel: "Existing backend dependencies: SQL/PostgreSQL for stored data, report metadata/chunks and health; PDFs on disk. Storage migration remains unfinished."
+
+LOWER PANEL (roughly 55% height): purple heading "2  TARGET CLOUD MAP — planned / optional integrations".
+Lay out left-to-right as Sources -> Storage -> Compute / Retrieval -> App / User, allowing two rows and three clean branches. All arrows in this lower panel dashed. All cloud service boxes marked "PLANNED INTEGRATION" rather than claiming resource does not exist.
+Top data/ML branch:
+left "Official data sources", subtext "World Bank • IMF • ADB";
+arrow to "Data lake: sovernriskai", subtext "Proposed role: raw downloads + curated snapshots";
+arrow to "Azure Machine Learning", subtext "Optional cloud training + evaluation";
+arrow to central-lower "Blob: sovernriskaiv1", subtext "Datasets • models • prediction JSON • PDFs";
+arrow from Blob to right "App Service", subtext "Load results / models • serve API".
+A small input "Default labels" points to Azure Machine Learning.
+Bottom report branch:
+left "Official country report PDFs" --> same Blob storage box (PDF archive);
+Blob --> "Extract PDF pages", subtext "OCR only for scans (optional)";
+Extract --> "Cosmos DB", subtext "Metadata • predictions • report chunks";
+Cosmos --> "App Service retrieval", subtext "Country-scoped passages + dated context";
+retrieval --> "Azure OpenAI", subtext "Generate answers using retrieved evidence";
+Azure OpenAI --> rightmost "Future AI card", subtext "Explanation + clickable page citations".
+Where space is constrained, make the target panel three horizontal rows or use a compact grouped storage column, but preserve the exact directional dependencies and all named resources. Clearly show App Service as the service coordinating retrieval and generation, and Future AI card as part of dashboard.
+Include an unobtrusive planned dashed connection from "App Service" to "Cosmos DB" labelled "Prediction metadata".
+Make Blob account and Data lake account visually distinct with their exact lowercase names. Do not swap sovernriskai and sovernriskaiv1. Azure ML and Azure OpenAI are later stages; mark both "OPTIONAL / LATER". OCR is optional only. No additional services or Azure AI Search.
+Footer: "Based on repository configuration and handoff docs • Cloud activation and deployed state not verified"
+Second footer line: "Research estimates require further validation before lending decisions."
+Make it easy for a learner to follow with numbered lane headings and readable arrows; accuracy and readability take precedence over decoration.
+
+FINAL CONNECTOR REPAIR PROMPT
+
+Edit this architecture diagram precisely. Preserve all existing words, boxes, styling, colors, positions, names, and arrows except ONE specific arrow in the lower panel: the dashed purple arrow leaving the bottom of the Blob: sovernriskaiv1 box currently points directly downward-left into Cosmos DB. Remove that entire Blob-to-Cosmos connector and replace it with a clearly routed dashed purple arrow from the Blob box to the TOP edge of the 'Extract PDF pages' box. Route it in the empty horizontal band just ABOVE the Extract PDF pages box, below the Official country report PDFs-to-Blob connector if needed. The arrowhead must enter Extract PDF pages. Keep the existing Extract PDF pages --> Cosmos DB arrow untouched, and keep the separate App Service --> Cosmos DB 'Prediction metadata' arrow untouched. Resulting report dependency must visibly read: Official country report PDFs --> Blob --> Extract PDF pages --> Cosmos DB --> App Service retrieval --> Azure OpenAI --> Future AI card. No other changes. This is a precise connector repair, not a redesign.

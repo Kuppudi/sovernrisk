@@ -1,9 +1,11 @@
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import type { RiskCountry } from '../types/vega'
 
-export function CountryDebtPanel({ country, name, year, assessed }: {
+export function CountryDebtPanel({ country, name, peerGroup, alternateGroup, year, assessed }: {
   country?: RiskCountry
   name: string
+  peerGroup?: string
+  alternateGroup?: string
   year: number
   assessed: number
 }) {
@@ -29,6 +31,9 @@ export function CountryDebtPanel({ country, name, year, assessed }: {
           : <p><strong>{Math.round(score)}</strong> <span>/ 100</span></p>}
       </div>
       <p className="vega-note">{scoreNote}</p>
+      {peerGroup && <p className="vega-note vega-peer"><strong>Peer group</strong> {peerGroup}</p>}
+      {peerGroup && alternateGroup &&
+        <p className="vega-note vega-peer-alternate"><strong>Also similar to</strong> {alternateGroup}</p>}
       {score !== null && <details className="vega-method">
         <summary>How the score works</summary>
         <p className="vega-note">Four measures count equally: debt, interest relative to revenue, the budget balance before interest, and real growth. The score compares these measures with the other economies in this release. It shows relative pressure.</p>

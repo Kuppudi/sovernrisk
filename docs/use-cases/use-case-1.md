@@ -89,9 +89,11 @@ separate evidence for the research chat, not numeric training inputs.
 
 The notebook uses K-means, an unsupervised method, to group country-years with
 similar values for four measures: debt/GDP, interest payments compared with
-revenue, the primary budget balance, and real GDP growth. It learns the groups
-from 851 earlier records. The groups describe similar patterns. They do not mean
-that countries in the same group have the same debt risk.
+revenue, the primary budget balance, and real GDP growth. It learns three groups
+from 851 earlier records. The country card shows the assigned group: lower debt
+and interest costs, higher debt and interest costs, or weaker budget balance and
+slower growth. In the 2025 profile, the groups contain 90, 37, and 15 economies
+respectively.
 
 The displayed score is calculated separately. It ranks countries on those four
 measures and gives each measure equal weight. Higher debt and interest, a weaker

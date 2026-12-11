@@ -1,5 +1,13 @@
 # Model card · production models unavailable
 
+## Selected RFP assistant scope · 2026-12-01
+
+The proposed RFP assistant uses PDF analysis, retrieval, and document generation;
+it is separate from the sovereign prediction models described below. Selection
+of this feature does not implement agents, train a new model, or establish model
+validation. See `use-cases/rfp-response-assistant.md` for the design and acceptance
+criteria.
+
 ## Runnable local simulator and second text model · 2026-12-01
 
 A separately prepared local gradient-boosting research run uses the existing real

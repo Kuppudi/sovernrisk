@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1360" viewBox="0 0 1680 1360" role="img" aria-labelledby="title desc">
+<title id="title">SovereignRisk AI | services and connections</title>
+<desc id="desc">Arrows show request or data flow. All Azure credentials and SDK calls remain on the backend.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="35" font-family="Arial, DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">SovereignRisk AI | services and connections</text>
+<text x="40" y="88" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">Arrows show request or data flow. All Azure credentials and SDK calls remain on the backend.</text>
+<text x="40" y="124" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">SOURCE REVIEW: DECEMBER 11, 2026   |   Blue/green/purple: code paths   |   Amber: planned or needs verification</text>
+<text x="40" y="180" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">FEATURE</text>
+<text x="450" y="180" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">BACKEND / RETRIEVAL</text>
+<text x="860" y="180" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">DATA / PROVIDER</text>
+<text x="1270" y="180" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">RESULT</text>
+<rect x="40" y="230" width="370" height="155" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="247" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">VEGA map + outlook</text>
+<text x="60" y="284" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">GET /vega/risk.json</text>
+<text x="60" y="312" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">React reads the saved export</text>
+<rect x="450" y="230" width="370" height="155" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="470" y="247" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Static frontend delivery</text>
+<text x="470" y="284" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Bundled JSON in frontend/dist</text>
+<text x="470" y="312" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">No request-time model training</text>
+<rect x="860" y="230" width="370" height="155" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="880" y="247" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">World Bank MPO export</text>
+<text x="880" y="284" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Prepared by local notebooks</text>
+<text x="880" y="312" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">History, estimate, projection</text>
+<rect x="1270" y="230" width="370" height="155" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="1290" y="247" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Country assessment</text>
+<text x="1290" y="284" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Relative score + peer group</text>
+<text x="1290" y="312" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Published debt outlook</text>
+<polyline points="410,307 450,307" fill="none" stroke="#2367ad" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="450.00,307.00 440.24,312.08 440.24,301.92" fill="#2367ad"/>
+<polyline points="820,307 860,307" fill="none" stroke="#2367ad" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="860.00,307.00 850.24,312.08 850.24,301.92" fill="#2367ad"/>
+<polyline points="1230,307 1270,307" fill="none" stroke="#2367ad" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1270.00,307.00 1260.24,312.08 1260.24,301.92" fill="#2367ad"/>
+<rect x="40" y="440" width="370" height="155" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="60" y="457" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">VEGA research chat</text>
+<text x="60" y="494" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Question + selected country</text>
+<text x="60" y="522" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Optional previous question</text>
+<rect x="450" y="440" width="370" height="155" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="470" y="457" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">Country-scoped keyword rank</text>
+<text x="470" y="494" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Snapshot + available excerpts</text>
+<text x="470" y="522" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Up to three matching passages</text>
+<rect x="860" y="440" width="370" height="155" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="880" y="457" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">Azure OpenAI  /  optional</text>
+<text x="880" y="494" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Configured chat deployment</text>
+<text x="880" y="522" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Cited generation if available</text>
+<rect x="1270" y="440" width="370" height="155" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="1290" y="457" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">Answer + source links</text>
+<text x="1290" y="494" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Generated or source summary</text>
+<text x="1290" y="522" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Missing evidence is explicit</text>
+<polyline points="410,517 450,517" fill="none" stroke="#137e76" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="450.00,517.00 440.24,522.08 440.24,511.92" fill="#137e76"/>
+<polyline points="820,517 860,517" fill="none" stroke="#137e76" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="860.00,517.00 850.24,522.08 850.24,511.92" fill="#137e76"/>
+<polyline points="1230,517 1270,517" fill="none" stroke="#137e76" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1270.00,517.00 1260.24,522.08 1260.24,511.92" fill="#137e76"/>
+<rect x="40" y="650" width="370" height="155" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="60" y="667" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Invoice upload + review</text>
+<text x="60" y="704" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">PDF, image, Office, TXT/CSV</text>
+<text x="60" y="732" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Review after extraction</text>
+<rect x="450" y="650" width="370" height="155" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="470" y="667" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Validate + extract + persist</text>
+<text x="470" y="704" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">PDF/image: prebuilt-invoice</text>
+<text x="470" y="732" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">DOCX/XLSX: prebuilt-layout</text>
+<rect x="860" y="650" width="370" height="155" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="880" y="667" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Azure DI + Blob + Cosmos</text>
+<text x="880" y="704" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">DI: OCR and layout analysis</text>
+<text x="880" y="732" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Originals + evidence records</text>
+<rect x="1270" y="650" width="370" height="155" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="1290" y="667" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Reviewed invoice source</text>
+<text x="1290" y="704" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Page preview + field regions</text>
+<text x="1290" y="732" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Source content via API</text>
+<polyline points="410,727 450,727" fill="none" stroke="#7453a2" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="450.00,727.00 440.24,732.08 440.24,721.92" fill="#7453a2"/>
+<polyline points="820,727 860,727" fill="none" stroke="#7453a2" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="860.00,727.00 850.24,732.08 850.24,721.92" fill="#7453a2"/>
+<polyline points="1230,727 1270,727" fill="none" stroke="#7453a2" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1270.00,727.00 1260.24,732.08 1260.24,721.92" fill="#7453a2"/>
+<rect x="40" y="860" width="370" height="155" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="60" y="877" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Invoice chats</text>
+<text x="60" y="914" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Knowledge and Generation</text>
+<text x="60" y="942" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Collection + pinned source</text>
+<rect x="450" y="860" width="370" height="155" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="470" y="877" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Reviewed keyword retrieval</text>
+<text x="470" y="914" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Invoice-number boost; top four</text>
+<text x="470" y="942" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Workspace partition is enforced</text>
+<rect x="860" y="860" width="370" height="155" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="880" y="877" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Cosmos + Azure OpenAI</text>
+<text x="880" y="914" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Read reviewed invoice records</text>
+<text x="880" y="942" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Grounded JSON chat response</text>
+<rect x="1270" y="860" width="370" height="155" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="1290" y="877" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Citations + editable draft</text>
+<text x="1290" y="914" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">UI validates draft fields</text>
+<text x="1290" y="942" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Session approval + print/PDF</text>
+<polyline points="410,937 450,937" fill="none" stroke="#7453a2" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="450.00,937.00 440.24,942.08 440.24,931.92" fill="#7453a2"/>
+<polyline points="820,937 860,937" fill="none" stroke="#7453a2" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="860.00,937.00 850.24,942.08 850.24,931.92" fill="#7453a2"/>
+<polyline points="1230,937 1270,937" fill="none" stroke="#7453a2" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1270.00,937.00 1260.24,942.08 1260.24,931.92" fill="#7453a2"/>
+<rect x="40" y="1070" width="770" height="145" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="1087" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Separate legacy services</text>
+<text x="60" y="1124" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">World Bank WDI API -&gt; in-memory cache -&gt; /api/live/world-bank/*</text>
+<text x="60" y="1154" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">SQL + local PDFs -&gt; BM25 -&gt; optional OpenAI report answers</text>
+<rect x="850" y="1070" width="790" height="145" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="870" y="1087" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">Planned extensions</text>
+<text x="870" y="1124" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Cosmos vector retrieval + embeddings; durable invoice jobs</text>
+<text x="870" y="1154" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Full SQL-to-Blob/Cosmos migration; saved invoice revisions/exports</text>
+<text x="40" y="1270" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Shared Azure OpenAI settings serve both features; resource names and deployment availability must be verified in the target environment.</text>
+</svg>

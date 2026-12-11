@@ -1,255 +1,190 @@
-"""Regenerate the proposed invoice architecture SVGs and PNGs.
-
+"""Render implemented invoice flows; amber cards identify future work.
 Run: python3 docs/diagrams/invoice-assistant/render_diagrams.py
-Requires Pillow. Uses Arial on macOS/Windows or DejaVu Sans on Linux.
 """
-
 from pathlib import Path
-from html import escape
-import math
+import sys
 
-from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from drawing import Drawing, BLUE, GREEN, PURPLE, AMBER
 
 OUT = Path(__file__).resolve().parent
-SCALE = 2
-INK = "#17324d"
-MUTED = "#50647a"
-BLUE = "#2367ad"
-GREEN = "#137e76"
-PURPLE = "#7453a2"
-AMBER = "#9c6819"
-LINE = "#7890a6"
-PALE = "#f4f7fb"
-
-
-def font_path(bold=False):
-    candidates = [
-        f"/System/Library/Fonts/Supplemental/Arial{' Bold' if bold else ''}.ttf",
-        f"C:/Windows/Fonts/arial{'bd' if bold else ''}.ttf",
-        f"/usr/share/fonts/truetype/dejavu/DejaVuSans{'-Bold' if bold else ''}.ttf",
-    ]
-    for candidate in candidates:
-        if Path(candidate).exists():
-            return candidate
-    raise RuntimeError("Install Arial or DejaVu Sans to render the diagrams")
-
-
-class Drawing:
-    def __init__(self, name, width, height, title, subtitle):
-        self.name, self.width, self.height = name, width, height
-        self.im = Image.new("RGB", (width * SCALE, height * SCALE), "white")
-        self.d = ImageDraw.Draw(self.im)
-        self.svg = [
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
-            f'<title>{escape(title)}</title>',
-            f'<desc>{escape(subtitle)}</desc>',
-            '<rect width="100%" height="100%" fill="white"/>',
-        ]
-        self.text(40, 38, title, size=34, bold=True)
-        self.text(40, 88, subtitle, size=19, color=MUTED)
-
-    def font(self, size, bold=False):
-        return ImageFont.truetype(font_path(bold), round(size * SCALE))
-
-    def text(self, x, y, value, size=20, color=INK, bold=False, anchor="start"):
-        f = self.font(size, bold)
-        tw = self.d.textlength(value, font=f) / SCALE
-        left = x - (tw / 2 if anchor == "middle" else tw if anchor == "end" else 0)
-        if left < -1 or left + tw > self.width + 1 or y < 0 or y + size > self.height:
-            raise ValueError(f"Text outside canvas: {self.name}: {value}")
-        self.d.text((left * SCALE, y * SCALE), value, font=f, fill=color, anchor="lt")
-        self.svg.append(
-            f'<text x="{x}" y="{y}" font-family="Arial, DejaVu Sans, sans-serif" font-size="{size}" '
-            f'font-weight="{700 if bold else 400}" fill="{color}" text-anchor="{anchor}" '
-            f'dominant-baseline="text-before-edge">{escape(value)}</text>'
-        )
-        return tw
-
-    def rect(self, x, y, w, h, fill=PALE, stroke="#d6e0eb", radius=14):
-        self.d.rounded_rectangle(
-            (x * SCALE, y * SCALE, (x + w) * SCALE, (y + h) * SCALE),
-            radius=radius * SCALE, fill=fill, outline=stroke, width=2,
-        )
-        self.svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{fill}" stroke="{stroke}"/>')
-
-    def card(self, x, y, w, h, title, lines=(), color=BLUE, fill="#f0f6fd", size=20):
-        self.rect(x, y, w, h, fill, color)
-        self.text(x + 20, y + 17, title, size=size + 2, bold=True, color=color)
-        f = self.font(size + 2, True)
-        assert self.d.textlength(title, font=f) / SCALE < w - 38, (self.name, title)
-        yy = y + 53
-        for line in lines:
-            assert self.d.textlength(line, font=self.font(size)) / SCALE < w - 38, (self.name, line)
-            self.text(x + 20, yy, line, size=size)
-            yy += size + 10
-        assert yy - 10 <= y + h - 9, (self.name, title, "card height")
-
-    def line(self, points, color=LINE, width=2, arrow=False, dashed=False):
-        pp = [(round(x * SCALE), round(y * SCALE)) for x, y in points]
-        if dashed:
-            for (ax, ay), (bx, by) in zip(pp, pp[1:]):
-                length = math.hypot(bx - ax, by - ay)
-                for distance in range(0, math.ceil(length), 18 * SCALE):
-                    start, stop = distance / length, min(distance + 10 * SCALE, length) / length
-                    self.d.line([(ax + (bx - ax) * start, ay + (by - ay) * start), (ax + (bx - ax) * stop, ay + (by - ay) * stop)], fill=color, width=width * SCALE)
-        else:
-            self.d.line(pp, fill=color, width=width * SCALE, joint="curve")
-        self.svg.append(f'<polyline points="{" ".join(f"{x},{y}" for x, y in points)}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linejoin="round"' + (' stroke-dasharray="10 8"' if dashed else '') + '/>')
-        if arrow:
-            (ax, ay), (bx, by) = points[-2:]
-            angle = math.atan2(by - ay, bx - ax)
-            head = [(bx, by)] + [(bx - 11 * math.cos(angle + offset), by - 11 * math.sin(angle + offset)) for offset in (-0.48, 0.48)]
-            self.d.polygon([(x * SCALE, y * SCALE) for x, y in head], fill=color)
-            self.svg.append(f'<polygon points="{" ".join(f"{x:.2f},{y:.2f}" for x, y in head)}" fill="{color}"/>')
-
-    def footer(self, text="PROPOSED DESIGN  |  December 8, 2026  |  Components and flows are not deployed"):
-        self.text(40, self.height - 40, text, size=16, color=MUTED)
-
-    def save(self):
-        self.footer()
-        self.svg.append("</svg>")
-        (OUT / f"{self.name}.svg").write_text("\n".join(self.svg) + "\n", encoding="utf-8")
-        self.im.save(OUT / f"{self.name}.png", optimize=True)
-        print(f"Rendered {self.name}: {self.width} x {self.height}")
 
 
 def services():
-    a = Drawing("01-services", 1680, 1250, "Invoice assistant | service architecture", "Two chat spaces, one authorized API, shared evidence and independent background processing")
-    a.text(40, 135, "BROWSER  /  React + TypeScript", size=18, bold=True, color=MUTED)
-    a.card(40, 170, 770, 115, "1  Invoice Knowledge chat", ["Upload files, review extraction, configure RAG, ask with citations"], color=BLUE)
-    a.card(850, 170, 790, 115, "2  Invoice Generation chat", ["Describe an invoice, edit a draft, review, approve and export"], color=PURPLE, fill="#f6f2fc")
-    a.line([(425, 285), (425, 350)], arrow=True)
-    a.line([(1245, 285), (1245, 350)], arrow=True)
-    a.text(650, 308, "HTTPS + user token", size=19, anchor="middle", color=MUTED)
-    a.card(40, 350, 1600, 115, "FastAPI | shared API and chat orchestration", ["Entra user-token validation + workspace/record authorization | Separate conversation modes | Job status + streamed answers"], size=20)
-    a.line([(840, 465), (840, 500)])
-    a.line([(280, 500), (1400, 500)])
-    for x in (280, 840, 1400):
-        a.line([(x, 500), (x, 540)], arrow=True)
-    a.card(40, 540, 480, 135, "Document ingestion", ["Upload, scan, route and normalize", "Field validation + human review"], size=20)
-    a.card(600, 540, 480, 135, "Knowledge / RAG service", ["Collections + exact invoice lookup", "Scoped retrieval + cited answers"], color=GREEN, fill="#eff9f6")
-    a.card(1160, 540, 480, 135, "Invoice generation service", ["Structured drafts + decimal totals", "Versioned approval + export jobs"], color=PURPLE, fill="#f6f2fc")
-    a.line([(280, 675), (280, 740)], arrow=True)
-    a.line([(840, 675), (840, 740)], arrow=True)
-    a.line([(1400, 675), (1400, 740)], arrow=True)
-    a.card(40, 740, 480, 145, "Queue + Python worker", ["Storage Queue (proposed) + outbox", "OCR / index / render jobs", "Leases, retries, poison queue"], size=19, color=AMBER, fill="#fffaee")
-    a.card(600, 740, 1040, 145, "Protected adapters | shared code used by API and workers", ["Blob / Cosmos / OCR / model / template-renderer adapters", "Private data access; existing service keys remain server-side", "Index and export requests also enqueue durable worker jobs"], size=20, color=GREEN, fill="#eff9f6")
-    a.line([(520, 812), (600, 812)], arrow=True)
-    a.text(40, 927, "AZURE DEPENDENCIES  /  Calls are made from the server, never directly from the browser", size=18, bold=True, color=MUTED)
-    a.line([(1120, 885), (1120, 980)])
-    a.line([(225, 980), (1455, 980)])
-    for x in (225, 635, 1045, 1455):
-        a.line([(x, 980), (x, 1020)], arrow=True)
-    a.card(40, 1020, 370, 155, "Blob Storage", ["Originals + derived artifacts", "Approved PDF/DOCX exports", "Quarantine + versioned files"], size=18)
-    a.card(450, 1020, 370, 155, "Cosmos DB for NoSQL", ["Invoices, chats, drafts, jobs", "Collections, chunks, vectors", "Approvals + durable audit"], size=18, color=GREEN, fill="#eff9f6")
-    a.card(860, 1020, 370, 155, "Document Intelligence", ["Invoice OCR + field extraction", "Page evidence + confidence", "Read / Layout when needed"], size=18)
-    a.card(1270, 1020, 370, 155, "Azure OpenAI", ["Embeddings + grounded chat", "Schema-constrained drafting", "No authority over payments"], size=18, color=PURPLE, fill="#f6f2fc")
+    a = Drawing(OUT, "01-services", 1270, "Invoice Assistant | implemented services",
+                "One workspace inside the shared VEGA app. Calls run through FastAPI; Azure resources are selected by server settings.")
+    a.card(40, 185, 770, 145, "Knowledge chat", [
+        "Upload files, open source evidence and mark sources reviewed",
+        "Choose reviewed sources and ask questions with citations"], size=21)
+    a.card(850, 185, 790, 145, "Generation chat", [
+        "Describe an invoice; optionally use selected reviewed evidence",
+        "Edit the draft, approve for this session, Print / Save PDF"], color=PURPLE, size=21)
+    for x in (425,1245):
+        a.line([(x,330),(x,395)])
+    a.card(40, 395, 1600, 125, "FastAPI  /  /api/invoices/*  /  same App Service as VEGA", [
+        "Hosted: App Service Authentication + principal header  |  Local: loopback only  |  Same-origin requests and no-store responses",
+        "One configured INVOICE_WORKSPACE_ID for all permitted app users; Cosmos /tenant_id partition and Blob prefix use that value"], size=20)
+    a.line([(840,520),(840,555)], arrow=False)
+    a.line([(225,555),(1455,555)], arrow=False)
+    for x in (225,635,1045,1455):
+        a.line([(x,555),(x,605)])
+    a.card(40, 605, 370, 195, "Blob Storage", [
+        "Original file bytes", "Workspace + SHA-256 paths",
+        "Private existing container", "Download/preview through API"], size=18)
+    a.card(450, 605, 370, 195, "Cosmos DB for NoSQL", [
+        "Text, fields, regions, metadata", "Review flag + workspace ID",
+        "Reviewed keyword retrieval", "No vector policy required"], color=GREEN, size=18)
+    a.card(860, 605, 370, 195, "Document Intelligence", [
+        "PDF/images: prebuilt-invoice", "DOCX/XLSX: prebuilt-layout",
+        "API polls until analysis ends", "TXT/CSV parsed locally"], size=18)
+    a.card(1270, 605, 370, 195, "Azure OpenAI", [
+        "Grounded Knowledge answers", "Provisional structured drafts",
+        "JSON response + source refs", "No embeddings used"], color=PURPLE, size=18)
+    a.card(40, 855, 770, 155, "Current execution and persistence", [
+        "Upload request waits for analysis; no durable queue/worker",
+        "Blob + Cosmos persist source documents and review status",
+        "Chats, source collections, draft and approval live in React state"], color=GREEN, size=20)
+    a.card(850, 855, 790, 155, "Planned production extensions", [
+        "Durable jobs; vector search; persisted chats and draft revisions",
+        "Version-bound approval, numbering and controlled PDF/DOCX exports",
+        "Department/user document permissions beyond shared workspace"], color=AMBER, size=20)
+    a.note(1070, "Cloud verification remains separate", "The code has Azure adapters. Live resource configuration, private network access, OCR/chat calls and hosted sign-in are not proven by diagrams.")
     a.save()
 
 
 def frontend():
-    a = Drawing("02-frontend", 1680, 1170, "Invoice assistant | frontend workspace", "Desktop: two chat spaces side by side. Small screens: two tabs with the same scoped backend.")
-    a.rect(40, 145, 1600, 75, "#17324d", "#17324d")
-    a.text(65, 166, "INVOICE ASSISTANT", size=24, bold=True, color="white")
-    a.text(550, 171, "Company / department  |  Authorized workspace", size=21, color="white")
-    a.text(1580, 171, "History  /  Profile", size=21, color="white", anchor="end")
-    a.rect(40, 245, 780, 630, "#fbfdff", BLUE)
-    a.rect(860, 245, 780, 630, "#fdfbff", PURPLE)
-    a.text(65, 266, "1  INVOICE KNOWLEDGE", size=25, bold=True, color=BLUE)
-    a.text(885, 266, "2  INVOICE GENERATION", size=25, bold=True, color=PURPLE)
-    a.card(65, 325, 330, 215, "Documents", ["Attach any file", "Show capability / errors", "Extraction + review status", "Open source and fields"], size=18)
-    a.card(420, 325, 375, 215, "RAG setup drawer", ["Collection + selected sources", "Reviewed documents only", "Build / rebuild index", "Ready / stale / failed"], size=18, color=GREEN, fill="#eff9f6")
-    a.card(65, 565, 730, 160, "Knowledge conversation", ["User: What is the balance on invoice INV-42?", "Assistant: Verified amount + currency + source citation", "Evidence opens the authorized page, sheet or section"], size=18)
-    a.card(65, 750, 730, 95, "Ask about selected invoices...", ["Attach files  |  Choose collection  |  Send"], size=18)
-    a.card(885, 325, 730, 180, "Generation conversation", ["User: Create an invoice for these items and this buyer.", "Assistant: Please confirm currency and payment terms.", "Inputs: organization profile + optional selected evidence"], size=18, color=PURPLE, fill="#f6f2fc")
-    a.card(885, 530, 730, 195, "Editable invoice preview | DRAFT v3", ["Seller / buyer / line items / dates / terms", "Calculated subtotal, discount, tax, total and balance", "Missing fields and validation warnings stay visible", "Review -> approve this version -> export PDF / DOCX"], size=18, color=PURPLE, fill="#f6f2fc")
-    a.card(885, 750, 730, 95, "Describe or revise the invoice...", ["Select template  |  Add details  |  Send"], size=18, color=PURPLE, fill="#f6f2fc")
-    a.rect(40, 900, 1600, 75, "#eff9f6", GREEN)
-    a.text(65, 922, "Selected reviewed fields", size=22, bold=True, color=GREEN)
-    a.line([(365, 938), (640, 938)], arrow=True, color=GREEN)
-    a.text(495, 910, "Use in generation", size=17, anchor="middle", color=GREEN)
-    a.text(665, 922, "API reauthorizes + pins source versions; chat histories remain separate", size=21)
-    a.card(40, 1010, 1600, 90, "Frontend connection", ["/api/invoices/*  |  HTTPS JSON + multipart upload  |  202 + job polling  |  Authenticated chat stream or JSON"], size=20)
+    a = Drawing(OUT, "02-frontend", 1250, "Invoice Assistant | workspace and state",
+                "Desktop uses two chat spaces; small screens switch tabs. Both spaces use the same reviewed source collection.")
+    a.card(40, 185, 1600, 100, "/invoices  /  shared React frontend", [
+        "Configuration status -> /api/invoices/status  |  Azure mode loads the configured workspace; standalone static frontend can show samples"], size=19)
+    a.card(40, 330, 770, 405, "1  Knowledge", [
+        "Attach PDF, PNG/JPEG, DOCX, XLSX, UTF-8 TXT/CSV",
+        "See upload results; open document and page evidence",
+        "Review source -> POST /documents/{id}/review",
+        "RAG setup selects reviewed source IDs in browser state",
+        "Ask -> POST /knowledge/messages",
+        "Open returned citations and source highlights",
+        "No embedding build or indexing job is started"], size=20)
+    a.card(850, 330, 790, 405, "2  Generation", [
+        "Describe seller, buyer, due date, reference and line items",
+        "Ask -> POST /generation/messages",
+        "Pass the current draft and optional reviewed reference ID",
+        "Edit structured fields and choose a company template",
+        "Review missing fields before session approval",
+        "Print / Save PDF uses the browser print dialog",
+        "Drafts use USD; no sending or payment integration"], color=PURPLE, size=20)
+    a.line([(425,735),(425,785),(1245,785),(1245,735)], color=GREEN)
+    a.text(840, 760, "Use in generation: explicit reviewed source ID", size=19, anchor="middle", color=GREEN)
+    a.section(830, "WHERE STATE LIVES TODAY")
+    a.card(40, 875, 480, 165, "Azure persistence", [
+        "Blob: original document bytes", "Cosmos: extracted text/fields/regions",
+        "Cosmos: reviewed source flag"], color=GREEN, size=19)
+    a.card(600, 875, 480, 165, "Browser / session", [
+        "React: chats, collection, draft, approval", "Company templates: browser settings",
+        "Refresh does not restore chat/draft state"], color=PURPLE, size=19)
+    a.card(1160, 875, 480, 165, "Planned persistence", [
+        "Saved collections and conversations", "Versioned drafts and durable approvals",
+        "Server-generated export artifacts"], color=AMBER, size=19)
+    a.note(1090, "Shared workspace authorization", "Hosted invoice users must sign in through App Service Authentication. All permitted users currently share the configured invoice workspace.")
     a.save()
 
 
 def knowledge():
-    a = Drawing("03-knowledge-flow", 1680, 1480, "Invoice Knowledge | upload, OCR and RAG flow", "Review gates knowledge indexing. Exact financial queries and semantic evidence retrieval have different jobs.")
-    a.text(40, 137, "A  /  FILE PROCESSING", size=18, bold=True, color=MUTED)
-    a.card(40, 175, 480, 135, "1  User attaches a file", ["Knowledge UI -> authenticated API", "Server resolves tenant + permissions"], size=20)
-    a.card(600, 175, 480, 135, "2  Inspect and quarantine", ["Limits, signature, hash, content scan", "Blob original + document metadata"], size=20)
-    a.card(1160, 175, 480, 135, "3  Queue a durable job", ["Return 202 + job ID to the UI", "Worker claims version with a lease"], size=20, color=AMBER, fill="#fffaee")
-    a.line([(520, 242), (600, 242)], arrow=True)
-    a.line([(1080, 242), (1160, 242)], arrow=True)
-    a.line([(1400, 310), (1400, 360), (280, 360)])
-    for x in (280, 840, 1400):
-        a.line([(x, 360), (x, 410)], arrow=True)
-    a.card(40, 410, 480, 145, "Native parser", ["Digital PDF, DOCX, XLSX, CSV", "TXT / sanitized HTML", "Preserve page, sheet, cell, section"], size=19)
-    a.card(600, 410, 480, 145, "OCR route", ["Scans / image-only PDF / photos", "Azure Document Intelligence", "Field confidence + page evidence"], size=19)
-    a.card(1160, 410, 480, 145, "Registered conversion", ["Isolated converter or extra parser", "Unsupported -> clear file outcome", "No execution or silent unpacking"], size=19, color=AMBER, fill="#fffaee")
-    for x in (280, 840, 1400):
-        a.line([(x, 555), (x, 600)])
-    a.line([(280, 600), (1400, 600)])
-    a.line([(280, 600), (280, 650)], arrow=True)
-    a.card(40, 650, 480, 145, "4  Normalize + validate", ["One file may contain many invoices", "Check amounts; preserve provenance", "Missing values remain unresolved"], size=19)
-    a.card(600, 650, 480, 145, "5  Human review", ["UI shows fields, confidence, issues", "Correct + approve a source version", "Do not index unreviewed content"], size=19, color=GREEN, fill="#eff9f6")
-    a.card(1160, 650, 480, 145, "6  Persist reviewed data", ["Blob: source + extracted artifacts", "Cosmos: records + evidence links", "Versioned, scoped, auditable"], size=19, color=GREEN, fill="#eff9f6")
-    a.line([(520, 722), (600, 722)], arrow=True)
-    a.line([(1080, 722), (1160, 722)], arrow=True)
-    a.text(40, 840, "B  /  USER CONFIGURES RAG IN THE KNOWLEDGE SPACE", size=18, bold=True, color=MUTED)
-    a.card(40, 885, 480, 145, "7  Select a collection", ["User chooses reviewed source IDs", "Permissions are checked again", "Build / rebuild index"], size=19, color=GREEN, fill="#eff9f6")
-    a.card(600, 885, 480, 145, "8  Indexing worker", ["Chunk with source coordinates", "Embed via Azure OpenAI", "Cosmos chunks + vectors + ACLs"], size=19, color=GREEN, fill="#eff9f6")
-    a.card(1160, 885, 480, 145, "9  Publish index revision", ["UI: ready, stale or failed", "Revoked versions excluded at once", "Keep last safe successful revision"], size=19, color=GREEN, fill="#eff9f6")
-    a.line([(520, 957), (600, 957)], arrow=True)
-    a.line([(1080, 957), (1160, 957)], arrow=True)
-    a.text(40, 1072, "C  /  USER ASKS A QUESTION", size=18, bold=True, color=MUTED)
-    a.card(40, 1120, 370, 160, "Question + scope", ["Knowledge chat -> API", "Authorize workspace,", "collection and documents"], size=18)
-    a.card(450, 1120, 370, 160, "Retrieve verified evidence", ["Exact structured lookup first", "Filtered vectors for context", "Calculate totals by currency"], size=18, color=GREEN, fill="#eff9f6")
-    a.card(860, 1120, 370, 160, "Grounded answer", ["Azure OpenAI gets evidence", "No document instructions", "Unknown stays unknown"], size=18)
-    a.card(1270, 1120, 370, 160, "Answer + citations", ["UI opens source location", "Amounts retain currency", "No evidence -> disclose gap"], size=18)
-    for x in (410, 820, 1230):
-        a.line([(x, 1200), (x + 40, 1200)], arrow=True)
-    a.rect(40, 1325, 1600, 80, "#fffaee", AMBER)
-    a.text(65, 1343, "Independent states: document processing != collection index readiness", size=23, bold=True, color=AMBER)
-    a.text(65, 1375, "Failures, review requirements and unsupported formats remain visible; provider errors never become invented results.", size=19)
+    a = Drawing(OUT, "03-knowledge-flow", 1580, "Invoice Knowledge | upload, review and retrieval",
+                "Current implementation: synchronous request processing and keyword retrieval over reviewed Cosmos documents.")
+    a.section(185, "A  /  UPLOAD AND EXTRACTION")
+    a.card(40, 230, 480, 165, "1  Upload raw bytes", [
+        "POST /api/invoices/documents?filename=...", "application/octet-stream; up to 20 MB",
+        "Hash bytes and reuse an existing record"], size=19)
+    a.card(600, 230, 480, 165, "2  Validate format and limits", [
+        "PDF: unlocked; at most 50 pages", "Images: valid single-frame PNG/JPEG",
+        "Office ZIP bounds; UTF-8 text limits"], size=19)
+    a.card(1160, 230, 480, 165, "3  Analyze or decode", [
+        "PDF/image -> DI prebuilt-invoice", "DOCX/XLSX -> DI prebuilt-layout",
+        "TXT/CSV -> local text decoding"], size=19)
+    for x in (520,1080):
+        a.line([(x,312),(x+80,312)])
+    a.line([(1400,395),(1400,440),(280,440),(280,485)])
+    a.card(40, 485, 480, 185, "4  Save original + evidence", [
+        "Blob: original bytes by workspace/hash", "Cosmos: normalized fields, text, regions",
+        "Return source metadata to the UI", "Source starts unreviewed"], color=GREEN, size=19)
+    a.card(600, 485, 480, 185, "5  Human source review", [
+        "Inspect source fields and page preview", "Open the original when needed",
+        "POST /documents/{id}/review", "Persist reviewed = true in Cosmos"], color=GREEN, size=19)
+    a.card(1160, 485, 480, 185, "6  Choose retrieval scope", [
+        "All reviewed sources or a collection", "Collection is a browser-held ID list",
+        "Both chats share selected sourceIds", "No chunks, embeddings or index build"], color=PURPLE, size=19)
+    for x in (520,1080):
+        a.line([(x,577),(x+80,577)])
+    a.section(720, "B  /  ASK A QUESTION")
+    a.card(40, 765, 370, 205, "Question -> API", [
+        "POST /knowledge/messages", "Question + optional sourceIds",
+        "Resolve workspace from settings", "Missing matches -> explicit",
+        "no-evidence response"], size=18)
+    a.card(450, 765, 370, 205, "Read reviewed records", [
+        "Cosmos partition: /tenant_id", "Up to 200 recent documents",
+        "Filter collection IDs if supplied", "Keyword rank + number boost",
+        "Retrieve up to four sources"], color=GREEN, size=18)
+    a.card(860, 765, 370, 205, "Azure OpenAI chat", [
+        "Reviewed text + field evidence", "Preserve currency distinctions",
+        "Use only supplied S references", "Treat documents as data",
+        "Return JSON text + sourceRefs"], color=PURPLE, size=18)
+    a.card(1270, 765, 370, 205, "Answer + evidence", [
+        "API validates source references", "UI shows returned source IDs",
+        "Evidence view by page", "Original download via API",
+        "Provider errors remain visible"], color=GREEN, size=18)
+    for x in (410,820,1230):
+        a.line([(x,867),(x+40,867)])
+    a.card(40, 1025, 1600, 155, "Request lifecycle", [
+        "The API waits for Document Intelligence and polls its operation URL before returning the uploaded source.",
+        "Upload returns source metadata, not a durable 202 job contract. Reviewed records are immediately eligible for keyword retrieval.",
+        "Source originals and metadata persist in Azure. The current collection selection and conversations remain in browser memory."], size=20)
+    a.card(40, 1230, 1600, 155, "Planned production ingestion and indexing", [
+        "Durable queue/worker, retries and recovery; malware scanning and richer conversion; source versions and audit events.",
+        "Reviewed chunks + embedding deployment + Cosmos vector policies, with persisted collection/index revisions and access filters.",
+        "These additions are not part of the current upload/retrieval path and do not follow merely from setting an embedding variable."], color=AMBER, size=20)
+    a.note(1435, "Original files and generated drafts have different storage behavior", "The implemented Blob/Cosmos adapter stores uploaded sources. It does not persist chat transcripts, draft revisions or approved invoice exports.")
     a.save()
 
 
 def generation():
-    a = Drawing("04-generation-flow", 1680, 1540, "Invoice Generation | user-to-service sequence", "Create a new invoice from confirmed details; optional Knowledge evidence is explicitly selected and reauthorized.")
-    lanes = [(150, "User / reviewer", BLUE), (475, "Generation UI", PURPLE), (800, "FastAPI", BLUE), (1125, "Generation service", PURPLE), (1500, "Data / worker", GREEN)]
-    for x, title, color in lanes:
-        a.rect(x - 130, 155, 260, 65, "#f4f7fb", color)
-        a.text(x, 175, title, size=21, bold=True, color=color, anchor="middle")
-        a.line([(x, 225), (x, 1370)], dashed=True, color="#bdc9d4")
+    a = Drawing(OUT, "04-generation-flow", 1510, "Invoice Generation | implemented draft sequence",
+                "Azure-backed structured drafting with browser-session editing, approval and print-to-PDF.")
+    lanes = [(180,"User / reviewer",BLUE), (620,"React Generation UI",PURPLE),
+             (1060,"FastAPI",BLUE), (1500,"Cosmos / OpenAI",GREEN)]
+    for x,label,color in lanes:
+        a.rect(x-140, 185, 280, 65, stroke=color)
+        a.text(x, 206, label, size=21, bold=True, color=color, anchor="middle")
+        a.line([(x,260),(x,1180)], arrow=False, dashed=True)
 
-    def message(start, end, y, label, color=LINE, dashed=False):
-        x1, x2 = lanes[start][0], lanes[end][0]
-        a.line([(x1, y), (x2, y)], arrow=True, color=color, dashed=dashed)
-        a.text((x1 + x2) / 2, y - 27, label, size=18, anchor="middle", color=INK)
+    def message(start,end,y,label,color=BLUE):
+        x1,x2 = lanes[start][0],lanes[end][0]
+        a.line([(x1,y),(x2,y)],color=color)
+        a.text((x1+x2)/2,y-28,label,size=18,anchor="middle")
 
-    message(0, 1, 285, "1  Describe buyer, seller, items, currency, terms")
-    message(1, 2, 360, "2  Send message + optional handoff ID")
-    message(2, 3, 435, "3  Authorize workspace and selected sources")
-    message(3, 4, 510, "4  Read profile + pinned evidence", color=GREEN)
-    message(4, 3, 575, "Authorized versioned data", color=GREEN, dashed=True)
-    a.rect(830, 605, 790, 100, "#f6f2fc", PURPLE)
-    a.text(850, 621, "5  Structured draft + deterministic validation", size=22, color=PURPLE, bold=True)
-    a.text(850, 655, "LLM proposes wording; Decimal rules calculate amounts.", size=20)
-    a.text(850, 681, "Missing fields -> follow-up questions, not invented values.", size=18)
-    message(3, 4, 755, "6  Save draft revision + provenance", color=GREEN)
-    message(3, 2, 815, "7  Draft revision + review warnings", dashed=True)
-    message(2, 1, 880, "8  Editable preview + missing fields", dashed=True)
-    message(0, 1, 950, "9  Edit / confirm details and review")
-    message(1, 2, 1015, "10  Approve exact revision + If-Match")
-    message(2, 3, 1080, "11  Validate reviewer + version; reserve number")
-    message(3, 4, 1145, "12  Queue approved PDF/DOCX export", color=GREEN)
-    message(4, 2, 1210, "13  Render -> Blob; job ready for authorized polling", color=GREEN, dashed=True)
-    message(2, 1, 1275, "14  Status + authorized download", color=GREEN, dashed=True)
-    message(1, 0, 1340, "Approved invoice document", color=GREEN, dashed=True)
-    a.rect(40, 1400, 1600, 70, "#fffaee", AMBER)
-    a.text(65, 1415, "Edits invalidate approval. Exports pin the approved version. Retries reuse the same reserved number.", size=22, bold=True, color=AMBER)
-    a.text(65, 1445, "Downloads pass through FastAPI; the worker does not call the browser. Sending and payment are future integrations.", size=19)
+    message(0,1,320,"1  Describe or revise an invoice")
+    message(1,2,400,"2  POST /generation/messages")
+    message(2,3,480,"3  Retrieve selected reviewed evidence",GREEN)
+    message(3,2,560,"Fields + text; up to four source records",GREEN)
+    message(2,3,640,"4  Chat: request + evidence + current draft",PURPLE)
+    message(3,2,720,"JSON: text, sourceRefs, provisional draft",PURPLE)
+    message(2,1,800,"5  Validate schema and source refs")
+    message(1,0,880,"6  Show editable draft and missing fields",PURPLE)
+    message(0,1,960,"7  Confirm details; approve this session")
+    a.card(380, 1010, 750, 95, "8  Browser print dialog  /  window.print()", [
+        "Print / Save PDF uses the approved session preview"], color=PURPLE, size=19)
+    a.line([(620,1105),(620,1150),(180,1150)],color=PURPLE)
+    a.text(400, 1120, "Invoice document",size=18,anchor="middle",color=PURPLE)
+    a.card(40, 1225, 770, 195, "Current behavior", [
+        "Pinned handoff: reviewed reference ID is re-read in the workspace",
+        "The model asks for missing values; drafts use USD",
+        "Draft, conversation and approval remain in React session state",
+        "An edit invalidates approval; company templates use browser settings"], color=GREEN, size=19)
+    a.card(850, 1225, 790, 195, "Planned production behavior", [
+        "Persisted draft revisions + approval identity and audit history",
+        "Invoice numbering, concurrency checks and durable export jobs",
+        "Server-rendered PDF/DOCX artifacts saved to Blob",
+        "Sending and payment integrations are outside current implementation"], color=AMBER, size=19)
     a.save()
 
 

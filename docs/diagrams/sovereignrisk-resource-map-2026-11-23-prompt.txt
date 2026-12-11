@@ -1,0 +1,39 @@
+Tool: built-in image_gen
+Reference: sovereignrisk-resource-map-2026-11-20.png
+
+Use case: infographic-diagram. Input image 1 is the EDIT TARGET, the previous SovereignRisk AI architecture map. Update this image into a coherent new version based on the user's correction. Preserve the professional white background, blue/teal existing-resource styling, purple planned-integration styling, readable typography, flat icons, and exact resource spellings. You may reflow boxes and connectors for clarity. Wide landscape high-resolution image, generous spacing, crisp large labels.
+
+Authoritative correction: Azure Machine Learning IS CURRENTLY UP AND RUNNING. It is NOT optional, NOT later, and NOT a planned integration. The planned integration badges should appear ONLY on Cosmos DB, App Service retrieval, and Azure RAG. Do not put a planned badge on data lake, Blob, App Service hosting, or Azure ML. No Windows-laptop-only training claim. No assertion that model binaries must stay local.
+
+Title verbatim: "SovereignRisk AI — Resource & Data Flow"
+Subtitle: "Azure ML is running • Cosmos DB, retrieval and RAG are next"
+Legend: solid blue line "Data / release flow"; dashed purple line "Planned integration".
+
+Make two clearly separated panels.
+
+UPPER PANEL blue header: "1  CURRENT RESOURCES & WORKFLOW".
+Azure Machine Learning must be prominent with a GREEN badge "RUNNING", and subtext "Training • evaluation • research predictions".
+Organize a clear main training flow:
+"World Bank WDI" with small secondary subtext "Economic data" --> "Data lake" with exact resource name "sovernriskai" and subtext "Raw data + training snapshots" --> "Azure Machine Learning" (RUNNING) --> "Blob Storage" with exact resource name "sovernriskaiv1" and subtext "Datasets • models • prediction exports • PDFs".
+A small separate card "BoC–BoE default labels" connects directly into Azure Machine Learning.
+Also show app hosting/delivery as a second row:
+a small card "Reviewed prediction JSON" --> "GitHub / CI" subtext "Build • checks • manual release" --> "Azure App Service" exact name "sovernriskAI", subtext "FastAPI API + React hosting" --> "Country dashboard", subtext "Map • fundamentals • history • research risk".
+Connect Azure Machine Learning to the "Reviewed prediction JSON" card with an arrow labelled "Export results". Route this connection so it clearly branches from ML without crossing other cards.
+Connect "World Bank WDI" directly to the App Service card with a clean separate blue arrow labelled "Live indicators • 5-minute cache". Avoid crossing or ambiguous junctions.
+Make clear App Service SERVES predictions, not that it trains.
+Do NOT draw Blob-to-App-Service as an already enabled direct read; the current result delivery route is the reviewed JSON plus GitHub manual release. Blob can be shown as an artifact/storage destination.
+Small gray note at bottom of upper panel: "Existing backend: SQL/PostgreSQL and local PDF files; migration to cloud document storage is pending."
+
+LOWER PANEL purple header: "2  PLANNED INTEGRATIONS".
+This lower panel features EXACTLY THREE prominent purple cards with badges "PLANNED INTEGRATION":
+1. "Cosmos DB" subtext "Country metadata • model references • predictions • report chunks".
+2. "App Service retrieval" subtext "Find country-specific passages + dated model context".
+3. "Azure RAG" subtext "Azure OpenAI • evidence-based explanations • page citations".
+Three dashed arrows in order Cosmos DB --> App Service retrieval --> Azure RAG, and a dashed arrow from Azure RAG to a compact final unbadged output "Future dashboard AI card" subtext "Cited country explanation".
+On left of lower panel show a smaller report-preparation branch with NO planned status badges: "Official country report PDFs" --> "Blob Storage: sovernriskaiv1" --> "Extract PDF pages" (small subtext "OCR for scans") --> Cosmos DB. These connectors may be purple dashed as part of planned report integration. Keep OCR text small without making Azure ML optional anywhere.
+Also a dashed arrow from upper Azure Machine Learning or its result output to Cosmos DB, labelled "Model / prediction metadata". Do not reroute model metadata into text extraction.
+All report flow must clearly read PDF archive --> page extraction --> Cosmos --> retrieval --> Azure RAG --> future dashboard AI card.
+Arrow routing must remain accurate and readable with minimal crossings. ALL exact account names retained correctly: sovernriskai = data lake, sovernriskaiv1 = Blob, sovernriskAI = App Service.
+Footer: "Updated November 23, 2026 • Azure ML running status confirmed by project owner"
+Small final note: "Model outputs remain research estimates."
+Remove the old footer saying cloud activation is not verified, the old optional/later badges on ML, and the obsolete 'train locally' headline. Do not add Azure AI Search or any other services.

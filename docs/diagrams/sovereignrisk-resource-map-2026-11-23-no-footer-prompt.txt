@@ -1,0 +1,11 @@
+Tool: built-in image_gen
+
+Use case: precise-object-edit.
+Image 1 is the edit target: the SovereignRisk AI architecture diagram.
+Image 2 is a removal-region reference mask, NOT artwork: black marks the diagram to preserve; the white strip along the very bottom marks the footer area to remove.
+
+Remove the bottom footer strip from Image 1, specifically BOTH texts:
+"Updated November 23, 2026 • Azure ML running status confirmed by project owner"
+and
+"Model outputs remain research estimates."
+Remove that entire footer area and finish with a clean small white margin just below the rounded bottom border of the PLANNED INTEGRATIONS panel. You may trim the canvas height to remove the footer strip. Preserve ALL diagram content above the footer, including all boxes, labels, arrows, service names, colors, running/planned badges, the title, subtitle, legend, current resources panel and planned integrations panel. Keep the lower panel's border intact. Do not delete the planned integrations row. Do not add any text. Do not render the black/white mask in the result. This is only footer removal, with no redesign.

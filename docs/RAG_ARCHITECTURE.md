@@ -8,6 +8,32 @@ and available country report excerpts with source links. The route is
 and uses Azure OpenAI for answer generation when configured. The local fallback
 shows a source-backed summary. Cosmos DB vector retrieval remains planned for VEGA.
 
+Updated app-wide diagrams: [retrieval flows](diagrams/04-rag-flows.svg),
+[service connections](diagrams/02-service-connections.svg), and the
+[complete architecture index](diagrams/README.md), reviewed December 11, 2026.
+
+```mermaid
+flowchart LR
+    Q[Country + question] --> V[VEGA chat API]
+    SNAP[Bundled risk.json figures] --> V
+    LOCAL[Bundled and optional local report excerpts] --> FILTER[Country and availability filter]
+    FILTER --> RANK[Keyword ranking: up to three report passages]
+    V --> RANK
+    RANK --> CONTEXT[Published figures + selected cited passages]
+    SNAP --> CONTEXT
+    CONTEXT --> GEN{Azure OpenAI available?}
+    GEN -->|Yes| ANSWER[Generated cited answer]
+    GEN -->|No or provider failure| SUMMARY[Source-backed summary]
+    ANSWER --> UI[Country Research Chat]
+    SUMMARY --> UI
+```
+
+This path reads files and does not query Cosmos vectors or the legacy SQL report
+tables. It filters availability by today's date, rather than the forecast edition;
+publication-edition filtering remains a research requirement. Invoice retrieval
+is a separate implemented Cosmos path using reviewed documents, keyword ranking
+and an invoice-number boost; it also does not use embeddings.
+
 ## Earlier report pipeline
 
 This flow describes the separate WDI dashboard, default-risk research, and the
@@ -20,7 +46,7 @@ flowchart LR
     WB --> SNAP[Versioned structured snapshots]
     LABELS[Historical default outcomes] --> TRAIN[ML training and evaluation]
     SNAP --> TRAIN
-    TRAIN --> MODEL[Validated model output<br/>Score, date and feature attributions]
+    TRAIN --> MODEL[Research model output if available<br/>Production validation incomplete]
     PDF[Country debt and economic reports<br/>Official World Bank PDFs] --> TEXT[Extract text by PDF page]
     TEXT --> CHUNKS[Overlapping text chunks<br/>Country and document date]
     CHUNKS --> SEARCH[BM25 passage retrieval]

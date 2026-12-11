@@ -16,6 +16,7 @@ Open [VEGA](http://127.0.0.1:8000/) or the [Invoice Assistant](http://127.0.0.1:
 The app lives in `app/`. Its source is organized into `backend/`, `frontend/`, and `vega/`, alongside the launch configuration.
 
 - [Documentation index](docs/README.md)
+- [App, services, ML, RAG and Azure resource diagrams](docs/diagrams/README.md)
 - [Local development](docs/DEVELOPMENT.md)
 - [VEGA notebooks and data](app/vega/README.md)
 - [Azure App Service deployment](docs/DEPLOYMENT.md)

@@ -24,6 +24,13 @@ Each use case document includes:
 4. [Use case 4: Cross-country contagion and spillover monitor](use-case-4.md)
 5. [Use case 5: Portfolio-level sovereign risk management](use-case-5.md)
 
+## Selected three-agent learning feature
+
+- [RFP Response Assistant](rfp-response-assistant.md): selected on December 1,
+  2026. One workspace combines PDF analysis, evidence-backed RAG chat, and proposal
+  document generation. Scope and acceptance criteria are documented; implementation
+  has not started. This is separate from the five sovereign-risk use cases above.
+
 ## Azure services architecture document
 
 - [Azure services and Foundry integration plan](azure-services-and-foundry-integration.md)

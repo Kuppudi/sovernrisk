@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1580" viewBox="0 0 1680 1580" role="img" aria-labelledby="title desc">
+<title id="title">VEGA | data, scores and machine learning</title>
+<desc id="desc">The displayed debt-pressure score, peer groups, World Bank outlook and experimental forecasts have different origins.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="35" font-family="Arial, DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">VEGA | data, scores and machine learning</text>
+<text x="40" y="88" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">The displayed debt-pressure score, peer groups, World Bank outlook and experimental forecasts have different origins.</text>
+<text x="40" y="124" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">SOURCE REVIEW: DECEMBER 11, 2026   |   Blue/green/purple: code paths   |   Amber: planned or needs verification</text>
+<rect x="40" y="185" width="480" height="155" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="202" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">World Bank Data360  /  MPO</text>
+<text x="60" y="239" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Edition-tagged economic observations</text>
+<text x="60" y="268" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Preserve units, reporting period and year</text>
+<text x="60" y="297" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Missing inputs stay visible</text>
+<rect x="600" y="185" width="480" height="155" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="620" y="202" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">wbg_data_gathering.ipynb</text>
+<text x="620" y="239" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Collect and prepare country-year inputs</text>
+<text x="620" y="268" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Use one release for the assessment table</text>
+<text x="620" y="297" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Government debt / GDP + fiscal measures</text>
+<rect x="1160" y="185" width="480" height="155" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="1180" y="202" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">wbg_risk_assessment.ipynb</text>
+<text x="1180" y="239" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Four inputs; split the work into branches</text>
+<text x="1180" y="268" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Debt, interest/revenue, primary balance,</text>
+<text x="1180" y="297" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">and real GDP growth</text>
+<polyline points="520,262 600,262" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="600.00,262.00 590.24,267.08 590.24,256.92" fill="#7890a6"/>
+<polyline points="1080,262 1160,262" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1160.00,262.00 1150.24,267.08 1150.24,256.92" fill="#7890a6"/>
+<polyline points="1400,340 1400,385 280,385" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="280,385 280,430" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="280.00,430.00 274.92,420.24 285.08,420.24" fill="#7890a6"/>
+<polyline points="840,385 840,430" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="840.00,430.00 834.92,420.24 845.08,420.24" fill="#7890a6"/>
+<polyline points="1400,385 1400,430" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1400.00,430.00 1394.92,420.24 1405.08,420.24" fill="#7890a6"/>
+<rect x="40" y="430" width="480" height="205" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="447" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">A  /  Relative pressure score</text>
+<text x="60" y="484" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Rank the latest complete country profiles</text>
+<text x="60" y="512" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Higher debt + interest -&gt; more pressure</text>
+<text x="60" y="540" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Weaker balance + growth -&gt; more pressure</text>
+<text x="60" y="568" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Equal mean of four ranks x 100</text>
+<text x="60" y="596" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Descriptive 0–100 score; not a probability</text>
+<rect x="600" y="430" width="480" height="205" rx="14" fill="#eff9f6" stroke="#137e76"/>
+<text x="620" y="447" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#137e76" text-anchor="start" dominant-baseline="text-before-edge">B  /  Learned peer groups</text>
+<text x="620" y="484" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Train K-means: three groups, four inputs</text>
+<text x="620" y="512" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Fit preprocessing on earlier rows only</text>
+<text x="620" y="540" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Current export: train years 2015–2020</text>
+<text x="620" y="568" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Assign later rows to learned centers</text>
+<text x="620" y="596" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Flag countries near two group centers</text>
+<rect x="1160" y="430" width="480" height="205" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="1180" y="447" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">C  /  Historical forecast test</text>
+<text x="1180" y="484" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Ridge learns next-year debt change</text>
+<text x="1180" y="512" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Compare with and without peer groups</text>
+<text x="1180" y="540" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Baseline: keep the earlier debt ratio</text>
+<text x="1180" y="568" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Later-year tests use revised history</text>
+<text x="1180" y="596" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Demonstration refit follows evaluation</text>
+<polyline points="280,635 280,685" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="840,635 840,685" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="280,685 840,685" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="560,685 560,735" fill="none" stroke="#7890a6" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="560.00,735.00 554.92,725.24 565.08,725.24" fill="#7890a6"/>
+<rect x="40" y="735" width="1040" height="155" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="752" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Export  /  app/frontend/public/vega/risk.json</text>
+<text x="60" y="789" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">149 country profiles; 142 complete scores  |  2026 Annual Meetings release</text>
+<text x="60" y="819" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Score + peer groups + 2024/2025 history + 2026 estimate + 2027 World Bank projection</text>
+<text x="60" y="849" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">The published World Bank outlook is the main debt chart; it is not the Ridge output</text>
+<polyline points="1400,635 1400,735" fill="none" stroke="#7453a2" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1400.00,735.00 1394.92,725.24 1405.08,725.24" fill="#7453a2"/>
+<rect x="1160" y="735" width="480" height="155" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="1180" y="752" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Development evidence</text>
+<text x="1180" y="789" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">2023–2025 test: 426 examples</text>
+<text x="1180" y="818" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">MAE: baseline 5.39; Ridge 5.57 pp</text>
+<text x="1180" y="847" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Ridge + group: 5.61 percentage points</text>
+<text x="40" y="935" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#50647a" text-anchor="start" dominant-baseline="text-before-edge">EARLIER / SEPARATE RESEARCH — NOT THE CURRENT MAP SCORE</text>
+<rect x="40" y="980" width="770" height="195" rx="14" fill="#f0f6fd" stroke="#2367ad"/>
+<text x="60" y="997" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#2367ad" text-anchor="start" dominant-baseline="text-before-edge">Edition-based MPO forecast experiments</text>
+<text x="60" y="1034" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">wbg_ground_truth / wbg_ml / wbg_boosting_comparison notebooks</text>
+<text x="60" y="1063" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Targets are published next-year MPO forecasts, not actual outcomes</text>
+<text x="60" y="1092" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Ridge and boosting compared against two simple debt baselines</text>
+<text x="60" y="1121" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Keep these forecast-agreement results separate from revised-history tests</text>
+<rect x="850" y="980" width="790" height="195" rx="14" fill="#f6f2fc" stroke="#7453a2"/>
+<text x="870" y="997" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#7453a2" text-anchor="start" dominant-baseline="text-before-edge">Legacy default-onset + text experiments</text>
+<text x="870" y="1034" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">WDI snapshots + BoC–BoE labels -&gt; retrospective supervised learning</text>
+<text x="870" y="1063" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Numerical models and a separate numerical + TF-IDF logistic model</text>
+<text x="870" y="1092" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Artifacts, hashes, schema and snapshot must match for local scenarios</text>
+<text x="870" y="1121" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Research estimates; production validation and calibration remain open</text>
+<rect x="40" y="1220" width="1600" height="155" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="60" y="1237" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">Offline execution and Azure ML boundary</text>
+<text x="60" y="1274" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Current MPO notebooks use local CSVs and scikit-learn. App Service does not train a model when a user selects a country.</text>
+<text x="60" y="1304" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Documented Azure ML workspace: sovernriskAI-diviml. Legacy command-job configuration exists; current hosted runs are unverified.</text>
+<text x="60" y="1334" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Data lake, ML datastore bindings, model publication and hosted artifact readiness require their own checks.</text>
+<rect x="40" y="1420" width="1600" height="100" rx="14" fill="#fffaee" stroke="#9c6819"/>
+<text x="60" y="1437" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#9c6819" text-anchor="start" dominant-baseline="text-before-edge">Evidence and models serve separate roles</text>
+<text x="60" y="1474" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#17324d" text-anchor="start" dominant-baseline="text-before-edge">Retrieved report text supports a cited explanation. It does not train the MPO score, prove a forecast or supply verified causal model drivers.</text>
+</svg>

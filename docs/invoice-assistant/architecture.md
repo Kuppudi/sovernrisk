@@ -1,6 +1,16 @@
 # Invoice assistant: two-chat architecture
 
-Design date: December 8, 2026. The React workspace runs in sample mode on the standard app and in Azure mode with the dedicated local launcher. The multi-user production services in this architecture are proposed.
+Design date: December 8, 2026. Implementation and diagrams reviewed December 11,
+2026. VEGA and the Azure-backed Invoice Assistant now share one React build and
+FastAPI App Service package; see the [deployment guide](../DEPLOYMENT.md). The
+dedicated loopback launcher remains available. A static frontend without the
+invoice API can show sample mode.
+
+The diagrams below show the current implementation with amber panels for future
+work. The numbered sections retain the broader **proposed production architecture**,
+including durable workers, vector indexing, saved drafts and controlled exports.
+Those requirements are not claims of implemented behavior. The [diagram
+index](../diagrams/invoice-assistant/README.md) summarizes current services and state.
 
 ## Run the Invoice Assistant locally
 
@@ -12,7 +22,7 @@ npm --prefix app run invoices:check
 npm --prefix app run invoices
 ```
 
-Use Node 22.12+ and Python 3.13. Open [the local invoice workspace](http://127.0.0.1:8010/invoices). To use another port, run `npm --prefix app run invoices -- --port 8011`. The launcher binds to loopback and does not require PostgreSQL, the simulator, training or Azure deployment. Setup is needed on a fresh checkout or after dependency changes. The Azure-backed app is separate from the published/sample frontend.
+Use Node 22.12+ and Python 3.13. Open [the local invoice workspace](http://127.0.0.1:8010/invoices). To use another port, run `npm --prefix app run invoices -- --port 8011`. The launcher binds to loopback and does not require PostgreSQL, the simulator, training or Azure deployment. Setup is needed on a fresh checkout or after dependency changes. The same invoice API is also registered by the shared application server.
 
 Add only missing variables from [the example](../../.env.example) to the existing, ignored root `.env`. Enter credentials locally. Keep the approved private endpoint or VPN connection active.
 
@@ -40,7 +50,7 @@ This document extends the requirements in [the current invoice assistant instruc
 
 ## 1. Services and deployment architecture
 
-![Proposed service architecture](../diagrams/invoice-assistant/01-services.png)
+![Implemented services with planned extensions](../diagrams/invoice-assistant/01-services.png)
 
 [Editable SVG](../diagrams/invoice-assistant/01-services.svg)
 
@@ -219,4 +229,9 @@ Implementation acceptance should demonstrate: every advertised format routes cor
 
 ## Diagram files
 
-The four diagrams are provided as browser-readable SVG and PNG previews in [docs/diagrams/invoice-assistant](../diagrams/invoice-assistant/README.md). Their [Python source](../diagrams/invoice-assistant/render_diagrams.py) regenerates both formats using Pillow and the standard library. The drawings describe proposed components and flows, not provisioned Azure resources.
+The four diagrams are provided as browser-readable SVG and PNG previews in
+[docs/diagrams/invoice-assistant](../diagrams/invoice-assistant/README.md). Their
+[Python source](../diagrams/invoice-assistant/render_diagrams.py) regenerates both
+formats using Pillow and shared drawing helpers. The December 11 drawings show
+implemented flows and distinguish planned extensions in amber. They do not claim
+that any Azure resource or release has been deployed or verified live.
