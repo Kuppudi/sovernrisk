@@ -3,6 +3,7 @@
 import json
 from datetime import date
 from pathlib import Path
+import re
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, StringConstraints
@@ -12,16 +13,61 @@ from backend.app.core.config import get_settings
 from backend.app.schemas.api import ISO3
 from backend.app.services.debt_reports import official_pdf_url
 from backend.app.services.report_rag import generate_answer, generation_available, tokens
+from backend.app.services.vega_chat_quality import citation_diagnostics
+from backend.app.services.vega_project_rag import VegaProjectStore
 
 router = APIRouter(prefix="/api/vega/countries", tags=["Country research chat"])
 EVIDENCE = Path(__file__).resolve().parents[1] / "services/vega_evidence.json"
 MPO = "https://data360.worldbank.org/en/dataset/WB_MPO"
 TOOLKIT = "https://www.worldbank.org/en/programs/debt-toolkit/mtds"
+FUNDERS = {
+    "world bank": "World Bank",
+    "ibrd": "World Bank",
+    "ida": "World Bank",
+    "adb": "ADB",
+    "asian development bank": "ADB",
+    "imf": "IMF",
+    "international monetary fund": "IMF",
+}
 
 
 class ChatQuestion(BaseModel):
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=5, max_length=1000)]
     previous_question: str = Field(default="", max_length=1000)
+
+
+def _response(answer: str, sources: list[dict], mode: str) -> dict:
+    return {"answer": answer, "sources": sources, "mode": mode,
+            "quality": citation_diagnostics(answer, sources)}
+
+
+def _requested_funder(question: str) -> str | None:
+    lowered = question.lower()
+    for label, canonical in FUNDERS.items():
+        if label in lowered:
+            return canonical
+    return None
+
+
+def _requested_city(question: str) -> str | None:
+    match = re.search(r"\bcity\s+([A-Za-z][A-Za-z .'-]{1,60})", question, flags=re.IGNORECASE)
+    if not match:
+        return None
+    city = match.group(1).strip(" .")
+    lowered = city.lower()
+    # Avoid accidental captures such as "city in India" or "city and show...".
+    if lowered.startswith(("in ", "and ", "with ", "show ", "list ")):
+        return None
+    if any(token in lowered for token in ("report", "project", "program", "funder", "link")):
+        return None
+    return city
+
+
+def _is_list_request(question: str) -> bool:
+    lowered = question.lower()
+    return any(word in lowered for word in ("list", "show", "find")) and any(
+        word in lowered for word in ("project", "projects", "program", "programs")
+    )
 
 
 @router.post("/{iso3}/chat")
@@ -37,6 +83,74 @@ def chat(iso3: ISO3, body: ChatQuestion):
     country = next((row for row in snapshot["countries"] if row["iso3"] == iso3), None)
     if country is None:
         raise HTTPException(404, "This release has no saved profile for the selected country.")
+
+    # Deterministic project/program listing from Cosmos when the user asks by funder.
+    if _is_list_request(body.question):
+        funder = _requested_funder(body.question)
+        if funder:
+            store = VegaProjectStore()
+            active = store.active_release() if store.available else None
+            if active and (not active.countries or iso3 in active.countries):
+                city = _requested_city(body.question)
+                active_only = "active" in body.question.lower()
+                operations = store.list_operations(
+                    iso3=iso3,
+                    release_id=active.release_id,
+                    funder=funder,
+                    active_only=active_only,
+                    city=city,
+                    limit=20,
+                )
+                reports = store.list_reports(iso3=iso3, release_id=active.release_id)
+                reports_by_operation = {}
+                for report in reports:
+                    reports_by_operation.setdefault(report.get("operation_id"), []).append(report)
+                filters = [f"funder {funder}"]
+                if active_only:
+                    filters.append("status Active")
+                if city:
+                    filters.append(f"city '{city}'")
+                if not operations:
+                    return _response(
+                            "No operations matched this request in the active VEGA project release "
+                            f"({', '.join(filters)}).",
+                        [], "sources",
+                    )
+                lines = [
+                    (
+                        f"- {row.get('title', 'Untitled')} ({row.get('record_type', '').upper()} "
+                        f"{row.get('source_id', 'unknown')}, status: {row.get('status') or 'Unknown'})"
+                    )
+                    for row in operations
+                ]
+                sources = []
+                for index, row in enumerate(operations, start=1):
+                    source_url = row.get("source_url")
+                    if source_url:
+                        sources.append({
+                            "id": f"R{index}",
+                            "title": row.get("title") or row.get("source_id") or "Operation",
+                            "url": source_url,
+                            "text": "Operation source",
+                        })
+                    linked = reports_by_operation.get(row.get("record_id")) or []
+                    if linked:
+                        report = linked[0]
+                        sources.append({
+                            "id": f"R{len(sources) + 1}",
+                            "title": report.get("title") or "Linked report",
+                            "url": report.get("source_url"),
+                            "text": (
+                                f"{report.get('report_type') or 'Report'}"
+                                + (f", date {report.get('date')}" if report.get("date") else "")
+                            ),
+                        })
+                answer = (
+                    f"Found {len(operations)} {funder} operations for {country['country']} "
+                    f"in the active VEGA release ({', '.join(filters)}).\n"
+                    + "\n".join(lines)
+                )
+                return _response(answer, sources, "sources")
 
     year = snapshot["outlook_year"]
     figures = []
@@ -107,7 +221,7 @@ def chat(iso3: ISO3, body: ChatQuestion):
                 "Distinguish history, estimates and projections. The VEGA score compares relative debt pressure; "
                 "it is not a probability. Say when evidence is missing. Discuss possible support without implying "
                 "a program has been approved. Return JSON with one string field named answer, as plain text."))
-            return {"answer": answer, "sources": sources, "mode": "generated"}
+            return _response(answer, sources, "generated")
         except HTTPException:
             pass  # The verified figures and sources remain available if generation fails.
 
@@ -123,4 +237,4 @@ def chat(iso3: ISO3, body: ChatQuestion):
     if help_question:
         answer += ("\n\nOne option to explore is comparing the cost and risk of different borrowing strategies. "
                    f"The toolkit describes how to do that. [{sources[-1]['id']}]")
-    return {"answer": answer, "sources": sources, "mode": "sources"}
+    return _response(answer, sources, "sources")

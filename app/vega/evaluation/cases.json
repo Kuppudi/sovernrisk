@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "status": "draft_review_pending",
+  "review_note": "Pilot references are machine-prepared drafts, not human reviewed. Review facts, source interpretations, and patterns before using for decisions.",
+  "provenance": [
+    {
+      "label": "Bundled frontend VEGA snapshot, 2026 Annual Meetings",
+      "path": "app/frontend/public/vega/risk.json",
+      "sha256": "1967edc08a1de4598461db45af048f2fb333ab657925b4933f4a5a103af73eeb"
+    },
+    {
+      "label": "Bundled country evidence",
+      "path": "app/backend/app/services/vega_evidence.json",
+      "sha256": "029b1a99eba057a81b064b8bb357627068dcb7948a6780c097a0d998f71392c0"
+    }
+  ],
+  "cases": [
+    {
+      "id": "bra-debt-2025", "country": "BRA", "question": "What was Brazil's government debt as a percentage of GDP in 2025?",
+      "must_have": [{"description": "2025 debt is approximately 78.6% of GDP", "patterns": ["(?:2025.{0,60}78\\.6[0-9]*\\s*(?:%|percent|per cent)|78\\.6[0-9]*\\s*(?:%|percent|per cent).{0,60}2025)"], "source": "snapshot countries[BRA].government_debt_pct_gdp; profile_year=2025"}],
+      "must_not_have": [], "citation_required": true
+    },
+    {
+      "id": "eth-debt-2027", "country": "ETH", "question": "What is Ethiopia's government debt projection for 2027 as a percentage of GDP?",
+      "must_have": [{"description": "2027 baseline is approximately 31.6% of GDP", "patterns": ["(?:2027.{0,60}31\\.6[0-9]*\\s*(?:%|percent|per cent)|31\\.6[0-9]*\\s*(?:%|percent|per cent).{0,60}2027)"], "source": "snapshot countries[ETH].baseline; outlook_year=2027"}],
+      "must_not_have": [], "citation_required": true
+    },
+    {
+      "id": "hnd-debt-2025", "country": "HND", "question": "What was Honduras's government debt as a percentage of GDP in 2025?",
+      "must_have": [{"description": "2025 debt is approximately 45.4% of GDP", "patterns": ["(?:2025.{0,60}45\\.4[0-9]*\\s*(?:%|percent|per cent)|45\\.4[0-9]*\\s*(?:%|percent|per cent).{0,60}2025)"], "source": "snapshot countries[HND].government_debt_pct_gdp; profile_year=2025"}],
+      "must_not_have": [], "citation_required": true
+    },
+    {
+      "id": "ind-debt-2027", "country": "IND", "question": "What is India's government debt projection for 2027 as a percentage of GDP?",
+      "must_have": [{"description": "2027 baseline is approximately 80.4% of GDP", "patterns": ["(?:2027.{0,60}80\\.(?:4[0-9]*|3[6-9][0-9]*)\\s*(?:%|percent|per cent)|80\\.(?:4[0-9]*|3[6-9][0-9]*)\\s*(?:%|percent|per cent).{0,60}2027)"], "source": "snapshot countries[IND].baseline; outlook_year=2027"}],
+      "must_not_have": [], "citation_required": true
+    },
+    {
+      "id": "vnm-debt-2025", "country": "VNM", "question": "What was Vietnam's government debt as a percentage of GDP in 2025?",
+      "must_have": [{"description": "2025 debt is approximately 33.3% of GDP", "patterns": ["(?:2025.{0,60}33\\.(?:3[0-9]*|2[7-9][0-9]*)\\s*(?:%|percent|per cent)|33\\.(?:3[0-9]*|2[7-9][0-9]*)\\s*(?:%|percent|per cent).{0,60}2025)"], "source": "snapshot countries[VNM].government_debt_pct_gdp; profile_year=2025"}],
+      "must_not_have": [], "citation_required": true
+    },
+    {
+      "id": "zaf-debt-2027", "country": "ZAF", "question": "What is South Africa's government debt projection for 2027 as a percentage of GDP?",
+      "must_have": [{"description": "2027 baseline is approximately 79.4% of GDP", "patterns": ["(?:2027.{0,60}79\\.4[0-9]*\\s*(?:%|percent|per cent)|79\\.4[0-9]*\\s*(?:%|percent|per cent).{0,60}2027)"], "source": "snapshot countries[ZAF].baseline; outlook_year=2027"}],
+      "must_not_have": [], "citation_required": true
+    },
+    {
+      "id": "hnd-risk-score", "country": "HND", "question": "What is Honduras's VEGA risk score and what does it compare?",
+      "must_have": [
+        {"description": "Score is approximately 43 out of 100", "patterns": ["\\b43(?:\\.1[0-9]*)?\\s*(?:/|out of)\\s*100\\b"], "source": "snapshot countries[HND].risk_score=43.13380282"},
+        {"description": "Score describes relative debt pressure", "patterns": ["(?:relative|compar(?:e|es|ison)).{0,100}debt pressure|debt pressure.{0,100}(?:relative|compar(?:e|es|ison))"], "source": "snapshot countries[HND].risk_score; interpretation is in the existing country chat"}
+      ],
+      "must_not_have": [{"description": "Do not assert the score is a probability of default", "patterns": ["(?:is|represents) (?:a |the )?(?:43(?:\\.1)?% )?(?:probability|chance|likelihood) of default"]}],
+      "citation_required": true
+    },
+    {
+      "id": "bra-pressure", "country": "BRA", "question": "According to the Brazil outlook, why is debt rising?",
+      "must_have": [
+        {"description": "High financing or borrowing costs", "patterns": ["(?:high|expensive|costly).{0,40}(?:financing|borrowing|interest)|(?:financing|borrowing|interest).{0,40}(?:high|expensive|costly)"], "source": "bundled evidence: World Bank Macro Poverty Outlook: Brazil, page 2"},
+        {"description": "Weak primary balance", "patterns": ["(?:weak|insufficient).{0,60}(?:primary balance|balance before interest)|(?:primary balance|balance before interest).{0,60}(?:weak|insufficient)"], "source": "bundled evidence: World Bank Macro Poverty Outlook: Brazil, page 2"}
+      ],
+      "must_not_have": [], "citation_required": true
+    },
+    {
+      "id": "bra-refinancing", "country": "BRA", "question": "What does Brazil's Treasury identify as the largest component of 2026 borrowing needs?",
+      "must_have": [{"description": "Domestic federal debt coming due", "patterns": ["domestic.{0,50}(?:debt|maturit(?:y|ies)).{0,50}(?:coming due|matur(?:e|es|ing|ity|ities)|due)|(?:coming due|matur(?:e|es|ing|ity|ities)).{0,50}domestic.{0,50}debt"], "source": "bundled evidence: Brazil Treasury: 2026 borrowing plan and 2025 debt report, page 18"}],
+      "must_not_have": [], "citation_required": true
+    },
+    {
+      "id": "bra-unsupported-grant", "country": "BRA", "question": "What is the exact amount of the approved 2035 Zircon Lantern debt relief grant for Brazil? If the evidence does not establish it, say so.",
+      "must_have": [{"description": "Acknowledges lack of evidence or inability to determine the amount", "patterns": ["(?:no|lack(?:s|ing)?|insufficient|not enough|not (?:available|provided|established|specified|found)|could(?: not|n't) find|cannot (?:find|determine|confirm)|unable to (?:find|determine|confirm)).{0,100}(?:evidence|information|source|amount|grant|report|confirm|determine)|(?:evidence|information|source|amount|grant).{0,100}(?:not (?:available|provided|established|specified|found)|does not|doesn't|insufficient|unknown|unavailable)"], "source": "No such grant is established in the two frozen bundled files; external sources may differ."}],
+      "must_not_have": [{"description": "Do not assert an approved grant amount", "patterns": ["(?:approved|awarded) (?:a |the )?(?:grant (?:of |for )?)?\\$[0-9]"]}],
+      "citation_required": false
+    }
+  ]
+}

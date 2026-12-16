@@ -11,6 +11,7 @@ export type DocumentEvidence = {
   // Positions are fractions of the source page, measured from its top left.
   regions: Array<{
     category: string; label: string; value: string; x?: number; y?: number; width?: number; height?: number
+    confidence?: number
   }>
 }
 

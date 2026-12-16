@@ -10,6 +10,12 @@ const categories = [
   { id: 'detail', label: 'Invoice details' },
 ] satisfies Array<{ id: HighlightCategory; label: string }>
 
+function confidenceLabel(confidence: number | undefined): string | null {
+  return typeof confidence === 'number' && Number.isFinite(confidence) && confidence >= 0 && confidence <= 1
+    ? `${(confidence * 100).toFixed(1)}%`
+    : null
+}
+
 export function SourceEvidence({ source }: { source: Source }) {
   const [visible, setVisible] = useState<HighlightCategory[]>(categories.map(category => category.id))
   const page = source.evidence
@@ -36,17 +42,20 @@ export function SourceEvidence({ source }: { source: Source }) {
                 aria-hidden="true" style={{
                   left: `${region.x * 100}%`, top: `${region.y * 100}%`,
                   width: `${region.width * 100}%`, height: `${region.height * 100}%`,
-                }} />)}
+                }}>
+                {confidenceLabel(region.confidence) && <span className="invoice-highlight-confidence">{confidenceLabel(region.confidence)}</span>}
+              </span>)}
           </div>
           <figcaption className="invoice-muted">Page {source.page} · {source.terms ? 'Sample field highlights' : 'Source preview'}</figcaption>
         </figure>}
         <div className="invoice-evidence-fields">
           <h3>Extracted fields</h3>
+          {page.regions.some(region => confidenceLabel(region.confidence)) && <p className="invoice-confidence-note">Percentages show Azure field extraction confidence, not a guarantee of accuracy.</p>}
           {categories.filter(category => page.regions.some(region => region.category === category.id)).map(category => <section key={category.id} data-category={category.id}>
             <h4><span className="invoice-swatch" aria-hidden="true" />{category.label}</h4>
             <dl>
               {page.regions.filter(region => region.category === category.id).map((region, index) =>
-                <div key={index}><dt>{region.label}</dt><dd>{region.value}</dd></div>)}
+                <div key={index}><dt>{region.label}{confidenceLabel(region.confidence) && <span className="invoice-field-confidence"> · Confidence {confidenceLabel(region.confidence)}</span>}</dt><dd>{region.value}</dd></div>)}
               {category.id === 'amount' && source.currency && <div><dt>Currency</dt><dd>{source.currency}</dd></div>}
             </dl>
           </section>)}

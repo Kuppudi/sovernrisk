@@ -6,6 +6,7 @@ import os
 from dataclasses import dataclass
 
 from azure.cosmos import CosmosClient
+from dotenv import load_dotenv
 
 
 @dataclass(frozen=True)
@@ -16,6 +17,7 @@ class VegaActiveRelease:
 
 class VegaProjectStore:
     def __init__(self) -> None:
+        load_dotenv()
         endpoint = os.getenv("COSMOS_ENDPOINT", "").strip()
         key = os.getenv("COSMOS_KEY", "").strip()
         database = os.getenv("COSMOS_DATABASE", "").strip()

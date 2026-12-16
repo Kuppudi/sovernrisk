@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { request } from '../services/api'
 
 type Source = { id: string; title: string; url: string; page?: number; date?: string }
-type Answer = { answer: string; sources: Source[]; mode: 'generated' | 'sources' }
+type Quality = { confidence: number | null; confidence_status: 'not_calibrated'; citation_reference_score: number | null; citation_references: number; resolved_citation_references: number }
+type Answer = { answer: string; sources: Source[]; mode: 'generated' | 'sources'; quality?: Quality }
 type Turn = { question: string; answer?: Answer; error?: string }
 
 export function CountryResearchChat({ iso3, country, available }: { iso3: string; country: string; available: boolean }) {
@@ -32,6 +33,13 @@ export function CountryResearchChat({ iso3, country, available }: { iso3: string
             const source = turn.answer?.sources.find(item => `[${item.id}]` === part)
             return source ? <a key={i} href={source.url} target="_blank" rel="noreferrer" title={source.title}>{part}</a> : part
           })}</p>
+          <div className="vega-chat-quality">
+            <strong>Answer confidence: not calibrated</strong>
+            {turn.answer.quality?.citation_reference_score != null && <span> · Citation reference check: {turn.answer.quality.citation_reference_score}% ({turn.answer.quality.resolved_citation_references}/{turn.answer.quality.citation_references})</span>}
+              {turn.answer.quality && turn.answer.quality.citation_reference_score == null && <span> · Citation reference check: unavailable (no inline citations)</span>}
+              {!turn.answer.quality && <span> · Citation reference check: unavailable</span>}
+            <p>This checks citation IDs only, not whether sources support the answer or whether it is correct. Review the sources.</p>
+          </div>
           {turn.answer.sources.length > 0 && <details>
             <summary>{turn.answer.mode === 'sources' ? 'Source-backed summary · ' : ''}Sources ({turn.answer.sources.length})</summary>
             <ul>{turn.answer.sources.map(source => <li key={source.id}>

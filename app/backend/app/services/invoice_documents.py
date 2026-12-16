@@ -144,10 +144,14 @@ def invoice_record(filename: str, kind: str, mime: str, result: dict) -> dict:
                     continue
                 category, label = FIELD_TYPES[name]
                 bounds = field.get("boundingRegions") or [{}]
+                confidence = field.get("confidence")
+                confidence_data = ({"confidence": confidence}
+                                   if isinstance(confidence, (int, float)) and not isinstance(confidence, bool)
+                                   and math.isfinite(confidence) and 0 <= confidence <= 1 else {})
                 for box in bounds[:4]:
                     page = box.get("pageNumber", 1)
                     regions.append({"category": category, "label": label, "value": field["content"][:320],
-                                    "page": page, **_visible_box(box, dimensions.get(page, {}))})
+                                    "page": page, **confidence_data, **_visible_box(box, dimensions.get(page, {}))})
     return {
         "fileName": filename, "format": kind, "mime": mime, "reviewed": False,
         "invoiceNumber": ", ".join(dict.fromkeys(invoice_numbers))[:200],

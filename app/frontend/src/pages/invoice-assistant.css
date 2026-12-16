@@ -240,6 +240,19 @@
   background: var(--highlight-fill);
   pointer-events: none;
 }
+.invoice-highlight-confidence {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  padding: 1px 3px;
+  border-radius: 2px 2px 0 0;
+  background: var(--highlight);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
 .invoice-swatch {
   display: inline-block;
   flex: none;
@@ -261,6 +274,8 @@
 .invoice-evidence-fields dl { display: grid; gap: 3px; margin: 0; }
 .invoice-evidence-fields dt { color: var(--invoice-muted); font-size: 12px; }
 .invoice-evidence-fields dd { margin: 0; font-size: 13px; line-height: 1.4; }
+.invoice-confidence-note { margin: 4px 0; color: var(--invoice-muted); font-size: 11px; }
+.invoice-field-confidence { font-weight: 600; }
 .invoice-extracted-text { white-space: pre-wrap; }
 .invoice-print { display: none; }
 .site-header .site-invoice-link { margin-inline-start: auto; color: #1454c3; font-weight: 600; }

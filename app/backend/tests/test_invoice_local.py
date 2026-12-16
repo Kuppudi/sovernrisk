@@ -11,6 +11,7 @@ from backend.app.main import app as shared_app
 from backend.app.api import invoices as local
 from backend.app.services import invoice_azure as azure
 from backend.app.services.invoice_azure import InvoiceSettings
+from backend.app.services.invoice_documents import invoice_record
 
 
 class FakeStore:
@@ -50,6 +51,7 @@ class FakeModels:
             "pages": [{"pageNumber": 1, "width": 10, "height": 10}],
             "documents": [{"fields": {"InvoiceId": {
                 "content": "BPC-EXP-2026-209", "valueString": "BPC-EXP-2026-209",
+                "confidence": 0.931,
                 "boundingRegions": [{"pageNumber": 1, "polygon": [1, 2, 3, 2, 3, 4, 1, 4]}],
             }}}],
         }
@@ -90,6 +92,7 @@ def test_upload_review_and_both_chats_share_pinned_evidence(client):
     evidence = client.get(f"{uploads}/{identity}/evidence").json()
     assert evidence["regions"][0]["x"] == 0.1
     assert evidence["regions"][0]["category"] == "detail"
+    assert evidence["regions"][0]["confidence"] == 0.931
     query = {"message": "What is the total on BPC-EXP-2026-209?", "sourceIds": [identity]}
     knowledge = "/api/invoices/knowledge/messages"
     assert client.post(knowledge, json=query).json()["sourceIds"] == []
@@ -103,6 +106,15 @@ def test_upload_review_and_both_chats_share_pinned_evidence(client):
     assert reply.status_code == 200
     assert reply.json()["draft"]["items"][0]["unitPrice"] == "18.50"
     assert reply.json()["sourceIds"] == [identity]
+
+
+@pytest.mark.parametrize("confidence, expected", [(0, 0), (1, 1), (None, None), (-0.1, None), (1.1, None), (True, None), (float('nan'), None)])
+def test_invoice_record_preserves_only_valid_field_confidence(confidence, expected):
+    result = {"documents": [{"fields": {"InvoiceId": {"content": "INV-1", "confidence": confidence}}}]}
+    region = invoice_record("invoice.pdf", "pdf", "application/pdf", result)["regions"][0]
+    assert region.get("confidence") == expected
+    if expected is None:
+        assert "confidence" not in region
 
 
 def test_rejects_cross_site_and_reports_only_setting_names(client, monkeypatch):

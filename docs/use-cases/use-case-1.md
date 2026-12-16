@@ -1,3 +1,5 @@
+VEGA: Visual Economic and Geospatial Analytics
+
 # Use Case 1: Public finance and project funding review
 
 **Current implementation · December 2026**
