@@ -20,6 +20,10 @@ router = APIRouter(prefix="/api/vega/countries", tags=["Country research chat"])
 EVIDENCE = Path(__file__).resolve().parents[1] / "services/vega_evidence.json"
 MPO = "https://data360.worldbank.org/en/dataset/WB_MPO"
 TOOLKIT = "https://www.worldbank.org/en/programs/debt-toolkit/mtds"
+OPERATION_LIMIT = 20
+GRANT_TERMS = {"grant", "grants"}
+GRANT_DETAIL_TERMS = {"amount", "approval", "approved", "awarded", "authorized", "authorised"}
+YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 FUNDERS = {
     "world bank": "World Bank",
     "ibrd": "World Bank",
@@ -36,9 +40,12 @@ class ChatQuestion(BaseModel):
     previous_question: str = Field(default="", max_length=1000)
 
 
-def _response(answer: str, sources: list[dict], mode: str) -> dict:
-    return {"answer": answer, "sources": sources, "mode": mode,
-            "quality": citation_diagnostics(answer, sources)}
+def _response(answer: str, sources: list[dict], mode: str, evidence: dict | None = None) -> dict:
+    response = {"answer": answer, "sources": sources, "mode": mode,
+                "quality": citation_diagnostics(answer, sources)}
+    if evidence is not None:
+        response["structured_evidence"] = evidence
+    return response
 
 
 def _requested_funder(question: str) -> str | None:
@@ -70,6 +77,76 @@ def _is_list_request(question: str) -> bool:
     )
 
 
+def _city_evidence(row, city):
+    if not city:
+        return None
+    for field in ("title", "description"):
+        text = row.get(field) or ""
+        match = re.search(re.escape(city), text, re.IGNORECASE)
+        if match:
+            return text[max(0, match.start() - 35):match.end() + 35]
+    return None
+
+
+def _operation_response(store, iso3, country_name, release_id, funder, active_only, city):
+    matches = store.list_operations(
+        iso3=iso3, release_id=release_id, funder=funder, active_only=active_only,
+        city=city, limit=OPERATION_LIMIT + 1,
+    )
+    operations = matches[:OPERATION_LIMIT]
+    has_more = len(matches) > OPERATION_LIMIT
+    evidence = {
+        "kind": "operation_list", "iso3": iso3, "release_id": release_id,
+        "filters": {"funder": funder, "active_only": active_only, "city": city},
+        "limit": OPERATION_LIMIT, "has_more": has_more, "operations": [],
+    }
+    filters = [f"funder {funder}"]
+    if active_only:
+        filters.append("status Active")
+    if city:
+        filters.append(f"city '{city}'")
+    scope = f"in the active VEGA release ({', '.join(filters)})."
+    if not operations:
+        return _response(f"No operations matched this request {scope}", [], "sources", evidence)
+
+    reports_by_operation = {}
+    for report in store.list_reports(iso3=iso3, release_id=release_id):
+        if report.get("source_url"):
+            reports_by_operation.setdefault(report.get("operation_id"), report)
+    lines = []
+    sources = []
+    for row in operations:
+        title = row.get("title") or "Untitled"
+        source_id = row.get("source_id") or "unknown"
+        record_type = row.get("record_type") or ""
+        status = row.get("status") or "Unknown"
+        citation = None
+        if row.get("source_url"):
+            citation = f"R{len(sources) + 1}"
+            sources.append({"id": citation, "title": title, "url": row["source_url"], "text": "Operation source"})
+        line = f"- {title} ({record_type.upper()} {source_id}, status: {status})"
+        lines.append(f"{line} [{citation}]" if citation else line)
+        evidence["operations"].append({
+            "iso3": row.get("iso3"), "funders": row.get("funders"), "title": title,
+            "source_id": source_id, "record_type": record_type, "status": status,
+            "url": row.get("source_url"), "citation": citation, "city_evidence": _city_evidence(row, city),
+        })
+        report = reports_by_operation.get(row.get("record_id"))
+        if report:
+            sources.append({
+                "id": f"R{len(sources) + 1}", "title": report.get("title") or "Linked report",
+                "url": report["source_url"],
+                "text": (report.get("report_type") or "Report")
+                + (f", date {report['date']}" if report.get("date") else ""),
+            })
+    if has_more:
+        lead = f"Showing the first {len(operations)} {funder} operations for {country_name} {scope}"
+        lead += " More matches are available."
+    else:
+        lead = f"Found {len(operations)} {funder} operations for {country_name} {scope}"
+    return _response(lead + "\n" + "\n".join(lines), sources, "sources", evidence)
+
+
 @router.post("/{iso3}/chat")
 def chat(iso3: ISO3, body: ChatQuestion):
     settings = get_settings()
@@ -92,75 +169,24 @@ def chat(iso3: ISO3, body: ChatQuestion):
             active = store.active_release() if store.available else None
             if active and (not active.countries or iso3 in active.countries):
                 city = _requested_city(body.question)
-                active_only = "active" in body.question.lower()
-                operations = store.list_operations(
-                    iso3=iso3,
-                    release_id=active.release_id,
-                    funder=funder,
-                    active_only=active_only,
-                    city=city,
-                    limit=20,
+                active_only = bool(re.search(r"\bactive\b", body.question, re.IGNORECASE))
+                return _operation_response(
+                    store, iso3, country["country"], active.release_id, funder, active_only, city,
                 )
-                reports = store.list_reports(iso3=iso3, release_id=active.release_id)
-                reports_by_operation = {}
-                for report in reports:
-                    reports_by_operation.setdefault(report.get("operation_id"), []).append(report)
-                filters = [f"funder {funder}"]
-                if active_only:
-                    filters.append("status Active")
-                if city:
-                    filters.append(f"city '{city}'")
-                if not operations:
-                    return _response(
-                            "No operations matched this request in the active VEGA project release "
-                            f"({', '.join(filters)}).",
-                        [], "sources",
-                    )
-                lines = [
-                    (
-                        f"- {row.get('title', 'Untitled')} ({row.get('record_type', '').upper()} "
-                        f"{row.get('source_id', 'unknown')}, status: {row.get('status') or 'Unknown'})"
-                    )
-                    for row in operations
-                ]
-                sources = []
-                for index, row in enumerate(operations, start=1):
-                    source_url = row.get("source_url")
-                    if source_url:
-                        sources.append({
-                            "id": f"R{index}",
-                            "title": row.get("title") or row.get("source_id") or "Operation",
-                            "url": source_url,
-                            "text": "Operation source",
-                        })
-                    linked = reports_by_operation.get(row.get("record_id")) or []
-                    if linked:
-                        report = linked[0]
-                        sources.append({
-                            "id": f"R{len(sources) + 1}",
-                            "title": report.get("title") or "Linked report",
-                            "url": report.get("source_url"),
-                            "text": (
-                                f"{report.get('report_type') or 'Report'}"
-                                + (f", date {report.get('date')}" if report.get("date") else "")
-                            ),
-                        })
-                answer = (
-                    f"Found {len(operations)} {funder} operations for {country['country']} "
-                    f"in the active VEGA release ({', '.join(filters)}).\n"
-                    + "\n".join(lines)
-                )
-                return _response(answer, sources, "sources")
 
     year = snapshot["outlook_year"]
+    profile_year = snapshot.get("profile_year", year - 2)
     figures = []
-    for field, period, label in [("prior_debt", year - 3, "historical"),
-                              ("government_debt_pct_gdp", year - 2, "historical"),
+    debt_facts = []
+    for field, period, label in [("prior_debt", profile_year - 1, "historical"),
+                              ("government_debt_pct_gdp", profile_year, "historical"),
                               ("starting_debt", year - 1, "World Bank estimate"),
                               ("baseline", year, "World Bank projection")]:
         value = country.get(field)
         if value is not None:
             figures.append(f"{period}: {value:.1f}% of GDP ({label})")
+            debt_facts.append({"field": field, "year": period, "value": value,
+                               "unit": "percent_of_gdp", "period_type": label})
     score = country.get("risk_score")
     score_note = ("The risk score is unavailable because one or more inputs are missing."
                   if score is None else
@@ -183,6 +209,8 @@ def chat(iso3: ISO3, body: ChatQuestion):
         pass
     terms = set(tokens(body.question))
     previous = set(tokens(body.previous_question))
+    grant_detail_question = bool(terms & GRANT_TERMS and terms & GRANT_DETAIL_TERMS)
+    requested_years = set(YEAR.findall(body.question))
     matches = []
     today = date.today().isoformat()
     for report in reports:
@@ -193,11 +221,19 @@ def chat(iso3: ISO3, body: ChatQuestion):
         except (KeyError, ValueError):
             continue
         for chunk in report["chunks"]:
-            words = set(tokens(chunk.get("topics", "") + " " + chunk["text"]))
-            weight = 3 * len(terms & words) + len(previous & words)
+            passage = chunk["text"]
+            passage_words = set(tokens(passage))
+            if grant_detail_question and (
+                not passage_words & GRANT_TERMS or not requested_years.issubset(YEAR.findall(passage))
+            ):
+                continue
+            topic_only = set(tokens(chunk.get("topics", ""))) - passage_words
+            # Prefer passages that actually discuss the query terms over topic metadata.
+            weight = (3 * len(terms & passage_words) + len(terms & topic_only)
+                      + len(previous & (passage_words | topic_only)))
             if weight:
                 matches.append((weight, {"title": report["title"], "date": report["document_date"],
-                    "page": chunk["page"], "text": chunk["text"][:1100], "url": f"{url}#page={chunk['page']}"}))
+                    "page": chunk["page"], "text": passage[:1100], "url": f"{url}#page={chunk['page']}"}))
     seen = set()
     for _, source in sorted(matches, key=lambda pair: pair[0], reverse=True):
         if source["url"] in seen:
@@ -207,6 +243,11 @@ def chat(iso3: ISO3, body: ChatQuestion):
         if len(sources) == 4:
             break
     has_country_report = len(sources) > 1
+    if grant_detail_question and not has_country_report:
+        return _response(
+            "The available sources contain insufficient evidence to confirm the requested grant amount or its approval.",
+            [], "sources",
+        )
     help_question = bool(terms & {"help", "assist", "assistance", "support", "options", "recommend"})
     if help_question:
         sources.append({"id": f"R{len(sources) + 1}", "title": "World Bank debt management toolkit",
@@ -225,10 +266,20 @@ def chat(iso3: ISO3, body: ChatQuestion):
         except HTTPException:
             pass  # The verified figures and sources remain available if generation fails.
 
+    if grant_detail_question:
+        report_source = sources[1]
+        return _response(
+            f"From the country sources: {report_source['text']} [{report_source['id']}]",
+            sources, "sources",
+        )
+
     if terms & {"score", "risk", "rating"}:
         answer = f"{score_note} [R1]"
+        facts = [{"field": "risk_score", "year": profile_year, "value": score,
+                  "unit": "out_of_100", "period_type": "relative debt pressure"}] if score is not None else []
     else:
         answer = f"{debt_note} [R1]"
+        facts = debt_facts
     if has_country_report and (help_question or set(body.question.lower().split()) & {"why"}
                                or terms & {"driving", "drivers", "pressure", "interest", "refinancing", "borrowing", "coming", "from"}):
         answer += f"\n\nFrom the country sources: {sources[1]['text']} [{sources[1]['id']}]"
@@ -237,4 +288,7 @@ def chat(iso3: ISO3, body: ChatQuestion):
     if help_question:
         answer += ("\n\nOne option to explore is comparing the cost and risk of different borrowing strategies. "
                    f"The toolkit describes how to do that. [{sources[-1]['id']}]")
-    return _response(answer, sources, "sources")
+    return _response(answer, sources, "sources", {
+        "kind": "snapshot_facts", "iso3": iso3, "edition": snapshot.get("edition"), "citation": "R1",
+        "facts": facts,
+    })

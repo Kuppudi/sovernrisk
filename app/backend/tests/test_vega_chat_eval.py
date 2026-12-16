@@ -24,11 +24,30 @@ reviewer = importlib.util.module_from_spec(review_spec)
 review_spec.loader.exec_module(reviewer)
 
 
+def hnd_snapshot_response(snapshot):
+    country = next(row for row in snapshot["countries"] if row["iso3"] == "HND")
+    field = "government_debt_pct_gdp"
+    value = country[field]
+    year = snapshot["profile_year"]
+    statement = f"{year}: {value:.1f}% of GDP (historical)"
+    return {
+        "answer": f"{statement} [R1]", "mode": "sources",
+        "sources": [{"id": "R1", "url": runner.MPO_URL, "text": statement,
+                     "title": f"World Bank MPO · {snapshot['edition_name']}"}],
+        "structured_evidence": {
+            "kind": "snapshot_facts", "iso3": "HND", "edition": snapshot["edition"], "citation": "R1",
+            "facts": [{"field": field, "value": value, "year": year, "unit": "percent_of_gdp",
+                       "period_type": "historical"}],
+        },
+    }
+
+
 class ScoringTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = runner.load_cases(runner.DEFAULT_CASES)
         cls.cases = {case["id"]: case for case in cls.data["cases"]}
+        cls.snapshot = json.loads((runner.ROOT / runner.SNAPSHOT_PATH).read_text(encoding="utf-8"))
 
     def test_reference_hashes_and_draft_metadata(self):
         self.assertEqual(self.data["status"], "draft_review_pending")
@@ -47,6 +66,47 @@ class ScoringTests(unittest.TestCase):
         self.assertFalse(result["passed"])
         self.assertFalse(result["checks"][0]["matched"])
         self.assertTrue(result["checks"][-1]["passed"])
+
+    def test_structured_snapshot_rejects_wrong_evidence_with_valid_citation_id(self):
+        case = self.cases["hnd-debt-2025"]
+        response = hnd_snapshot_response(self.snapshot)
+        self.assertTrue(runner.score_case(case, response, self.snapshot)["passed"])
+        for field, wrong_value in (("year", 2027), ("unit", "out_of_100"), ("value", 45.4)):
+            with self.subTest(field=field):
+                incorrect = deepcopy(response)
+                incorrect["structured_evidence"]["facts"][0][field] = wrong_value
+                checks = runner.score_case(case, incorrect, self.snapshot)["checks"]
+                self.assertTrue(next(c for c in checks if c["kind"] == "citation_integrity")["passed"])
+                self.assertFalse(checks[-1]["passed"])
+        response["sources"][0]["url"] = "https://example.org"
+        self.assertFalse(runner.score_case(case, response, self.snapshot)["checks"][-1]["passed"])
+
+    def test_operation_evidence_checks_scope_links_and_cap_disclosure(self):
+        filters = {"funder": "World Bank", "active_only": True, "city": "Hanoi"}
+        case = {"id": "vnm-operations", "country": "VNM", "question": "List active World Bank projects in city Hanoi",
+                "must_have": [], "must_not_have": [], "citation_required": True, "operation_filters": filters}
+        response = {
+            "answer": "Showing the first 1 World Bank operation. More matches are available.\n"
+                      "- Water (PROJECT P123, status: Active) [R1]",
+            "sources": [{"id": "R1", "url": "https://example.org/P123"}], "mode": "sources",
+            "structured_evidence": {
+                "kind": "operation_list", "iso3": "VNM", "release_id": "test",
+                "filters": filters, "limit": 1, "has_more": True,
+                "operations": [{"iso3": "VNM", "funders": ["World Bank"], "title": "Water",
+                                "record_type": "project", "source_id": "P123", "status": "Active",
+                                "citation": "R1", "url": "https://example.org/P123",
+                                "city_evidence": "Water improvements near Hanoi"}],
+            },
+        }
+        self.assertTrue(runner.score_case(case, response)["passed"])
+        for field, wrong_value in (("iso3", "BRA"), ("funders", ["ADB"]), ("status", "Closed"),
+                                   ("city_evidence", "Ho Chi Minh City"), ("url", "https://example.org/P456")):
+            with self.subTest(field=field):
+                incorrect = deepcopy(response)
+                incorrect["structured_evidence"]["operations"][0][field] = wrong_value
+                self.assertFalse(runner.score_case(case, incorrect)["passed"])
+        response["answer"] = response["answer"].replace(" More matches are available.", "")
+        self.assertFalse(runner.score_case(case, response)["passed"])
 
     def test_must_not_and_multiple_facts(self):
         answer = "Score 43/100 is a relative comparison of debt pressure. It is a probability of default [R1]."
@@ -239,7 +299,8 @@ class FakeHandler(BaseHTTPRequestHandler):
             payload = b'not-json'
         else:
             self.send_response(200)
-            payload = json.dumps({"answer": "2025: 45.4% [R1]", "sources": [{"id": "R1"}], "mode": "sources"}).encode()
+            snapshot = json.loads((runner.ROOT / runner.SNAPSHOT_PATH).read_text(encoding="utf-8"))
+            payload = json.dumps(hnd_snapshot_response(snapshot)).encode()
         self.end_headers()
         self.wfile.write(payload)
 

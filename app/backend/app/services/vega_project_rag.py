@@ -58,7 +58,8 @@ class VegaProjectStore:
         if not self._rows:
             return []
         query = (
-            "SELECT c.record_id, c.record_type, c.source_id, c.source_url, c.title, c.provider, c.status, c.description "
+            "SELECT c.record_id, c.record_type, c.source_id, c.source_url, c.title, c.provider, c.status, "
+            "c.iso3, c.funders, c.description "
             "FROM c WHERE c.iso3 = @iso3 AND c.release_id = @release "
             "AND (c.record_type = 'project' OR c.record_type = 'program') "
             "AND ARRAY_CONTAINS(c.funders, @funder)"

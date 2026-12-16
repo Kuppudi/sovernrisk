@@ -15,6 +15,13 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CASES = Path(__file__).with_name("cases.json")
+SNAPSHOT_PATH = "app/frontend/public/vega/risk.json"
+MPO_URL = "https://data360.worldbank.org/en/dataset/WB_MPO"
+SNAPSHOT_FIELDS = {
+    "government_debt_pct_gdp": ("profile_year", "percent_of_gdp", "historical"),
+    "baseline": ("outlook_year", "percent_of_gdp", "World Bank projection"),
+    "risk_score": ("profile_year", "out_of_100", "relative debt pressure"),
+}
 CITATION = re.compile(r"\[(R\d+)\]", re.IGNORECASE)
 SOURCE_ID = re.compile(r"R\d+", re.IGNORECASE)
 FLAGS = re.IGNORECASE | re.DOTALL
@@ -46,6 +53,15 @@ def load_cases(path):
                 re.compile(pattern, FLAGS)
         if any(not rule.get("source") for rule in case["must_have"]):
             raise ValueError("Must-have rules require a reference source")
+        if "snapshot_field" in case and (
+            case["snapshot_field"] not in SNAPSHOT_FIELDS
+            or not any(item["path"] == SNAPSHOT_PATH for item in data["provenance"])
+        ):
+            raise ValueError("A supported snapshot field and snapshot fingerprint are required")
+        if "operation_filters" in case and (
+            "snapshot_field" in case or not valid_operation_filters(case["operation_filters"])
+        ):
+            raise ValueError("A project case requires funder, active_only and city filters")
     return data
 
 
@@ -64,8 +80,126 @@ def verify_provenance(data, root=ROOT):
     return results
 
 
-def score_case(case, response):
-    """Return observable pattern/citation checks, not a judgment of correctness."""
+def check_snapshot_fact(case, response, snapshot):
+    field = case["snapshot_field"]
+    country = next((row for row in snapshot["countries"] if row["iso3"] == case["country"]), None)
+    year_key, unit, period_type = SNAPSHOT_FIELDS[field]
+    year = snapshot[year_key]
+    value = country.get(field) if country else None
+    evidence = response.get("structured_evidence")
+    evidence = evidence if isinstance(evidence, dict) else {}
+    facts = evidence.get("facts")
+    matching = [
+        fact for fact in facts if isinstance(fact, dict) and fact.get("field") == field
+    ] if isinstance(facts, list) else []
+    context_matches = (evidence.get("kind") == "snapshot_facts"
+                       and evidence.get("iso3") == case["country"]
+                       and evidence.get("edition") == snapshot["edition"])
+    fact_matches = (
+        type(value) in (int, float) and len(matching) == 1
+        and type(matching[0].get("value")) in (int, float)
+        and matching[0] == {"field": field, "year": year, "unit": unit,
+                            "period_type": period_type, "value": value}
+    )
+    statement = ""
+    if type(value) in (int, float):
+        statement = (f"The VEGA score is {value:.0f}/100" if field == "risk_score"
+                     else f"{year}: {value:.1f}% of GDP ({period_type})")
+    paragraph = response["answer"].split("\n\n", 1)[0]
+    shown = bool(statement and statement in paragraph)
+    citation = evidence.get("citation")
+    sources = [source for source in response["sources"] if isinstance(source, dict)
+               and source.get("id") == citation]
+    cited = bool(statement and citation and citation in CITATION.findall(paragraph) and len(sources) == 1
+                 and sources[0].get("url") == MPO_URL
+                 and sources[0].get("title") == f"World Bank MPO · {snapshot['edition_name']}"
+                 and statement in str(sources[0].get("text", "")))
+    return {
+        "kind": "structured_snapshot_evidence",
+        "description": f"Verify the {case['country']} {field} value, year, unit, display and cited MPO source",
+        "reference_source": f"{SNAPSHOT_PATH} · {case['country']} · {field} · {year}",
+        "passed": context_matches and fact_matches and shown and cited,
+        "expected": {"iso3": case["country"], "edition": snapshot["edition"],
+                     "field": field, "year": year, "unit": unit, "period_type": period_type, "value": value},
+        "observed_facts": matching,
+        "details": {"country_and_edition_match": context_matches, "fact_matches": fact_matches,
+                    "shown_in_answer": shown, "cites_matching_source": cited},
+    }
+
+
+def valid_operation_filters(filters):
+    return (
+        isinstance(filters, dict) and set(filters) == {"funder", "active_only", "city"}
+        and isinstance(filters["funder"], str) and bool(filters["funder"])
+        and isinstance(filters["active_only"], bool)
+        and (filters["city"] is None or isinstance(filters["city"], str) and bool(filters["city"]))
+    )
+
+
+def operation_row_matches(case, filters, row, linked_sources, lines_by_citation):
+    if not isinstance(row, dict):
+        return False
+    citation = row.get("citation")
+    title = row.get("title")
+    source_id = row.get("source_id")
+    status = row.get("status")
+    record_type = row.get("record_type")
+    if (not isinstance(citation, str) or not isinstance(title, str)
+            or not isinstance(source_id, str) or source_id in ("", "unknown")
+            or record_type not in ("project", "program")):
+        return False
+    expected_line = f"- {title} ({record_type.upper()} {source_id}, status: {status}) [{citation}]"
+    city = filters["city"]
+    excerpt = row.get("city_evidence")
+    return (
+        row.get("iso3") == case["country"]
+        and isinstance(row.get("funders"), list) and filters["funder"] in row["funders"]
+        and (not filters["active_only"] or status == "Active")
+        and (not city or isinstance(excerpt, str) and city.casefold() in excerpt.casefold())
+        and bool(row.get("url")) and linked_sources.get(citation) == row["url"]
+        and lines_by_citation.get(citation) == expected_line
+    )
+
+
+def check_operation_list(case, response, evidence):
+    filters = evidence.get("filters")
+    rows = evidence.get("operations")
+    limit = evidence.get("limit")
+    has_more = evidence.get("has_more")
+    scope_valid = (
+        evidence.get("kind") == "operation_list" and evidence.get("iso3") == case["country"]
+        and bool(evidence.get("release_id")) and valid_operation_filters(filters)
+        and filters == case.get("operation_filters", filters)
+    )
+    lines = response["answer"].splitlines()
+    lead = lines[0] if lines else ""
+    cap_valid = False
+    rows_match = False
+    if isinstance(rows, list) and type(limit) is int and limit > 0 and type(has_more) is bool:
+        if has_more:
+            cap_valid = len(rows) == limit and lead.startswith(f"Showing the first {limit} ")
+            cap_valid = cap_valid and "More matches are available." in lead
+        else:
+            expected_lead = f"Found {len(rows)} " if rows else "No operations matched "
+            cap_valid = len(rows) <= limit and lead.startswith(expected_lead)
+    if scope_valid and isinstance(rows, list):
+        linked_sources = {source.get("id"): source.get("url") for source in response["sources"]
+                          if isinstance(source, dict) and isinstance(source.get("id"), str)}
+        lines_by_citation = {citation: line for line in lines[1:] for citation in CITATION.findall(line)}
+        rows_match = (
+            len(rows) == len(lines_by_citation) == sum(line.startswith("- ") for line in lines[1:])
+            and all(operation_row_matches(case, filters, row, linked_sources, lines_by_citation) for row in rows)
+        )
+    return {
+        "kind": "structured_operation_evidence",
+        "description": "Check project list scope, returned row fields, operation citations and limit disclosure",
+        "passed": scope_valid and cap_valid and rows_match,
+        "details": {"scope_matches": scope_valid, "limit_disclosed": cap_valid, "rows_and_sources_match": rows_match},
+    }
+
+
+def score_case(case, response, snapshot=None):
+    """Return pattern, citation and structured evidence checks."""
     if not isinstance(response, dict) or not isinstance(response.get("answer"), str):
         raise ValueError("Response must be an object with a string answer")
     if not isinstance(response.get("sources"), list):
@@ -98,8 +232,21 @@ def score_case(case, response):
     checks.append({"kind": "citation_integrity", "description": "Inline references resolve to unique, well-formed source IDs",
                    "passed": not (unknown or duplicates or invalid_sources), "unknown_references": unknown,
                    "duplicate_source_ids": duplicates, "invalid_source_indexes": invalid_sources})
+    evidence = response.get("structured_evidence")
+    evidence = evidence if isinstance(evidence, dict) else {}
+    structured_status = "not_applicable"
+    if "snapshot_field" in case:
+        if response.get("mode") != "generated":
+            structured_status = "reference_unavailable"
+            if snapshot is not None:
+                checks.append(check_snapshot_fact(case, response, snapshot))
+                structured_status = "checked"
+    elif "operation_filters" in case or evidence.get("kind") == "operation_list":
+        checks.append(check_operation_list(case, response, evidence))
+        structured_status = "checked"
     return {"case_id": case["id"], "country": case["country"], "question": case["question"],
-            "checks": checks, "passed": all(check["passed"] for check in checks),
+            "checks": checks, "structured_evidence_status": structured_status,
+            "passed": all(check["passed"] for check in checks),
             "manual_review_required": True}
 
 
@@ -115,6 +262,9 @@ def call_chat(base_url, case, timeout):
 
 
 def evaluate(base_url, data, timeout, provenance):
+    snapshot = None
+    if any(item["path"] == SNAPSHOT_PATH and item["matches"] for item in provenance):
+        snapshot = json.loads((ROOT / SNAPSHOT_PATH).read_text(encoding="utf-8"))
     results = []
     for case in data["cases"]:
         http = None
@@ -123,7 +273,7 @@ def evaluate(base_url, data, timeout, provenance):
             if not 200 <= http["status"] < 300:
                 raise ValueError(f"HTTP status {http['status']}")
             response = json.loads(http["body"])
-            result = score_case(case, response)
+            result = score_case(case, response, snapshot)
             result["response"] = response
         except (URLError, OSError, ValueError, TimeoutError) as exc:
             result = {"case_id": case["id"], "country": case["country"], "question": case["question"],
@@ -133,6 +283,7 @@ def evaluate(base_url, data, timeout, provenance):
             result["http"] = http
         results.append(result)
     checks = [check for result in results for check in result["checks"]]
+    structured_checks = [check for check in checks if check["kind"].startswith("structured_")]
     return {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "base_url": base_url,
@@ -141,10 +292,12 @@ def evaluate(base_url, data, timeout, provenance):
         "provenance_scope": "Local reference files only; server data and other retrieval sources are not verified.",
         "provenance": provenance,
         "manual_review_required": True,
-        "summary": {"label": "Automated pattern and citation-ID checks only; not correctness or groundedness",
+        "summary": {"label": "Automated pattern, citation-ID and structured evidence checks",
                     "cases_total": len(results), "cases_all_checks_passed": sum(result["passed"] for result in results),
                     "cases_with_errors": sum("error" in result for result in results),
-                    "checks_total": len(checks), "checks_passed": sum(check["passed"] for check in checks)},
+                    "checks_total": len(checks), "checks_passed": sum(check["passed"] for check in checks),
+                    "structured_checks_total": len(structured_checks),
+                    "structured_checks_passed": sum(check["passed"] for check in structured_checks)},
         "cases": results,
     }
 
@@ -183,6 +336,8 @@ def main(argv=None):
     print(f"Automated checks: {summary['checks_passed']}/{summary['checks_total']}; "
           f"cases passing all checks: {summary['cases_all_checks_passed']}/{summary['cases_total']}; "
           f"errors: {summary['cases_with_errors']}. Manual review required.")
+    if summary.get("structured_checks_total"):
+        print(f"Structured evidence checks: {summary['structured_checks_passed']}/{summary['structured_checks_total']}.")
     print(f"Report: {args.output}")
     return 0 if all(case["passed"] for case in report["cases"]) else 1
 
