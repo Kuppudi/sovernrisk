@@ -32,7 +32,15 @@ def authorized_grant(
     project_id: str, procurement_id: str, lot_id: str,
     identity: Annotated[str | None, Header(alias="X-RFP-Demo-Persona")] = None,
 ) -> Grant:
-    return workspace.authorize(identity, (project_id, procurement_id, lot_id))
+    grant = workspace.grants.get(identity or "")
+    if grant is None:
+        raise HTTPException(401, "Select a demo persona.")
+    # A valid demo persona still needs access to the project and lot in the URL.
+    if (project_id, procurement_id, lot_id) != (
+        workspace.sample.project.id, workspace.sample.procurement.id, grant.lot_id,
+    ):
+        raise HTTPException(404, "Workspace unavailable.")
+    return grant
 
 
 Access = Annotated[Grant, Depends(authorized_grant)]

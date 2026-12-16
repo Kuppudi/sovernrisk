@@ -1,13 +1,9 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { request, type Answer, type Citation, type Demo, type Workspace } from './api'
 import './styles.css'
 
 type Exchange = { question: string; answer: Answer }
-
-function message(error: unknown) {
-  return error instanceof Error ? error.message : 'The request could not be completed.'
-}
 
 function App() {
   const [demo, setDemo] = useState<Demo>()
@@ -18,7 +14,7 @@ function App() {
     const controller = new AbortController()
     request<Demo>('/api/rfp/demo', undefined, { signal: controller.signal })
       .then(data => { setPersona(data.personas[0].id); setDemo(data) })
-      .catch(error => { if (!controller.signal.aborted) setError(message(error)) })
+      .catch((error: Error) => { if (!controller.signal.aborted) setError(error.message) })
     return () => controller.abort()
   }, [])
 
@@ -33,6 +29,7 @@ function App() {
         </label>}
       </div>
     </header>
+    {/* Start fresh on a persona change so the last bidder's view can't carry over. */}
     {demo ? <ProjectWorkspace key={persona} path={demo.path} persona={persona} />
       : <main className="shell"><p role={error ? 'alert' : 'status'}>{error || 'Loading workspace…'}</p></main>}
   </>
@@ -54,7 +51,7 @@ function ProjectWorkspace({ path, persona }: { path: string; persona: string }) 
   useEffect(() => {
     const controller = new AbortController()
     request<Workspace>(path, persona, { signal: controller.signal }).then(setWorkspace)
-      .catch(error => { if (!controller.signal.aborted) setWorkspaceError(message(error)) })
+      .catch((error: Error) => { if (!controller.signal.aborted) setWorkspaceError(error.message) })
     return () => {
       controller.abort()
       sourceRequest.current?.abort()
@@ -65,13 +62,16 @@ function ProjectWorkspace({ path, persona }: { path: string; persona: string }) 
     if (source && !dialog.current?.open) dialog.current?.showModal()
   }, [source])
 
-  async function update(suffix: string, method: string, label: string) {
-    setChange(label)
+  async function saveRequirement(requirementId?: string) {
+    setChange(requirementId ?? 'import')
     setWorkspaceError('')
     try {
-      setWorkspace(await request<Workspace>(path + suffix, persona, { method }))
+      const updated = requirementId
+        ? await request<Workspace>(path + '/requirements/' + requirementId + '/review', persona, { method: 'PUT' })
+        : await request<Workspace>(path + '/sample', persona, { method: 'POST' })
+      setWorkspace(updated)
     } catch (error) {
-      setWorkspaceError(message(error))
+      setWorkspaceError(error instanceof Error ? error.message : 'Could not update the solicitation.')
     } finally {
       setChange('')
     }
@@ -89,13 +89,14 @@ function ProjectWorkspace({ path, persona }: { path: string; persona: string }) 
       setExchanges(previous => [...previous, { question: trimmed, answer }])
       setQuestion('')
     } catch (error) {
-      setChatError(message(error))
+      setChatError(error instanceof Error ? error.message : 'Could not get an answer.')
     } finally {
       setPendingQuestion('')
     }
   }
 
   async function openSource(citation: Citation, fromChat = false) {
+    // Ask the API for the source so it can check access again.
     sourceRequest.current?.abort()
     const controller = new AbortController()
     sourceRequest.current = controller
@@ -104,13 +105,8 @@ function ProjectWorkspace({ path, persona }: { path: string; persona: string }) 
     try {
       setSource(await request<Citation>(path + '/sources/' + citation.id, persona, { signal: controller.signal }))
     } catch (error) {
-      if (!controller.signal.aborted) setError(message(error))
+      if (!controller.signal.aborted) setError(error instanceof Error ? error.message : 'Could not open the source.')
     }
-  }
-
-  function submit(event: FormEvent) {
-    event.preventDefault()
-    void ask(question)
   }
 
   if (!workspace) return <main className="shell"><p role={workspaceError ? 'alert' : 'status'}>
@@ -138,7 +134,7 @@ function ProjectWorkspace({ path, persona }: { path: string; persona: string }) 
           <div className="section-head">
             <div><h2>Solicitation</h2><p>{workspace.source_title}</p></div>
             {workspace.can_review && !workspace.imported &&
-              <button className="primary" disabled={!!change} onClick={() => void update('/sample', 'POST', 'import')}>
+              <button className="primary" disabled={!!change} onClick={() => void saveRequirement()}>
                 {change === 'import' ? 'Importing…' : 'Import sample'}
               </button>}
           </div>
@@ -153,7 +149,7 @@ function ProjectWorkspace({ path, persona }: { path: string; persona: string }) 
                 <button className="source" onClick={() => void openSource(row.citation)}>View {row.citation.section}</button>
                 {workspace.can_review && row.status === 'Pending review' &&
                   <button className="secondary" disabled={!!change}
-                    onClick={() => void update('/requirements/' + row.id + '/review', 'PUT', row.id)}>
+                    onClick={() => void saveRequirement(row.id)}>
                     {change === row.id ? 'Saving…' : 'Mark reviewed'}
                   </button>}
               </div>
@@ -206,7 +202,7 @@ function ProjectWorkspace({ path, persona }: { path: string; persona: string }) 
             disabled={!!pendingQuestion} onClick={() => void ask(prompt)}>{prompt}</button>)}
         </div>}
         {chatError && <p className="alert" role="alert">{chatError}</p>}
-        <form className="composer" onSubmit={submit}>
+        <form className="composer" onSubmit={event => { event.preventDefault(); void ask(question) }}>
           <label htmlFor="question" className="visually-hidden">Question</label>
           <input id="question" value={question} maxLength={400} disabled={!!pendingQuestion}
             onChange={event => setQuestion(event.target.value)} placeholder="Ask about this lot…" />

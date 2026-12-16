@@ -13,6 +13,7 @@ from schemas import (
     Citation,
     Envelope,
     Persona,
+    Requirement,
     ReviewedRequirement,
     ReviewState,
     Sample,
@@ -30,8 +31,7 @@ class Grant:
     vendor_id: str | None = None
 
 
-def question_key(question: str) -> str:
-    return " ".join(re.findall(r"\w+", question.casefold()))
+QUESTION_WORDS = re.compile(r"\w+")
 
 
 class DemoWorkspace:
@@ -53,49 +53,34 @@ class DemoWorkspace:
         self.reviewed: set[str] = set()
         self.lock = RLock()
 
-    def authorize(self, identity: str | None, scope: tuple[str, str, str]) -> Grant:
-        grant = self.grants.get(identity or "")
-        if grant is None:
-            raise HTTPException(401, "Select a demo persona.")
-        if scope != (self.sample.project.id, self.sample.procurement.id, grant.lot_id):
-            raise HTTPException(404, "Workspace unavailable.")
-        return grant
-
-    def may_read_bid(self, grant: Grant, bid: BidderResponse) -> bool:
-        if grant.lot_id != bid.lot_id:
-            return False
-        if grant.vendor_id:
-            return grant.vendor_id == bid.vendor_id
-        if grant.envelope != bid.envelope:
-            return False
+    def visible_records(
+        self, grant: Grant, *, include_pending: bool = False,
+    ) -> tuple[list[Requirement], list[BidderResponse]]:
+        # The workspace, answers, and source previews all use this same filter.
+        requirements = [
+            row for row in self.sample.requirements
+            if self.imported and (row.id in self.reviewed or (include_pending and grant.review))
+        ]
         procurement = self.sample.procurement
-        if bid.envelope == Envelope.technical:
-            return procurement.technical_open
-        return procurement.financial_open
-
-    def visible_bids(self, grant: Grant) -> tuple[BidderResponse, ...]:
-        return tuple(bid for bid in self.sample.bids if self.may_read_bid(grant, bid))
-
-    def answer_sources(self, grant: Grant):
-        if self.imported:
-            for item in self.sample.requirements:
-                if item.id in self.reviewed:
-                    yield item.citation, item.questions
-        for bid in self.visible_bids(grant):
-            yield bid.citation, bid.questions
+        open_envelopes = {
+            Envelope.technical: procurement.technical_open,
+            Envelope.financial: procurement.financial_open,
+        }
+        bids: list[BidderResponse] = []
+        for bid in self.sample.bids:
+            if bid.lot_id != grant.lot_id:
+                continue
+            if grant.vendor_id:
+                # A bidder can still see their own sealed submission.
+                if bid.vendor_id == grant.vendor_id:
+                    bids.append(bid)
+            elif bid.envelope == grant.envelope and open_envelopes[bid.envelope]:
+                bids.append(bid)
+        return requirements, bids
 
     def view(self, grant: Grant) -> WorkspaceView:
         with self.lock:
-            requirements = ()
-            if self.imported:
-                requirements = tuple(
-                    ReviewedRequirement(
-                        id=row.id, title=row.title, category=row.category, citation=row.citation,
-                        status=ReviewState.reviewed if row.id in self.reviewed else ReviewState.pending,
-                    )
-                    for row in self.sample.requirements
-                    if grant.review or row.id in self.reviewed
-                )
+            requirements, bids = self.visible_records(grant, include_pending=True)
             return WorkspaceView(
                 persona=grant.persona,
                 project=self.sample.project,
@@ -105,15 +90,25 @@ class DemoWorkspace:
                 source_title=self.sample.source_title,
                 imported=self.imported,
                 can_review=grant.review,
-                requirements=requirements,
+                requirements=tuple(
+                    ReviewedRequirement(
+                        id=row.id, title=row.title, category=row.category, citation=row.citation,
+                        status=ReviewState.reviewed if row.id in self.reviewed else ReviewState.pending,
+                    )
+                    for row in requirements
+                ),
                 responses=tuple(
                     VisibleResponse(
                         id=bid.id, vendor=bid.vendor, envelope=bid.envelope, citation=bid.citation,
                         requirement_ids=tuple(rid for rid in bid.requirement_ids if rid in self.reviewed),
                     )
-                    for bid in self.visible_bids(grant)
+                    for bid in bids
                 ),
-                suggested_questions=tuple(questions[0] for _, questions in self.answer_sources(grant) if questions),
+                suggested_questions=tuple(
+                    row.questions[0] for row in requirements if row.id in self.reviewed and row.questions
+                ) + tuple(
+                    bid.questions[0] for bid in bids if bid.questions
+                ),
             )
 
     def import_sample(self, grant: Grant) -> WorkspaceView:
@@ -134,21 +129,20 @@ class DemoWorkspace:
 
     def source(self, grant: Grant, citation_id: str) -> Citation:
         with self.lock:
-            if grant.review and self.imported:
-                for item in self.sample.requirements:
-                    if item.citation.id == citation_id:
-                        return item.citation
-            for citation, _ in self.answer_sources(grant):
-                if citation.id == citation_id:
-                    return citation
+            requirements, bids = self.visible_records(grant, include_pending=True)
+            for row in (*requirements, *bids):
+                if row.citation.id == citation_id:
+                    return row.citation
         raise HTTPException(404, "Source unavailable.")
 
     def answer(self, grant: Grant, question: str) -> Answer:
-        key = question_key(question)
+        # Match the sample questions even when capitalization or punctuation changes.
+        words = QUESTION_WORDS.findall(question.casefold())
         with self.lock:
+            requirements, bids = self.visible_records(grant)
             matches = [
-                citation for citation, questions in self.answer_sources(grant)
-                if any(key == question_key(prompt) for prompt in questions)
+                row.citation for row in (*requirements, *bids)
+                if any(words == QUESTION_WORDS.findall(prompt.casefold()) for prompt in row.questions)
             ]
         if len(matches) == 1:
             return Answer(text=matches[0].excerpt, citation=matches[0])

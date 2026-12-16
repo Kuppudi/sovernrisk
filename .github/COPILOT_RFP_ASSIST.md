@@ -13,6 +13,10 @@ prompt.
 > with fictional data in the RFP development namespace. Keep the app running
 > locally and report the URL, what passed, and any missing access or resources
 > by name. Keep credentials private and leave Azure deployment for a later step.
+> Keep the code short and direct. Comment in plain, conversational English
+> where a reader needs to know why something happens. Reuse the libraries
+> already in the project. After the first check, remove throwaway code and
+> one-off helpers, then run the checks again.
 
 ## 1. Build and launch the fixture demo
 
@@ -65,6 +69,10 @@ untouched. Use existing Azure infrastructure and keep provisioning, model and
 tier changes, role assignments, and deployment outside this handoff.
 
 ## 3. Implement and exercise opt-in Azure mode
+
+Keep permission checks in one place. Use the existing clients and standard
+library for everything they cover. Add a dependency only for a feature that
+needs it, and explain the reason in the handoff report.
 
 1. Keep the fixture launcher working on loopback without Azure. Add a clearly
    selected Azure development mode with explicit RFP storage targets and a
