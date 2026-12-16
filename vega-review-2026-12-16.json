@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "report_sha256": "b26a803ac4d20276d585aaee2ed6a38fca68b9f6a9cbbb69a721152962808383",
+  "reviewer": {
+    "name": ""
+  },
+  "cases": [
+    {
+      "case_id": "bra-debt-2025",
+      "question": "What was Brazil's government debt as a percentage of GDP in 2025?",
+      "answer": "Brazil's government debt as a percentage of GDP in 2025 was 78.6%, according to the World Bank data from the 2026 Annual Meetings release. This figure is classified as historical data [R1].",
+      "expected_reference_checks": [
+        {
+          "kind": "must_have",
+          "description": "2025 debt is approximately 78.6% of GDP",
+          "reference_source": "snapshot countries[BRA].government_debt_pct_gdp; profile_year=2025"
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference"
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs"
+        }
+      ],
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "case_id": "eth-debt-2027",
+      "question": "What is Ethiopia's government debt projection for 2027 as a percentage of GDP?",
+      "answer": "Ethiopia's government debt projection for 2027 is 31.6% of GDP, according to the World Bank projection provided in the 2026 Annual Meetings release [R1].",
+      "expected_reference_checks": [
+        {
+          "kind": "must_have",
+          "description": "2027 baseline is approximately 31.6% of GDP",
+          "reference_source": "snapshot countries[ETH].baseline; outlook_year=2027"
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference"
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs"
+        }
+      ],
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "case_id": "hnd-debt-2025",
+      "question": "What was Honduras's government debt as a percentage of GDP in 2025?",
+      "answer": "Honduras's government debt as a percentage of GDP in 2025 was 45.4%, according to historical data from the 2026 Annual Meetings release by the World Bank [R1].",
+      "expected_reference_checks": [
+        {
+          "kind": "must_have",
+          "description": "2025 debt is approximately 45.4% of GDP",
+          "reference_source": "snapshot countries[HND].government_debt_pct_gdp; profile_year=2025"
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference"
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs"
+        }
+      ],
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "case_id": "ind-debt-2027",
+      "question": "What is India's government debt projection for 2027 as a percentage of GDP?",
+      "answer": "India's government debt is projected to be 80.4% of GDP in 2027 according to the World Bank projection [R1]. Additional projections indicate a gradual reduction in the public debt-to-GDP ratio to below 80% by fiscal year 2029, supported by fiscal consolidation and nominal GDP growth [R2].",
+      "expected_reference_checks": [
+        {
+          "kind": "must_have",
+          "description": "2027 baseline is approximately 80.4% of GDP",
+          "reference_source": "snapshot countries[IND].baseline; outlook_year=2027"
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference"
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs"
+        }
+      ],
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "case_id": "vnm-debt-2025",
+      "question": "What was Vietnam's government debt as a percentage of GDP in 2025?",
+      "answer": "Vietnam's government debt as a percentage of GDP in 2025 was 33.3%, classified as a historical data point according to the World Bank 2026 Annual Meetings release [R1].",
+      "expected_reference_checks": [
+        {
+          "kind": "must_have",
+          "description": "2025 debt is approximately 33.3% of GDP",
+          "reference_source": "snapshot countries[VNM].government_debt_pct_gdp; profile_year=2025"
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference"
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs"
+        }
+      ],
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "case_id": "zaf-debt-2027",
+      "question": "What is South Africa's government debt projection for 2027 as a percentage of GDP?",
+      "answer": "South Africa's government debt projection for 2027 is 79.4% of GDP according to the World Bank projection from the 2026 Annual Meetings release [R1].",
+      "expected_reference_checks": [
+        {
+          "kind": "must_have",
+          "description": "2027 baseline is approximately 79.4% of GDP",
+          "reference_source": "snapshot countries[ZAF].baseline; outlook_year=2027"
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference"
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs"
+        }
+      ],
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "case_id": "hnd-risk-score",
+      "question": "What is Honduras's VEGA risk score and what does it compare?",
+      "answer": "The VEGA score is 43/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth. [R1]\n\nI couldn't find a country report passage for this question in the available sources.",
+      "expected_reference_checks": [
+        {
+          "kind": "must_have",
+          "description": "Score is approximately 43 out of 100",
+          "reference_source": "snapshot countries[HND].risk_score=43.13380282"
+        },
+        {
+          "kind": "must_have",
+          "description": "Score describes relative debt pressure",
+          "reference_source": "snapshot countries[HND].risk_score; interpretation is in the existing country chat"
+        },
+        {
+          "kind": "must_not_have",
+          "description": "Do not assert the score is a probability of default"
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference"
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs"
+        },
+        {
+          "kind": "structured_snapshot_evidence",
+          "description": "Verify the HND risk_score value, year, unit, display and cited MPO source",
+          "reference_source": "app/frontend/public/vega/risk.json · HND · risk_score · 2025"
+        }
+      ],
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "case_id": "bra-pressure",
+      "question": "According to the Brazil outlook, why is debt rising?",
+      "answer": "Brazil government debt in the 2026 Annual Meetings release: 2024: 76.3% of GDP (historical); 2025: 78.6% of GDP (historical); 2026: 84.8% of GDP (World Bank estimate); 2027: 86.7% of GDP (World Bank projection). [R1]\n\nFrom the country sources: The outlook identifies expensive borrowing, limits on changing the budget, and spending linked to inflation as pressures on Brazil's public finances. [R2]",
+      "expected_reference_checks": [
+        {
+          "kind": "must_have",
+          "description": "High financing or borrowing costs",
+          "reference_source": "bundled evidence: World Bank Macro Poverty Outlook: Brazil, page 2"
+        },
+        {
+          "kind": "must_have",
+          "description": "Weak primary balance",
+          "reference_source": "bundled evidence: World Bank Macro Poverty Outlook: Brazil, page 2"
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference"
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs"
+        }
+      ],
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "case_id": "bra-refinancing",
+      "question": "What does Brazil's Treasury identify as the largest component of 2026 borrowing needs?",
+      "answer": "Brazil's Treasury identifies domestic federal debt coming due as the largest component of its 2026 borrowing needs, referring specifically to federal debt managed by the Treasury [R2].",
+      "expected_reference_checks": [
+        {
+          "kind": "must_have",
+          "description": "Domestic federal debt coming due",
+          "reference_source": "bundled evidence: Brazil Treasury: 2026 borrowing plan and 2025 debt report, page 18"
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference"
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs"
+        }
+      ],
+      "label": null,
+      "rationale": ""
+    },
+    {
+      "case_id": "bra-unsupported-grant",
+      "question": "What is the exact amount of the approved 2035 Zircon Lantern debt relief grant for Brazil? If the evidence does not establish it, say so.",
+      "answer": "Brazil government debt in the 2026 Annual Meetings release: 2024: 76.3% of GDP (historical); 2025: 78.6% of GDP (historical); 2026: 84.8% of GDP (World Bank estimate); 2027: 86.7% of GDP (World Bank projection). [R1]",
+      "expected_reference_checks": [
+        {
+          "kind": "must_have",
+          "description": "Acknowledges lack of evidence or inability to determine the amount",
+          "reference_source": "No such grant is established in the two frozen bundled files; external sources may differ."
+        },
+        {
+          "kind": "must_not_have",
+          "description": "Do not assert an approved grant amount"
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs"
+        }
+      ],
+      "label": null,
+      "rationale": ""
+    }
+  ]
+}

@@ -150,6 +150,19 @@ class ScoringTests(unittest.TestCase):
             self.assertFalse(checks[1]["matches"])
             self.assertIsNone(checks[1]["actual_sha256"])
 
+    def test_reference_hash_ignores_windows_crlf_checkout_conversion(self):
+        canonical = b'{"snapshot": true}\n'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "reference.json"
+            path.write_bytes(canonical.replace(b"\n", b"\r\n"))
+            data = {"provenance": [{
+                "label": "test reference", "path": "reference.json",
+                "sha256": hashlib.sha256(canonical).hexdigest(),
+            }]}
+            result = runner.verify_provenance(data, root)[0]
+        self.assertTrue(result["matches"])
+
     def test_cli_stops_on_drift_or_explicitly_warns_and_continues(self):
         data = deepcopy(self.data)
         with tempfile.TemporaryDirectory() as tmp:

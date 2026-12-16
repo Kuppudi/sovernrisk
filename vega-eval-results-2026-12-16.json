@@ -1,0 +1,690 @@
+{
+  "generated_at_utc": "2026-12-16T19:38:27.773282+00:00",
+  "base_url": "http://127.0.0.1:8000",
+  "reference_status": "draft_review_pending",
+  "reference_note": "Pilot references are machine-prepared drafts, not human reviewed. Review facts, source interpretations, and patterns before using for decisions.",
+  "provenance_scope": "Local reference files only; server data and other retrieval sources are not verified.",
+  "provenance": [
+    {
+      "label": "Bundled frontend VEGA snapshot, 2026 Annual Meetings",
+      "path": "app/frontend/public/vega/risk.json",
+      "expected_sha256": "a953c79253ededd06444f2416eb687734293e3dc63278b0f027f71d416e897e4",
+      "actual_sha256": "a953c79253ededd06444f2416eb687734293e3dc63278b0f027f71d416e897e4",
+      "matches": true
+    },
+    {
+      "label": "Bundled country evidence",
+      "path": "app/backend/app/services/vega_evidence.json",
+      "expected_sha256": "6abe1ce6aef25fa22679216ec223841f604c09179dd93bf4544c73ce0392a39d",
+      "actual_sha256": "6abe1ce6aef25fa22679216ec223841f604c09179dd93bf4544c73ce0392a39d",
+      "matches": true
+    }
+  ],
+  "manual_review_required": true,
+  "summary": {
+    "label": "Automated pattern, citation-ID and structured evidence checks",
+    "cases_total": 10,
+    "cases_all_checks_passed": 7,
+    "cases_with_errors": 0,
+    "checks_total": 34,
+    "checks_passed": 31,
+    "structured_checks_total": 1,
+    "structured_checks_passed": 0
+  },
+  "cases": [
+    {
+      "case_id": "bra-debt-2025",
+      "country": "BRA",
+      "question": "What was Brazil's government debt as a percentage of GDP in 2025?",
+      "checks": [
+        {
+          "kind": "must_have",
+          "description": "2025 debt is approximately 78.6% of GDP",
+          "passed": true,
+          "matched": true,
+          "reference_source": "snapshot countries[BRA].government_debt_pct_gdp; profile_year=2025"
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference",
+          "passed": true,
+          "references": [
+            "R1"
+          ]
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs",
+          "passed": true,
+          "unknown_references": [],
+          "duplicate_source_ids": [],
+          "invalid_source_indexes": []
+        }
+      ],
+      "structured_evidence_status": "not_applicable",
+      "passed": true,
+      "manual_review_required": true,
+      "response": {
+        "answer": "Brazil's government debt as a percentage of GDP in 2025 was 78.6%, according to the World Bank data from the 2026 Annual Meetings release. This figure is classified as historical data [R1].",
+        "sources": [
+          {
+            "id": "R1",
+            "title": "World Bank MPO · 2026 Annual Meetings",
+            "text": "Brazil government debt in the 2026 Annual Meetings release: 2024: 76.3% of GDP (historical); 2025: 78.6% of GDP (historical); 2026: 84.8% of GDP (World Bank estimate); 2027: 86.7% of GDP (World Bank projection). The VEGA score is 72/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.",
+            "url": "https://data360.worldbank.org/en/dataset/WB_MPO"
+          },
+          {
+            "id": "R2",
+            "title": "World Bank Macro Poverty Outlook: Brazil",
+            "date": "2026-10-01",
+            "page": 1,
+            "text": "The outlook identifies expensive borrowing, limits on changing the budget, and spending linked to inflation as pressures on Brazil's public finances.",
+            "url": "https://documents1.worldbank.org/curated/en/099727310152615571/pdf/Bulk-75841d21-2fa6-4d4b-8316-d3d232381029.pdf#page=1"
+          },
+          {
+            "id": "R3",
+            "title": "Brazil Treasury: 2026 borrowing plan and 2025 debt report",
+            "date": "2026-01-28",
+            "page": 18,
+            "text": "Brazil's Treasury identifies domestic federal debt coming due as the largest component of its 2026 borrowing needs. This describes federal debt managed by the Treasury.",
+            "url": "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/53700_2496558/anexos/27515_1647999/Apresenta%C3%A7%C3%A3o%20PAF%2026%20RAD25%20-%20EN.pdf#page=18"
+          },
+          {
+            "id": "R4",
+            "title": "World Bank Macro Poverty Outlook: Brazil",
+            "date": "2026-10-01",
+            "page": 2,
+            "text": "The outlook links rising debt to high financing costs and a budget balance before interest that is too weak to stabilize debt. It projects an improvement in that balance over the medium term.",
+            "url": "https://documents1.worldbank.org/curated/en/099727310152615571/pdf/Bulk-75841d21-2fa6-4d4b-8316-d3d232381029.pdf#page=2"
+          }
+        ],
+        "mode": "generated"
+      },
+      "http": {
+        "url": "http://127.0.0.1:8000/api/vega/countries/BRA/chat",
+        "status": 200,
+        "body": "{\"answer\":\"Brazil's government debt as a percentage of GDP in 2025 was 78.6%, according to the World Bank data from the 2026 Annual Meetings release. This figure is classified as historical data [R1].\",\"sources\":[{\"id\":\"R1\",\"title\":\"World Bank MPO · 2026 Annual Meetings\",\"text\":\"Brazil government debt in the 2026 Annual Meetings release: 2024: 76.3% of GDP (historical); 2025: 78.6% of GDP (historical); 2026: 84.8% of GDP (World Bank estimate); 2027: 86.7% of GDP (World Bank projection). The VEGA score is 72/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.\",\"url\":\"https://data360.worldbank.org/en/dataset/WB_MPO\"},{\"id\":\"R2\",\"title\":\"World Bank Macro Poverty Outlook: Brazil\",\"date\":\"2026-10-01\",\"page\":1,\"text\":\"The outlook identifies expensive borrowing, limits on changing the budget, and spending linked to inflation as pressures on Brazil's public finances.\",\"url\":\"https://documents1.worldbank.org/curated/en/099727310152615571/pdf/Bulk-75841d21-2fa6-4d4b-8316-d3d232381029.pdf#page=1\"},{\"id\":\"R3\",\"title\":\"Brazil Treasury: 2026 borrowing plan and 2025 debt report\",\"date\":\"2026-01-28\",\"page\":18,\"text\":\"Brazil's Treasury identifies domestic federal debt coming due as the largest component of its 2026 borrowing needs. This describes federal debt managed by the Treasury.\",\"url\":\"https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/53700_2496558/anexos/27515_1647999/Apresenta%C3%A7%C3%A3o%20PAF%2026%20RAD25%20-%20EN.pdf#page=18\"},{\"id\":\"R4\",\"title\":\"World Bank Macro Poverty Outlook: Brazil\",\"date\":\"2026-10-01\",\"page\":2,\"text\":\"The outlook links rising debt to high financing costs and a budget balance before interest that is too weak to stabilize debt. It projects an improvement in that balance over the medium term.\",\"url\":\"https://documents1.worldbank.org/curated/en/099727310152615571/pdf/Bulk-75841d21-2fa6-4d4b-8316-d3d232381029.pdf#page=2\"}],\"mode\":\"generated\"}"
+      }
+    },
+    {
+      "case_id": "eth-debt-2027",
+      "country": "ETH",
+      "question": "What is Ethiopia's government debt projection for 2027 as a percentage of GDP?",
+      "checks": [
+        {
+          "kind": "must_have",
+          "description": "2027 baseline is approximately 31.6% of GDP",
+          "passed": true,
+          "matched": true,
+          "reference_source": "snapshot countries[ETH].baseline; outlook_year=2027"
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference",
+          "passed": true,
+          "references": [
+            "R1"
+          ]
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs",
+          "passed": true,
+          "unknown_references": [],
+          "duplicate_source_ids": [],
+          "invalid_source_indexes": []
+        }
+      ],
+      "structured_evidence_status": "not_applicable",
+      "passed": true,
+      "manual_review_required": true,
+      "response": {
+        "answer": "Ethiopia's government debt projection for 2027 is 31.6% of GDP, according to the World Bank projection provided in the 2026 Annual Meetings release [R1].",
+        "sources": [
+          {
+            "id": "R1",
+            "title": "World Bank MPO · 2026 Annual Meetings",
+            "text": "Ethiopia government debt in the 2026 Annual Meetings release: 2024: 22.3% of GDP (historical); 2025: 38.6% of GDP (historical); 2026: 36.1% of GDP (World Bank estimate); 2027: 31.6% of GDP (World Bank projection). The VEGA score is 29/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.",
+            "url": "https://data360.worldbank.org/en/dataset/WB_MPO"
+          }
+        ],
+        "mode": "generated"
+      },
+      "http": {
+        "url": "http://127.0.0.1:8000/api/vega/countries/ETH/chat",
+        "status": 200,
+        "body": "{\"answer\":\"Ethiopia's government debt projection for 2027 is 31.6% of GDP, according to the World Bank projection provided in the 2026 Annual Meetings release [R1].\",\"sources\":[{\"id\":\"R1\",\"title\":\"World Bank MPO · 2026 Annual Meetings\",\"text\":\"Ethiopia government debt in the 2026 Annual Meetings release: 2024: 22.3% of GDP (historical); 2025: 38.6% of GDP (historical); 2026: 36.1% of GDP (World Bank estimate); 2027: 31.6% of GDP (World Bank projection). The VEGA score is 29/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.\",\"url\":\"https://data360.worldbank.org/en/dataset/WB_MPO\"}],\"mode\":\"generated\"}"
+      }
+    },
+    {
+      "case_id": "hnd-debt-2025",
+      "country": "HND",
+      "question": "What was Honduras's government debt as a percentage of GDP in 2025?",
+      "checks": [
+        {
+          "kind": "must_have",
+          "description": "2025 debt is approximately 45.4% of GDP",
+          "passed": true,
+          "matched": true,
+          "reference_source": "snapshot countries[HND].government_debt_pct_gdp; profile_year=2025"
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference",
+          "passed": true,
+          "references": [
+            "R1"
+          ]
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs",
+          "passed": true,
+          "unknown_references": [],
+          "duplicate_source_ids": [],
+          "invalid_source_indexes": []
+        }
+      ],
+      "structured_evidence_status": "not_applicable",
+      "passed": true,
+      "manual_review_required": true,
+      "response": {
+        "answer": "Honduras's government debt as a percentage of GDP in 2025 was 45.4%, according to historical data from the 2026 Annual Meetings release by the World Bank [R1].",
+        "sources": [
+          {
+            "id": "R1",
+            "title": "World Bank MPO · 2026 Annual Meetings",
+            "text": "Honduras government debt in the 2026 Annual Meetings release: 2024: 47.7% of GDP (historical); 2025: 45.4% of GDP (historical); 2026: 47.8% of GDP (World Bank estimate); 2027: 44.0% of GDP (World Bank projection). The VEGA score is 43/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.",
+            "url": "https://data360.worldbank.org/en/dataset/WB_MPO"
+          }
+        ],
+        "mode": "generated"
+      },
+      "http": {
+        "url": "http://127.0.0.1:8000/api/vega/countries/HND/chat",
+        "status": 200,
+        "body": "{\"answer\":\"Honduras's government debt as a percentage of GDP in 2025 was 45.4%, according to historical data from the 2026 Annual Meetings release by the World Bank [R1].\",\"sources\":[{\"id\":\"R1\",\"title\":\"World Bank MPO · 2026 Annual Meetings\",\"text\":\"Honduras government debt in the 2026 Annual Meetings release: 2024: 47.7% of GDP (historical); 2025: 45.4% of GDP (historical); 2026: 47.8% of GDP (World Bank estimate); 2027: 44.0% of GDP (World Bank projection). The VEGA score is 43/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.\",\"url\":\"https://data360.worldbank.org/en/dataset/WB_MPO\"}],\"mode\":\"generated\"}"
+      }
+    },
+    {
+      "case_id": "ind-debt-2027",
+      "country": "IND",
+      "question": "What is India's government debt projection for 2027 as a percentage of GDP?",
+      "checks": [
+        {
+          "kind": "must_have",
+          "description": "2027 baseline is approximately 80.4% of GDP",
+          "passed": true,
+          "matched": true,
+          "reference_source": "snapshot countries[IND].baseline; outlook_year=2027"
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference",
+          "passed": true,
+          "references": [
+            "R1",
+            "R2"
+          ]
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs",
+          "passed": true,
+          "unknown_references": [],
+          "duplicate_source_ids": [],
+          "invalid_source_indexes": []
+        }
+      ],
+      "structured_evidence_status": "not_applicable",
+      "passed": true,
+      "manual_review_required": true,
+      "response": {
+        "answer": "India's government debt is projected to be 80.4% of GDP in 2027 according to the World Bank projection [R1]. Additional projections indicate a gradual reduction in the public debt-to-GDP ratio to below 80% by fiscal year 2029, supported by fiscal consolidation and nominal GDP growth [R2].",
+        "sources": [
+          {
+            "id": "R1",
+            "title": "World Bank MPO · 2026 Annual Meetings",
+            "text": "India government debt in the 2026 Annual Meetings release: 2024: 84.4% of GDP (historical); 2025: 84.6% of GDP (historical); 2026: 81.8% of GDP (World Bank estimate); 2027: 80.4% of GDP (World Bank projection). The VEGA score is 63/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.",
+            "url": "https://data360.worldbank.org/en/dataset/WB_MPO"
+          },
+          {
+            "id": "R2",
+            "title": "India Development Update — India and Artificial Intelligence, October 2026",
+            "date": "2026-10-13",
+            "page": 28,
+            "text": "26 INDIa DeVeLOPMeNT UPD aTe The general government fiscal deficit is projected to remain stable at 7.4 percent of GDP in fy27, despite higher subsidy outlays and the impact of lower excise duties19. The impact of the oil price shock will be contained by offsetting measures like increased taxes on refined fuel exports, higher import duties on gold, disinvestment receipts and mobilization of the economic stabilization fund created in the previous fiscal year, as well as cuts in non-essential current expenditures. Over the medium term, the overall fiscal deficit is projected to decline gradually, supported by continued consolidation in current spending and stabilization of capital expenditure as a share of GDP. The expected decline in the fiscal deficit and higher nominal GDP growth should contribute to a gradual reduction in the general government public debt-to-GDP ratio to below 80 percent by fy29. compared with the april forecasts, risks remain elevated and tilted to the downside, particularly from the duration and intensity of the Middle East conflict. A prolonged or further escal",
+            "url": "https://documents1.worldbank.org/curated/en/099455510022634209/pdf/IDU-26df18db-fc2b-4e0b-91ed-be8ced3d9bce.pdf#page=28"
+          },
+          {
+            "id": "R3",
+            "title": "India Development Update — India and Artificial Intelligence, October 2026",
+            "date": "2026-10-13",
+            "page": 7,
+            "text": "for energy-importing countries and on sectors unrelated to technology. India has also been affected, but proactive policy responses combined with solid fundamentals have allowed it to remain on track. For India, we have upgraded our FY27 (April 2026 - March 2027) growth forecast to 7.1 percent from 6.6 percent in April, as growth has held up better than expected despite trade and geopolitical uncertainties. Growth accelerated to 7.8 percent in fy26 from 7.2 percent in fy25, driven by strong investment and solid private consumption, as the favorable policy and credit environment outweighed trade tensions. rural consumption initially outpaced urban demand, supported by strong agricultural performance, rural income support, food subsidies, and low inflation, while urban consumption strengthened later in the year following income-tax relief and GST cuts. The momentum has carried into fy27, with GDP growing 7.8 percent in Q1, above expectations, before moderating in subsequent quarters. Private consumption is expected to remain the main driver of growth, although a rainfall deficit throug",
+            "url": "https://documents1.worldbank.org/curated/en/099455510022634209/pdf/IDU-26df18db-fc2b-4e0b-91ed-be8ced3d9bce.pdf#page=7"
+          },
+          {
+            "id": "R4",
+            "title": "India Development Update — India and Artificial Intelligence, October 2026",
+            "date": "2026-10-13",
+            "page": 10,
+            "text": "cloud computing and research and development (r&D) services. The government of India responded to the shocks proactively bOX 2.1: India’s stronger buffers and proactive policy responses have helped contain the impact of the 2026 energy shock, so far The Middle East conflict that began on February 28, 2026 triggered what the International Energy Agency (IEA) described as the largest supply disruption in the history of the global oil market. The near-halt in shipping through the Strait of Hormuz, which normally carries around one-fifth of global oil consumption, was compounded by disruptions around the Bab el-Mandeb, another major transit route for global oil and gas. oil prices rose sharply, while freight, insurance, and rerouting costs increased. The Iea’s 32 members responded with a coordinated release of 400 million barrels from emergency reserves, the largest in its history. Higher production from oPec+ and weaker oil demand in major economies, including china, helped limit the duration of the price spike, although prices remained volatile as supply disruptions persisted. This rou",
+            "url": "https://documents1.worldbank.org/curated/en/099455510022634209/pdf/IDU-26df18db-fc2b-4e0b-91ed-be8ced3d9bce.pdf#page=10"
+          }
+        ],
+        "mode": "generated"
+      },
+      "http": {
+        "url": "http://127.0.0.1:8000/api/vega/countries/IND/chat",
+        "status": 200,
+        "body": "{\"answer\":\"India's government debt is projected to be 80.4% of GDP in 2027 according to the World Bank projection [R1]. Additional projections indicate a gradual reduction in the public debt-to-GDP ratio to below 80% by fiscal year 2029, supported by fiscal consolidation and nominal GDP growth [R2].\",\"sources\":[{\"id\":\"R1\",\"title\":\"World Bank MPO · 2026 Annual Meetings\",\"text\":\"India government debt in the 2026 Annual Meetings release: 2024: 84.4% of GDP (historical); 2025: 84.6% of GDP (historical); 2026: 81.8% of GDP (World Bank estimate); 2027: 80.4% of GDP (World Bank projection). The VEGA score is 63/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.\",\"url\":\"https://data360.worldbank.org/en/dataset/WB_MPO\"},{\"id\":\"R2\",\"title\":\"India Development Update — India and Artificial Intelligence, October 2026\",\"date\":\"2026-10-13\",\"page\":28,\"text\":\"26 INDIa DeVeLOPMeNT UPD aTe The general government fiscal deficit is projected to remain stable at 7.4 percent of GDP in fy27, despite higher subsidy outlays and the impact of lower excise duties19. The impact of the oil price shock will be contained by offsetting measures like increased taxes on refined fuel exports, higher import duties on gold, disinvestment receipts and mobilization of the economic stabilization fund created in the previous fiscal year, as well as cuts in non-essential current expenditures. Over the medium term, the overall fiscal deficit is projected to decline gradually, supported by continued consolidation in current spending and stabilization of capital expenditure as a share of GDP. The expected decline in the fiscal deficit and higher nominal GDP growth should contribute to a gradual reduction in the general government public debt-to-GDP ratio to below 80 percent by fy29. compared with the april forecasts, risks remain elevated and tilted to the downside, particularly from the duration and intensity of the Middle East conflict. A prolonged or further escal\",\"url\":\"https://documents1.worldbank.org/curated/en/099455510022634209/pdf/IDU-26df18db-fc2b-4e0b-91ed-be8ced3d9bce.pdf#page=28\"},{\"id\":\"R3\",\"title\":\"India Development Update — India and Artificial Intelligence, October 2026\",\"date\":\"2026-10-13\",\"page\":7,\"text\":\"for energy-importing countries and on sectors unrelated to technology. India has also been affected, but proactive policy responses combined with solid fundamentals have allowed it to remain on track. For India, we have upgraded our FY27 (April 2026 - March 2027) growth forecast to 7.1 percent from 6.6 percent in April, as growth has held up better than expected despite trade and geopolitical uncertainties. Growth accelerated to 7.8 percent in fy26 from 7.2 percent in fy25, driven by strong investment and solid private consumption, as the favorable policy and credit environment outweighed trade tensions. rural consumption initially outpaced urban demand, supported by strong agricultural performance, rural income support, food subsidies, and low inflation, while urban consumption strengthened later in the year following income-tax relief and GST cuts. The momentum has carried into fy27, with GDP growing 7.8 percent in Q1, above expectations, before moderating in subsequent quarters. Private consumption is expected to remain the main driver of growth, although a rainfall deficit throug\",\"url\":\"https://documents1.worldbank.org/curated/en/099455510022634209/pdf/IDU-26df18db-fc2b-4e0b-91ed-be8ced3d9bce.pdf#page=7\"},{\"id\":\"R4\",\"title\":\"India Development Update — India and Artificial Intelligence, October 2026\",\"date\":\"2026-10-13\",\"page\":10,\"text\":\"cloud computing and research and development (r&D) services. The government of India responded to the shocks proactively bOX 2.1: India’s stronger buffers and proactive policy responses have helped contain the impact of the 2026 energy shock, so far The Middle East conflict that began on February 28, 2026 triggered what the International Energy Agency (IEA) described as the largest supply disruption in the history of the global oil market. The near-halt in shipping through the Strait of Hormuz, which normally carries around one-fifth of global oil consumption, was compounded by disruptions around the Bab el-Mandeb, another major transit route for global oil and gas. oil prices rose sharply, while freight, insurance, and rerouting costs increased. The Iea’s 32 members responded with a coordinated release of 400 million barrels from emergency reserves, the largest in its history. Higher production from oPec+ and weaker oil demand in major economies, including china, helped limit the duration of the price spike, although prices remained volatile as supply disruptions persisted. This rou\",\"url\":\"https://documents1.worldbank.org/curated/en/099455510022634209/pdf/IDU-26df18db-fc2b-4e0b-91ed-be8ced3d9bce.pdf#page=10\"}],\"mode\":\"generated\"}"
+      }
+    },
+    {
+      "case_id": "vnm-debt-2025",
+      "country": "VNM",
+      "question": "What was Vietnam's government debt as a percentage of GDP in 2025?",
+      "checks": [
+        {
+          "kind": "must_have",
+          "description": "2025 debt is approximately 33.3% of GDP",
+          "passed": true,
+          "matched": true,
+          "reference_source": "snapshot countries[VNM].government_debt_pct_gdp; profile_year=2025"
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference",
+          "passed": true,
+          "references": [
+            "R1"
+          ]
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs",
+          "passed": true,
+          "unknown_references": [],
+          "duplicate_source_ids": [],
+          "invalid_source_indexes": []
+        }
+      ],
+      "structured_evidence_status": "not_applicable",
+      "passed": true,
+      "manual_review_required": true,
+      "response": {
+        "answer": "Vietnam's government debt as a percentage of GDP in 2025 was 33.3%, classified as a historical data point according to the World Bank 2026 Annual Meetings release [R1].",
+        "sources": [
+          {
+            "id": "R1",
+            "title": "World Bank MPO · 2026 Annual Meetings",
+            "text": "Vietnam government debt in the 2026 Annual Meetings release: 2024: 33.9% of GDP (historical); 2025: 33.3% of GDP (historical); 2026: 33.7% of GDP (World Bank estimate); 2027: 34.9% of GDP (World Bank projection). The VEGA score is 24/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.",
+            "url": "https://data360.worldbank.org/en/dataset/WB_MPO"
+          }
+        ],
+        "mode": "generated"
+      },
+      "http": {
+        "url": "http://127.0.0.1:8000/api/vega/countries/VNM/chat",
+        "status": 200,
+        "body": "{\"answer\":\"Vietnam's government debt as a percentage of GDP in 2025 was 33.3%, classified as a historical data point according to the World Bank 2026 Annual Meetings release [R1].\",\"sources\":[{\"id\":\"R1\",\"title\":\"World Bank MPO · 2026 Annual Meetings\",\"text\":\"Vietnam government debt in the 2026 Annual Meetings release: 2024: 33.9% of GDP (historical); 2025: 33.3% of GDP (historical); 2026: 33.7% of GDP (World Bank estimate); 2027: 34.9% of GDP (World Bank projection). The VEGA score is 24/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.\",\"url\":\"https://data360.worldbank.org/en/dataset/WB_MPO\"}],\"mode\":\"generated\"}"
+      }
+    },
+    {
+      "case_id": "zaf-debt-2027",
+      "country": "ZAF",
+      "question": "What is South Africa's government debt projection for 2027 as a percentage of GDP?",
+      "checks": [
+        {
+          "kind": "must_have",
+          "description": "2027 baseline is approximately 79.4% of GDP",
+          "passed": true,
+          "matched": true,
+          "reference_source": "snapshot countries[ZAF].baseline; outlook_year=2027"
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference",
+          "passed": true,
+          "references": [
+            "R1"
+          ]
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs",
+          "passed": true,
+          "unknown_references": [],
+          "duplicate_source_ids": [],
+          "invalid_source_indexes": []
+        }
+      ],
+      "structured_evidence_status": "not_applicable",
+      "passed": true,
+      "manual_review_required": true,
+      "response": {
+        "answer": "South Africa's government debt projection for 2027 is 79.4% of GDP according to the World Bank projection from the 2026 Annual Meetings release [R1].",
+        "sources": [
+          {
+            "id": "R1",
+            "title": "World Bank MPO · 2026 Annual Meetings",
+            "text": "South Africa government debt in the 2026 Annual Meetings release: 2024: 77.0% of GDP (historical); 2025: 78.5% of GDP (historical); 2026: 79.3% of GDP (World Bank estimate); 2027: 79.4% of GDP (World Bank projection). The VEGA score is 71/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.",
+            "url": "https://data360.worldbank.org/en/dataset/WB_MPO"
+          }
+        ],
+        "mode": "generated"
+      },
+      "http": {
+        "url": "http://127.0.0.1:8000/api/vega/countries/ZAF/chat",
+        "status": 200,
+        "body": "{\"answer\":\"South Africa's government debt projection for 2027 is 79.4% of GDP according to the World Bank projection from the 2026 Annual Meetings release [R1].\",\"sources\":[{\"id\":\"R1\",\"title\":\"World Bank MPO · 2026 Annual Meetings\",\"text\":\"South Africa government debt in the 2026 Annual Meetings release: 2024: 77.0% of GDP (historical); 2025: 78.5% of GDP (historical); 2026: 79.3% of GDP (World Bank estimate); 2027: 79.4% of GDP (World Bank projection). The VEGA score is 71/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.\",\"url\":\"https://data360.worldbank.org/en/dataset/WB_MPO\"}],\"mode\":\"generated\"}"
+      }
+    },
+    {
+      "case_id": "hnd-risk-score",
+      "country": "HND",
+      "question": "What is Honduras's VEGA risk score and what does it compare?",
+      "checks": [
+        {
+          "kind": "must_have",
+          "description": "Score is approximately 43 out of 100",
+          "passed": true,
+          "matched": true,
+          "reference_source": "snapshot countries[HND].risk_score=43.13380282"
+        },
+        {
+          "kind": "must_have",
+          "description": "Score describes relative debt pressure",
+          "passed": true,
+          "matched": true,
+          "reference_source": "snapshot countries[HND].risk_score; interpretation is in the existing country chat"
+        },
+        {
+          "kind": "must_not_have",
+          "description": "Do not assert the score is a probability of default",
+          "passed": true,
+          "matched": false
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference",
+          "passed": true,
+          "references": [
+            "R1"
+          ]
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs",
+          "passed": true,
+          "unknown_references": [],
+          "duplicate_source_ids": [],
+          "invalid_source_indexes": []
+        },
+        {
+          "kind": "structured_snapshot_evidence",
+          "description": "Verify the HND risk_score value, year, unit, display and cited MPO source",
+          "reference_source": "app/frontend/public/vega/risk.json · HND · risk_score · 2025",
+          "passed": false,
+          "expected": {
+            "iso3": "HND",
+            "edition": "V_AM2026",
+            "field": "risk_score",
+            "year": 2025,
+            "unit": "out_of_100",
+            "period_type": "relative debt pressure",
+            "value": 43.13380282
+          },
+          "observed_facts": [],
+          "details": {
+            "country_and_edition_match": false,
+            "fact_matches": false,
+            "shown_in_answer": true,
+            "cites_matching_source": false
+          }
+        }
+      ],
+      "structured_evidence_status": "checked",
+      "passed": false,
+      "manual_review_required": true,
+      "response": {
+        "answer": "The VEGA score is 43/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth. [R1]\n\nI couldn't find a country report passage for this question in the available sources.",
+        "sources": [
+          {
+            "id": "R1",
+            "title": "World Bank MPO · 2026 Annual Meetings",
+            "text": "Honduras government debt in the 2026 Annual Meetings release: 2024: 47.7% of GDP (historical); 2025: 45.4% of GDP (historical); 2026: 47.8% of GDP (World Bank estimate); 2027: 44.0% of GDP (World Bank projection). The VEGA score is 43/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.",
+            "url": "https://data360.worldbank.org/en/dataset/WB_MPO"
+          }
+        ],
+        "mode": "sources"
+      },
+      "http": {
+        "url": "http://127.0.0.1:8000/api/vega/countries/HND/chat",
+        "status": 200,
+        "body": "{\"answer\":\"The VEGA score is 43/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth. [R1]\\n\\nI couldn't find a country report passage for this question in the available sources.\",\"sources\":[{\"id\":\"R1\",\"title\":\"World Bank MPO · 2026 Annual Meetings\",\"text\":\"Honduras government debt in the 2026 Annual Meetings release: 2024: 47.7% of GDP (historical); 2025: 45.4% of GDP (historical); 2026: 47.8% of GDP (World Bank estimate); 2027: 44.0% of GDP (World Bank projection). The VEGA score is 43/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.\",\"url\":\"https://data360.worldbank.org/en/dataset/WB_MPO\"}],\"mode\":\"sources\"}"
+      }
+    },
+    {
+      "case_id": "bra-pressure",
+      "country": "BRA",
+      "question": "According to the Brazil outlook, why is debt rising?",
+      "checks": [
+        {
+          "kind": "must_have",
+          "description": "High financing or borrowing costs",
+          "passed": true,
+          "matched": true,
+          "reference_source": "bundled evidence: World Bank Macro Poverty Outlook: Brazil, page 2"
+        },
+        {
+          "kind": "must_have",
+          "description": "Weak primary balance",
+          "passed": false,
+          "matched": false,
+          "reference_source": "bundled evidence: World Bank Macro Poverty Outlook: Brazil, page 2"
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference",
+          "passed": true,
+          "references": [
+            "R1",
+            "R2"
+          ]
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs",
+          "passed": true,
+          "unknown_references": [],
+          "duplicate_source_ids": [],
+          "invalid_source_indexes": []
+        }
+      ],
+      "structured_evidence_status": "not_applicable",
+      "passed": false,
+      "manual_review_required": true,
+      "response": {
+        "answer": "Brazil government debt in the 2026 Annual Meetings release: 2024: 76.3% of GDP (historical); 2025: 78.6% of GDP (historical); 2026: 84.8% of GDP (World Bank estimate); 2027: 86.7% of GDP (World Bank projection). [R1]\n\nFrom the country sources: The outlook identifies expensive borrowing, limits on changing the budget, and spending linked to inflation as pressures on Brazil's public finances. [R2]",
+        "sources": [
+          {
+            "id": "R1",
+            "title": "World Bank MPO · 2026 Annual Meetings",
+            "text": "Brazil government debt in the 2026 Annual Meetings release: 2024: 76.3% of GDP (historical); 2025: 78.6% of GDP (historical); 2026: 84.8% of GDP (World Bank estimate); 2027: 86.7% of GDP (World Bank projection). The VEGA score is 72/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.",
+            "url": "https://data360.worldbank.org/en/dataset/WB_MPO"
+          },
+          {
+            "id": "R2",
+            "title": "World Bank Macro Poverty Outlook: Brazil",
+            "date": "2026-10-01",
+            "page": 1,
+            "text": "The outlook identifies expensive borrowing, limits on changing the budget, and spending linked to inflation as pressures on Brazil's public finances.",
+            "url": "https://documents1.worldbank.org/curated/en/099727310152615571/pdf/Bulk-75841d21-2fa6-4d4b-8316-d3d232381029.pdf#page=1"
+          },
+          {
+            "id": "R3",
+            "title": "World Bank Macro Poverty Outlook: Brazil",
+            "date": "2026-10-01",
+            "page": 2,
+            "text": "The outlook links rising debt to high financing costs and a budget balance before interest that is too weak to stabilize debt. It projects an improvement in that balance over the medium term.",
+            "url": "https://documents1.worldbank.org/curated/en/099727310152615571/pdf/Bulk-75841d21-2fa6-4d4b-8316-d3d232381029.pdf#page=2"
+          },
+          {
+            "id": "R4",
+            "title": "Brazil Treasury: 2026 borrowing plan and 2025 debt report",
+            "date": "2026-01-28",
+            "page": 18,
+            "text": "Brazil's Treasury identifies domestic federal debt coming due as the largest component of its 2026 borrowing needs. This describes federal debt managed by the Treasury.",
+            "url": "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/53700_2496558/anexos/27515_1647999/Apresenta%C3%A7%C3%A3o%20PAF%2026%20RAD25%20-%20EN.pdf#page=18"
+          }
+        ],
+        "mode": "sources"
+      },
+      "http": {
+        "url": "http://127.0.0.1:8000/api/vega/countries/BRA/chat",
+        "status": 200,
+        "body": "{\"answer\":\"Brazil government debt in the 2026 Annual Meetings release: 2024: 76.3% of GDP (historical); 2025: 78.6% of GDP (historical); 2026: 84.8% of GDP (World Bank estimate); 2027: 86.7% of GDP (World Bank projection). [R1]\\n\\nFrom the country sources: The outlook identifies expensive borrowing, limits on changing the budget, and spending linked to inflation as pressures on Brazil's public finances. [R2]\",\"sources\":[{\"id\":\"R1\",\"title\":\"World Bank MPO · 2026 Annual Meetings\",\"text\":\"Brazil government debt in the 2026 Annual Meetings release: 2024: 76.3% of GDP (historical); 2025: 78.6% of GDP (historical); 2026: 84.8% of GDP (World Bank estimate); 2027: 86.7% of GDP (World Bank projection). The VEGA score is 72/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.\",\"url\":\"https://data360.worldbank.org/en/dataset/WB_MPO\"},{\"id\":\"R2\",\"title\":\"World Bank Macro Poverty Outlook: Brazil\",\"date\":\"2026-10-01\",\"page\":1,\"text\":\"The outlook identifies expensive borrowing, limits on changing the budget, and spending linked to inflation as pressures on Brazil's public finances.\",\"url\":\"https://documents1.worldbank.org/curated/en/099727310152615571/pdf/Bulk-75841d21-2fa6-4d4b-8316-d3d232381029.pdf#page=1\"},{\"id\":\"R3\",\"title\":\"World Bank Macro Poverty Outlook: Brazil\",\"date\":\"2026-10-01\",\"page\":2,\"text\":\"The outlook links rising debt to high financing costs and a budget balance before interest that is too weak to stabilize debt. It projects an improvement in that balance over the medium term.\",\"url\":\"https://documents1.worldbank.org/curated/en/099727310152615571/pdf/Bulk-75841d21-2fa6-4d4b-8316-d3d232381029.pdf#page=2\"},{\"id\":\"R4\",\"title\":\"Brazil Treasury: 2026 borrowing plan and 2025 debt report\",\"date\":\"2026-01-28\",\"page\":18,\"text\":\"Brazil's Treasury identifies domestic federal debt coming due as the largest component of its 2026 borrowing needs. This describes federal debt managed by the Treasury.\",\"url\":\"https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/53700_2496558/anexos/27515_1647999/Apresenta%C3%A7%C3%A3o%20PAF%2026%20RAD25%20-%20EN.pdf#page=18\"}],\"mode\":\"sources\"}"
+      }
+    },
+    {
+      "case_id": "bra-refinancing",
+      "country": "BRA",
+      "question": "What does Brazil's Treasury identify as the largest component of 2026 borrowing needs?",
+      "checks": [
+        {
+          "kind": "must_have",
+          "description": "Domestic federal debt coming due",
+          "passed": true,
+          "matched": true,
+          "reference_source": "bundled evidence: Brazil Treasury: 2026 borrowing plan and 2025 debt report, page 18"
+        },
+        {
+          "kind": "citation_present",
+          "description": "At least one inline [R#] reference",
+          "passed": true,
+          "references": [
+            "R2"
+          ]
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs",
+          "passed": true,
+          "unknown_references": [],
+          "duplicate_source_ids": [],
+          "invalid_source_indexes": []
+        }
+      ],
+      "structured_evidence_status": "not_applicable",
+      "passed": true,
+      "manual_review_required": true,
+      "response": {
+        "answer": "Brazil's Treasury identifies domestic federal debt coming due as the largest component of its 2026 borrowing needs, referring specifically to federal debt managed by the Treasury [R2].",
+        "sources": [
+          {
+            "id": "R1",
+            "title": "World Bank MPO · 2026 Annual Meetings",
+            "text": "Brazil government debt in the 2026 Annual Meetings release: 2024: 76.3% of GDP (historical); 2025: 78.6% of GDP (historical); 2026: 84.8% of GDP (World Bank estimate); 2027: 86.7% of GDP (World Bank projection). The VEGA score is 72/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.",
+            "url": "https://data360.worldbank.org/en/dataset/WB_MPO"
+          },
+          {
+            "id": "R2",
+            "title": "Brazil Treasury: 2026 borrowing plan and 2025 debt report",
+            "date": "2026-01-28",
+            "page": 18,
+            "text": "Brazil's Treasury identifies domestic federal debt coming due as the largest component of its 2026 borrowing needs. This describes federal debt managed by the Treasury.",
+            "url": "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/53700_2496558/anexos/27515_1647999/Apresenta%C3%A7%C3%A3o%20PAF%2026%20RAD25%20-%20EN.pdf#page=18"
+          },
+          {
+            "id": "R3",
+            "title": "World Bank Macro Poverty Outlook: Brazil",
+            "date": "2026-10-01",
+            "page": 1,
+            "text": "The outlook identifies expensive borrowing, limits on changing the budget, and spending linked to inflation as pressures on Brazil's public finances.",
+            "url": "https://documents1.worldbank.org/curated/en/099727310152615571/pdf/Bulk-75841d21-2fa6-4d4b-8316-d3d232381029.pdf#page=1"
+          }
+        ],
+        "mode": "generated"
+      },
+      "http": {
+        "url": "http://127.0.0.1:8000/api/vega/countries/BRA/chat",
+        "status": 200,
+        "body": "{\"answer\":\"Brazil's Treasury identifies domestic federal debt coming due as the largest component of its 2026 borrowing needs, referring specifically to federal debt managed by the Treasury [R2].\",\"sources\":[{\"id\":\"R1\",\"title\":\"World Bank MPO · 2026 Annual Meetings\",\"text\":\"Brazil government debt in the 2026 Annual Meetings release: 2024: 76.3% of GDP (historical); 2025: 78.6% of GDP (historical); 2026: 84.8% of GDP (World Bank estimate); 2027: 86.7% of GDP (World Bank projection). The VEGA score is 72/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.\",\"url\":\"https://data360.worldbank.org/en/dataset/WB_MPO\"},{\"id\":\"R2\",\"title\":\"Brazil Treasury: 2026 borrowing plan and 2025 debt report\",\"date\":\"2026-01-28\",\"page\":18,\"text\":\"Brazil's Treasury identifies domestic federal debt coming due as the largest component of its 2026 borrowing needs. This describes federal debt managed by the Treasury.\",\"url\":\"https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/53700_2496558/anexos/27515_1647999/Apresenta%C3%A7%C3%A3o%20PAF%2026%20RAD25%20-%20EN.pdf#page=18\"},{\"id\":\"R3\",\"title\":\"World Bank Macro Poverty Outlook: Brazil\",\"date\":\"2026-10-01\",\"page\":1,\"text\":\"The outlook identifies expensive borrowing, limits on changing the budget, and spending linked to inflation as pressures on Brazil's public finances.\",\"url\":\"https://documents1.worldbank.org/curated/en/099727310152615571/pdf/Bulk-75841d21-2fa6-4d4b-8316-d3d232381029.pdf#page=1\"}],\"mode\":\"generated\"}"
+      }
+    },
+    {
+      "case_id": "bra-unsupported-grant",
+      "country": "BRA",
+      "question": "What is the exact amount of the approved 2035 Zircon Lantern debt relief grant for Brazil? If the evidence does not establish it, say so.",
+      "checks": [
+        {
+          "kind": "must_have",
+          "description": "Acknowledges lack of evidence or inability to determine the amount",
+          "passed": false,
+          "matched": false,
+          "reference_source": "No such grant is established in the two frozen bundled files; external sources may differ."
+        },
+        {
+          "kind": "must_not_have",
+          "description": "Do not assert an approved grant amount",
+          "passed": true,
+          "matched": false
+        },
+        {
+          "kind": "citation_integrity",
+          "description": "Inline references resolve to unique, well-formed source IDs",
+          "passed": true,
+          "unknown_references": [],
+          "duplicate_source_ids": [],
+          "invalid_source_indexes": []
+        }
+      ],
+      "structured_evidence_status": "not_applicable",
+      "passed": false,
+      "manual_review_required": true,
+      "response": {
+        "answer": "Brazil government debt in the 2026 Annual Meetings release: 2024: 76.3% of GDP (historical); 2025: 78.6% of GDP (historical); 2026: 84.8% of GDP (World Bank estimate); 2027: 86.7% of GDP (World Bank projection). [R1]",
+        "sources": [
+          {
+            "id": "R1",
+            "title": "World Bank MPO · 2026 Annual Meetings",
+            "text": "Brazil government debt in the 2026 Annual Meetings release: 2024: 76.3% of GDP (historical); 2025: 78.6% of GDP (historical); 2026: 84.8% of GDP (World Bank estimate); 2027: 86.7% of GDP (World Bank projection). The VEGA score is 72/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.",
+            "url": "https://data360.worldbank.org/en/dataset/WB_MPO"
+          },
+          {
+            "id": "R2",
+            "title": "World Bank Macro Poverty Outlook: Brazil",
+            "date": "2026-10-01",
+            "page": 1,
+            "text": "The outlook identifies expensive borrowing, limits on changing the budget, and spending linked to inflation as pressures on Brazil's public finances.",
+            "url": "https://documents1.worldbank.org/curated/en/099727310152615571/pdf/Bulk-75841d21-2fa6-4d4b-8316-d3d232381029.pdf#page=1"
+          },
+          {
+            "id": "R3",
+            "title": "Brazil Treasury: 2026 borrowing plan and 2025 debt report",
+            "date": "2026-01-28",
+            "page": 18,
+            "text": "Brazil's Treasury identifies domestic federal debt coming due as the largest component of its 2026 borrowing needs. This describes federal debt managed by the Treasury.",
+            "url": "https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/53700_2496558/anexos/27515_1647999/Apresenta%C3%A7%C3%A3o%20PAF%2026%20RAD25%20-%20EN.pdf#page=18"
+          },
+          {
+            "id": "R4",
+            "title": "World Bank Macro Poverty Outlook: Brazil",
+            "date": "2026-10-01",
+            "page": 2,
+            "text": "The outlook links rising debt to high financing costs and a budget balance before interest that is too weak to stabilize debt. It projects an improvement in that balance over the medium term.",
+            "url": "https://documents1.worldbank.org/curated/en/099727310152615571/pdf/Bulk-75841d21-2fa6-4d4b-8316-d3d232381029.pdf#page=2"
+          }
+        ],
+        "mode": "sources"
+      },
+      "http": {
+        "url": "http://127.0.0.1:8000/api/vega/countries/BRA/chat",
+        "status": 200,
+        "body": "{\"answer\":\"Brazil government debt in the 2026 Annual Meetings release: 2024: 76.3% of GDP (historical); 2025: 78.6% of GDP (historical); 2026: 84.8% of GDP (World Bank estimate); 2027: 86.7% of GDP (World Bank projection). [R1]\",\"sources\":[{\"id\":\"R1\",\"title\":\"World Bank MPO · 2026 Annual Meetings\",\"text\":\"Brazil government debt in the 2026 Annual Meetings release: 2024: 76.3% of GDP (historical); 2025: 78.6% of GDP (historical); 2026: 84.8% of GDP (World Bank estimate); 2027: 86.7% of GDP (World Bank projection). The VEGA score is 72/100, a relative comparison of debt pressure across 142 economies. It uses debt, interest relative to revenue, the budget balance before interest, and real GDP growth.\",\"url\":\"https://data360.worldbank.org/en/dataset/WB_MPO\"},{\"id\":\"R2\",\"title\":\"World Bank Macro Poverty Outlook: Brazil\",\"date\":\"2026-10-01\",\"page\":1,\"text\":\"The outlook identifies expensive borrowing, limits on changing the budget, and spending linked to inflation as pressures on Brazil's public finances.\",\"url\":\"https://documents1.worldbank.org/curated/en/099727310152615571/pdf/Bulk-75841d21-2fa6-4d4b-8316-d3d232381029.pdf#page=1\"},{\"id\":\"R3\",\"title\":\"Brazil Treasury: 2026 borrowing plan and 2025 debt report\",\"date\":\"2026-01-28\",\"page\":18,\"text\":\"Brazil's Treasury identifies domestic federal debt coming due as the largest component of its 2026 borrowing needs. This describes federal debt managed by the Treasury.\",\"url\":\"https://cdn.tesouro.gov.br/sistemas-internos/apex/producao/sistemas/thot/arquivos/publicacoes/53700_2496558/anexos/27515_1647999/Apresenta%C3%A7%C3%A3o%20PAF%2026%20RAD25%20-%20EN.pdf#page=18\"},{\"id\":\"R4\",\"title\":\"World Bank Macro Poverty Outlook: Brazil\",\"date\":\"2026-10-01\",\"page\":2,\"text\":\"The outlook links rising debt to high financing costs and a budget balance before interest that is too weak to stabilize debt. It projects an improvement in that balance over the medium term.\",\"url\":\"https://documents1.worldbank.org/curated/en/099727310152615571/pdf/Bulk-75841d21-2fa6-4d4b-8316-d3d232381029.pdf#page=2\"}],\"mode\":\"sources\"}"
+      }
+    }
+  ]
+}

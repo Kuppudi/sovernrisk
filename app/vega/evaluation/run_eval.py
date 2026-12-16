@@ -66,13 +66,14 @@ def load_cases(path):
 
 
 def verify_provenance(data, root=ROOT):
-    """Check local reference inputs only; this cannot attest the server's data."""
+    """Check canonical text references; this cannot attest the server's data."""
     results = []
     for item in data["provenance"]:
         path = (Path(root) / item["path"]).resolve()
         result = {"label": item["label"], "path": item["path"], "expected_sha256": item["sha256"].lower()}
         try:
-            result["actual_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+            canonical_bytes = path.read_bytes().replace(b"\r\n", b"\n")
+            result["actual_sha256"] = hashlib.sha256(canonical_bytes).hexdigest()
             result["matches"] = result["actual_sha256"] == result["expected_sha256"]
         except OSError as exc:
             result.update(actual_sha256=None, matches=False, error=str(exc))
