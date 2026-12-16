@@ -1,0 +1,232 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { createRoot } from 'react-dom/client'
+import { request, type Answer, type Citation, type Demo, type Workspace } from './api'
+import './styles.css'
+
+type Exchange = { question: string; answer: Answer }
+
+function message(error: unknown) {
+  return error instanceof Error ? error.message : 'The request could not be completed.'
+}
+
+function App() {
+  const [demo, setDemo] = useState<Demo>()
+  const [persona, setPersona] = useState('')
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    const controller = new AbortController()
+    request<Demo>('/api/rfp/demo', undefined, { signal: controller.signal })
+      .then(data => { setPersona(data.personas[0].id); setDemo(data) })
+      .catch(error => { if (!controller.signal.aborted) setError(message(error)) })
+    return () => controller.abort()
+  }, [])
+
+  return <>
+    <header className="topbar">
+      <div className="topbar-inner">
+        <div className="brand"><span className="brand-mark" aria-hidden="true">R</span>RFP Assist</div>
+        {demo && <label className="role">Demo persona
+          <select value={persona} onChange={event => setPersona(event.target.value)}>
+            {demo.personas.map(entry => <option key={entry.id} value={entry.id}>{entry.label}</option>)}
+          </select>
+        </label>}
+      </div>
+    </header>
+    {demo ? <ProjectWorkspace key={persona} path={demo.path} persona={persona} />
+      : <main className="shell"><p role={error ? 'alert' : 'status'}>{error || 'Loading workspace…'}</p></main>}
+  </>
+}
+
+function ProjectWorkspace({ path, persona }: { path: string; persona: string }) {
+  const [workspace, setWorkspace] = useState<Workspace>()
+  const [view, setView] = useState<'requirements' | 'bids'>('requirements')
+  const [change, setChange] = useState('')
+  const [workspaceError, setWorkspaceError] = useState('')
+  const [chatError, setChatError] = useState('')
+  const [question, setQuestion] = useState('')
+  const [pendingQuestion, setPendingQuestion] = useState('')
+  const [exchanges, setExchanges] = useState<Exchange[]>([])
+  const [source, setSource] = useState<Citation>()
+  const dialog = useRef<HTMLDialogElement>(null)
+  const sourceRequest = useRef<AbortController | null>(null)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    request<Workspace>(path, persona, { signal: controller.signal }).then(setWorkspace)
+      .catch(error => { if (!controller.signal.aborted) setWorkspaceError(message(error)) })
+    return () => {
+      controller.abort()
+      sourceRequest.current?.abort()
+    }
+  }, [path, persona])
+
+  useEffect(() => {
+    if (source && !dialog.current?.open) dialog.current?.showModal()
+  }, [source])
+
+  async function update(suffix: string, method: string, label: string) {
+    setChange(label)
+    setWorkspaceError('')
+    try {
+      setWorkspace(await request<Workspace>(path + suffix, persona, { method }))
+    } catch (error) {
+      setWorkspaceError(message(error))
+    } finally {
+      setChange('')
+    }
+  }
+
+  async function ask(text: string) {
+    const trimmed = text.trim()
+    if (!trimmed || pendingQuestion) return
+    setPendingQuestion(trimmed)
+    setChatError('')
+    try {
+      const answer = await request<Answer>(path + '/questions', persona, {
+        method: 'POST', body: JSON.stringify({ text: trimmed }),
+      })
+      setExchanges(previous => [...previous, { question: trimmed, answer }])
+      setQuestion('')
+    } catch (error) {
+      setChatError(message(error))
+    } finally {
+      setPendingQuestion('')
+    }
+  }
+
+  async function openSource(citation: Citation, fromChat = false) {
+    sourceRequest.current?.abort()
+    const controller = new AbortController()
+    sourceRequest.current = controller
+    const setError = fromChat ? setChatError : setWorkspaceError
+    setError('')
+    try {
+      setSource(await request<Citation>(path + '/sources/' + citation.id, persona, { signal: controller.signal }))
+    } catch (error) {
+      if (!controller.signal.aborted) setError(message(error))
+    }
+  }
+
+  function submit(event: FormEvent) {
+    event.preventDefault()
+    void ask(question)
+  }
+
+  if (!workspace) return <main className="shell"><p role={workspaceError ? 'alert' : 'status'}>
+    {workspaceError || 'Loading workspace…'}
+  </p></main>
+
+  return <main className="shell">
+    <div className="context">
+      <div>
+        <p className="reference">{workspace.procurement_reference} <span>·</span> Fictional project</p>
+        <h1>{workspace.project.title}</h1>
+        <p className="lot">{workspace.lot.title}</p>
+      </div>
+      <span className="stage">{workspace.stage}</span>
+    </div>
+
+    <div className="layout">
+      <section className="panel workspace" aria-label="Procurement workspace">
+        <nav className="tabs" aria-label="Workspace views">
+          <button aria-pressed={view === 'requirements'} onClick={() => setView('requirements')}>Requirements</button>
+          <button aria-pressed={view === 'bids'} onClick={() => setView('bids')}>Bid responses</button>
+        </nav>
+        {workspaceError && <p className="alert" role="alert">{workspaceError}</p>}
+        {view === 'requirements' ? <>
+          <div className="section-head">
+            <div><h2>Solicitation</h2><p>{workspace.source_title}</p></div>
+            {workspace.can_review && !workspace.imported &&
+              <button className="primary" disabled={!!change} onClick={() => void update('/sample', 'POST', 'import')}>
+                {change === 'import' ? 'Importing…' : 'Import sample'}
+              </button>}
+          </div>
+          <ul className="rows">
+            {workspace.requirements.map(row => <li key={row.id}>
+              <div className="row-meta">{row.id.toUpperCase()} <span>·</span> {row.category}
+                <span className={row.status === 'Reviewed' ? 'status done' : 'status'}>{row.status}</span>
+              </div>
+              <h3>{row.title}</h3>
+              <p className="excerpt">{row.citation.excerpt}</p>
+              <div className="row-actions">
+                <button className="source" onClick={() => void openSource(row.citation)}>View {row.citation.section}</button>
+                {workspace.can_review && row.status === 'Pending review' &&
+                  <button className="secondary" disabled={!!change}
+                    onClick={() => void update('/requirements/' + row.id + '/review', 'PUT', row.id)}>
+                    {change === row.id ? 'Saving…' : 'Mark reviewed'}
+                  </button>}
+              </div>
+            </li>)}
+          </ul>
+          {!workspace.requirements.length && <p className="empty">
+            {workspace.can_review ? 'Import the sample to review its source requirements.' : 'Reviewed solicitation requirements will appear here.'}
+          </p>}
+        </> : <>
+          <div className="section-head"><div><h2>Submissions</h2><p>Responses available to your current persona</p></div></div>
+          <ul className="rows">
+            {workspace.responses.map(row => <li key={row.id}>
+              <div className="row-meta">{row.envelope} envelope</div>
+              <h3>{row.vendor}</h3>
+              <p className="excerpt">{row.citation.excerpt}</p>
+              {!!row.requirement_ids.length && <p className="row-meta">
+                Related requirements · {row.requirement_ids.map(id => id.toUpperCase()).join(', ')}
+              </p>}
+              <div className="row-actions"><button className="source" onClick={() => void openSource(row.citation)}>
+                View {row.citation.section}
+              </button></div>
+            </li>)}
+          </ul>
+          {!workspace.responses.length && <p className="empty">No bid responses are available to this persona at this stage.</p>}
+        </>}
+      </section>
+
+      <section className="panel assistant" aria-label="Knowledge assistant">
+        <div className="section-head">
+          <div><h2>Knowledge assistant</h2><p>Answers from sources available to your persona</p></div>
+        </div>
+        <div className="conversation" aria-live="polite">
+          {!exchanges.length && !pendingQuestion && <p className="chat-empty">
+            {workspace.suggested_questions.length ? 'Ask a question or use a suggestion below.' : 'Review a requirement to make its source available for questions.'}
+          </p>}
+          {exchanges.map((item, i) => <div className="exchange" key={i}>
+            <p className="user-message">{item.question}</p>
+            <div className="reply">
+              <p>{item.answer.text}</p>
+              {item.answer.citation && <button className="source"
+                onClick={() => { if (item.answer.citation) void openSource(item.answer.citation, true) }}>
+                {item.answer.citation.document} · {item.answer.citation.section}
+              </button>}
+            </div>
+          </div>)}
+          {pendingQuestion && <p className="user-message">{pendingQuestion}</p>}
+        </div>
+        {!!workspace.suggested_questions.length && <div className="suggestions" aria-label="Suggested questions">
+          {workspace.suggested_questions.map(prompt => <button key={prompt} className="secondary"
+            disabled={!!pendingQuestion} onClick={() => void ask(prompt)}>{prompt}</button>)}
+        </div>}
+        {chatError && <p className="alert" role="alert">{chatError}</p>}
+        <form className="composer" onSubmit={submit}>
+          <label htmlFor="question" className="visually-hidden">Question</label>
+          <input id="question" value={question} maxLength={400} disabled={!!pendingQuestion}
+            onChange={event => setQuestion(event.target.value)} placeholder="Ask about this lot…" />
+          <button className="primary" type="submit" disabled={!question.trim() || !!pendingQuestion}>
+            {pendingQuestion ? 'Checking…' : 'Ask'}
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <dialog ref={dialog} aria-labelledby="source-title">
+      {source && <>
+        <div className="dialog-head">
+          <div><p className="reference">{source.section} · Version {source.version}</p><h2 id="source-title">{source.document}</h2></div>
+          <form method="dialog"><button className="secondary">Close</button></form>
+        </div>
+        <blockquote>{source.excerpt}</blockquote>
+      </>}
+    </dialog>
+  </main>
+}
+
+createRoot(document.getElementById('root')!).render(<App />)

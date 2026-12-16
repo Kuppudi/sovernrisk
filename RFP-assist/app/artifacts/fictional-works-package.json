@@ -1,0 +1,51 @@
+{
+  "project": {"id": "northbank", "title": "Northbank Corridor Improvements"},
+  "procurement": {"id": "roads", "project_id": "northbank", "reference": "RFB-NC-01", "stage": "Technical evaluation", "technical_open": true, "financial_open": false},
+  "lot": {"id": "lot-01", "procurement_id": "roads", "title": "Lot 01 · Road and drainage works"},
+  "source_title": "Northbank Works Solicitation",
+  "requirements": [
+    {
+      "id": "req-01",
+      "title": "Comparable construction experience",
+      "category": "Qualification",
+      "citation": {"id": "works-v1-2-1", "document_id": "northbank-works", "version": 1, "document": "Northbank Works Solicitation", "section": "§ 2.1", "excerpt": "Submit client completion certificates for two road rehabilitation contracts completed within the past five years."},
+      "questions": ["What experience must bidders show?", "What is the experience requirement?", "What documents prove experience?", "What past projects are required?"]
+    },
+    {
+      "id": "req-02",
+      "title": "Traffic management plan",
+      "category": "Technical",
+      "citation": {"id": "works-v1-3-2", "document_id": "northbank-works", "version": 1, "document": "Northbank Works Solicitation", "section": "§ 3.2", "excerpt": "Submit a traffic management plan showing temporary detours, pedestrian access, and emergency access during construction."},
+      "questions": ["What goes in the traffic management plan?", "What are the traffic management requirements?", "What detours are required?"]
+    },
+    {
+      "id": "req-03",
+      "title": "Priced bill of quantities",
+      "category": "Commercial",
+      "citation": {"id": "works-v1-4-1", "document_id": "northbank-works", "version": 1, "document": "Northbank Works Solicitation", "section": "§ 4.1", "excerpt": "Include a priced bill of quantities in the financial envelope. State unit rates and extended amounts in USD."},
+      "questions": ["How should bidders submit pricing?", "Which currency is required?", "What goes in the financial envelope?"]
+    }
+  ],
+  "bids": [
+    {
+      "id": "granite-technical", "lot_id": "lot-01", "vendor_id": "granite", "vendor": "Granite Civil", "envelope": "Technical", "requirement_ids": ["req-02"],
+      "citation": {"id": "granite-v1-t-1", "document_id": "granite-technical", "version": 1, "document": "Granite Civil Technical Submission", "section": "§ T.1", "excerpt": "Granite Civil proposes phased lane closures with a signed pedestrian diversion."},
+      "questions": ["What does Granite Civil propose?", "What is Granite Civil's technical response?"]
+    },
+    {
+      "id": "granite-financial", "lot_id": "lot-01", "vendor_id": "granite", "vendor": "Granite Civil", "envelope": "Financial", "requirement_ids": ["req-03"],
+      "citation": {"id": "granite-v1-f-1", "document_id": "granite-financial", "version": 1, "document": "Granite Civil Financial Submission", "section": "§ F.1", "excerpt": "Granite Civil submitted a bid total of USD 4,275,000."},
+      "questions": ["What is Granite Civil's bid price?", "What is Granite Civil's bid total?"]
+    },
+    {
+      "id": "shoreline-technical", "lot_id": "lot-01", "vendor_id": "shoreline", "vendor": "Shoreline Works", "envelope": "Technical", "requirement_ids": ["req-02"],
+      "citation": {"id": "shoreline-v1-t-1", "document_id": "shoreline-technical", "version": 1, "document": "Shoreline Works Technical Submission", "section": "§ T.1", "excerpt": "Shoreline Works proposes weekend detours and continuous emergency access."},
+      "questions": ["What does Shoreline Works propose?", "What is Shoreline Works' technical response?"]
+    },
+    {
+      "id": "shoreline-financial", "lot_id": "lot-01", "vendor_id": "shoreline", "vendor": "Shoreline Works", "envelope": "Financial", "requirement_ids": ["req-03"],
+      "citation": {"id": "shoreline-v1-f-1", "document_id": "shoreline-financial", "version": 1, "document": "Shoreline Works Financial Submission", "section": "§ F.1", "excerpt": "Shoreline Works submitted a bid total of USD 4,390,000."},
+      "questions": ["What is Shoreline Works' bid price?", "What is Shoreline Works' bid total?"]
+    }
+  ]
+}
