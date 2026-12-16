@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>VEGA chat review</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 15px/1.55 system-ui, sans-serif;
+    color: #1d2939;
+    background: #f3f5f8;
+    --border: #dce3ea;
+    --muted: #516277;
+    --blue: #17486e;
+    --active: #e7f1fa;
+  }
+  * { box-sizing: border-box }
+  [hidden] { display: none !important }
+  body { margin: 0 }
+  header { background: #102b43; color: #fff; padding: 22px 28px }
+  header > div, main { max-width: 1270px; margin: 0 auto }
+  main { padding: 20px 24px 36px }
+  h1, h2, h3, p { margin: 0 }
+  h1 { font-size: clamp(24px, 4vw, 34px); letter-spacing: -.035em; line-height: 1.2 }
+  h2 { font-size: 19px; letter-spacing: -.02em }
+  h3 { font-size: 14px }
+  button, input, textarea, select { font: inherit }
+  button, select, summary { cursor: pointer }
+  button { padding: 7px 12px; border: 1px solid var(--border); border-radius: 7px; background: #fff; color: #26384b }
+  button:hover:not(:disabled) { border-color: #6b95b5 }
+  button:disabled { opacity: .5; cursor: default }
+  button.primary { background: var(--blue); border-color: var(--blue); color: white; font-weight: 650 }
+  button.primary:hover:not(:disabled) { background: #103d60 }
+  :focus-visible { outline: 3px solid #1370a7; outline-offset: 2px }
+  a { color: #145380 }
+  input[type=text], textarea, select {
+    border: 1px solid #bbc9d7; border-radius: 7px; padding: 7px 10px; color: inherit; background: white
+  }
+  textarea { display: block; width: 100%; min-height: 112px; resize: vertical }
+  .muted, small { color: var(--muted) }
+  header small { color: #d4e2ef; overflow-wrap: anywhere; display: block; margin-top: 5px }
+  .surface { background: white; border: 1px solid var(--border); border-radius: 12px }
+  .toolbar, .section-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+  .toolbar { padding: 13px 16px; margin-bottom: 16px }
+  .toolbar label { display: flex; align-items: center; gap: 9px; font-weight: 650 }
+  .toolbar input[type=text] { width: min(200px, 100%); font-weight: 400 }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+  #progress { font-weight: 650 }
+  #message { min-height: 20px; flex: 1 1 100%; font-size: 13px }
+  #message:empty { display: none }
+  #message[data-error=true] { color: #9a341d }
+  .workspace { display: grid; grid-template-columns: minmax(215px, 280px) minmax(0, 1fr); gap: 16px; align-items: start }
+  aside { overflow: hidden }
+  .queue-controls { padding: 13px; display: grid; gap: 8px; border-bottom: 1px solid var(--border) }
+  .queue-controls label { font-size: 13px; color: var(--muted); display: grid; gap: 3px }
+  .queue { display: grid; gap: 4px; margin: 0; padding: 8px; list-style: none; max-height: 68vh; overflow: auto }
+  .queue button { display: grid; gap: 4px; width: 100%; text-align: left; border-color: transparent; line-height: 1.4 }
+  .queue button[aria-current=true] { background: var(--active); border-color: #b4ccde }
+  .queue .question-preview { font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+  .queue small, .pill { font-size: 12px }
+  .case { padding: 16px 18px 20px; min-width: 0 }
+  .nav { display: flex; gap: 6px }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 5px; color: #41546b; background: #edf1f5 }
+  .flag { color: #86450c; background: #fff1db }
+  .section-bar .pill { margin-top: 5px }
+  .thread { display: grid; gap: 12px; margin-top: 16px }
+  .turn { border-radius: 9px; padding: 12px 14px; min-width: 0; background: #f1f4f7 }
+  .turn.prompt { justify-self: end; width: fit-content; max-width: 90%; background: var(--active) }
+  .turn h3 { color: #224966; margin-bottom: 3px }
+  .turn p, .source-excerpt { white-space: pre-wrap; overflow-wrap: anywhere }
+  .support { margin: 12px 0; border-bottom: 1px solid var(--border); padding-bottom: 12px }
+  details { margin-top: 6px }
+  summary { width: fit-content; color: var(--blue); font-weight: 650 }
+  details ul { margin: 5px 0 8px; padding-left: 26px }
+  .source-excerpt { font-size: 13px; color: var(--muted) }
+  .review-form { display: grid; gap: 10px; padding-top: 4px }
+  fieldset { border: 0; padding: 0; margin: 0 }
+  legend { font-weight: 700; margin-bottom: 6px; font-size: 16px }
+  .choices { display: flex; flex-wrap: wrap; gap: 6px }
+  .choices label {
+    border: 1px solid #bbc9d7; padding: 6px 10px; border-radius: 7px; display: inline-flex; align-items: center; gap: 5px
+  }
+  .choices label:has(input:checked) { background: var(--active); border-color: #5685a9; font-weight: 600 }
+  .choices label:has(input:disabled) { opacity: .55 }
+  .reason label { font-weight: 650; display: block; margin-bottom: 3px }
+  .empty { padding: 18px }
+  @media (max-width: 700px) {
+    main { padding: 12px }
+    header { padding: 14px }
+    .workspace { grid-template-columns: 1fr }
+    .queue { max-height: 180px }
+    .case { padding: 12px }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>VEGA chat review</h1>
+    <small id="report-name"></small>
+  </div>
+</header>
+<main>
+  <section class="surface toolbar" aria-label="Review controls">
+    <label>Reviewer <input type="text" id="reviewer" placeholder="Your name" autocomplete="name"></label>
+    <span id="progress" role="status"></span>
+    <div class="tools">
+      <button type="button" id="resume">Resume from JSON</button>
+      <input type="file" id="resume-file" accept=".json,application/json" hidden>
+      <button type="button" class="primary" id="download">Download review</button>
+    </div>
+    <p id="message" role="status"></p>
+  </section>
+  <div class="workspace">
+    <aside class="surface" aria-label="Case list">
+      <div class="queue-controls">
+        <h2>Questions</h2>
+        <label>Filter <select id="filter"></select></label>
+      </div>
+      <ul class="queue" id="queue"></ul>
+    </aside>
+    <section class="surface case" id="case" aria-labelledby="case-title">
+      <div class="section-bar">
+        <div>
+          <h2 id="case-title"></h2>
+          <span class="pill" id="case-mode"></span>
+          <span class="pill flag" id="case-flags"></span>
+        </div>
+        <div class="nav" aria-label="Case navigation">
+          <button type="button" id="previous">Previous</button>
+          <button type="button" id="next">Next</button>
+        </div>
+      </div>
+      <div class="thread">
+        <article class="turn prompt">
+          <h3>User question</h3>
+          <p id="question"></p>
+        </article>
+        <article class="turn">
+          <h3>VEGA reply</h3>
+          <p id="answer"></p>
+        </article>
+      </div>
+      <div class="support">
+        <details id="source-details"><summary id="source-heading"></summary><ul id="sources"></ul></details>
+        <details id="check-details"><summary id="check-heading"></summary><ul id="checks"></ul></details>
+      </div>
+      <div class="review-form">
+        <fieldset>
+          <legend>Your assessment</legend>
+          <div class="choices">
+            <label><input type="radio" name="verdict" value="correct"> Correct</label>
+            <label><input type="radio" name="verdict" value="incorrect"> Not correct</label>
+            <label><input type="radio" name="verdict" value="unverifiable"> Unverifiable</label>
+            <label><input type="radio" name="verdict" value=""> Unreviewed</label>
+          </div>
+        </fieldset>
+        <div class="reason">
+          <label for="reason">Reasoning</label>
+          <textarea id="reason" placeholder="Explain your rating. If something is off, add the correction and relevant source."></textarea>
+        </div>
+      </div>
+    </section>
+    <p class="surface empty" id="empty" hidden>No questions match this filter.</p>
+  </div>
+</main>
+<script type="application/json" id="review-data"><!-- REVIEW_DATA --></script>
+<script>
+(() => {
+  'use strict'
+  const get = id => document.getElementById(id)
+  const { report_name: reportName, review, display } = JSON.parse(get('review-data').textContent)
+  const labels = { correct: 'Correct', incorrect: 'Not correct', unverifiable: 'Unverifiable' }
+  const storageKey = 'vega-chat-review:' + review.report_sha256
+  const cases = review.cases.map((item, index) => ({
+    item, display: display[index], index, flags: display[index].checks.filter(check => check.passed === false).length,
+  }))
+  const reviewer = get('reviewer')
+  const reason = get('reason')
+  const filter = get('filter')
+  const radios = [...document.querySelectorAll('[name=verdict]')]
+  let selected = cases[0]
+  let storageAvailable = true
+
+  const isComplete = item => Boolean(item.label && item.rationale.trim())
+  const canMarkCorrect = entry => !entry.display.error && Boolean(entry.item.answer?.trim())
+  const matching = () => cases.filter(entry => filter.value === 'all'
+    || (filter.value === 'flagged' && entry.flags) || (filter.value === 'unreviewed' && !isComplete(entry.item)))
+  const text = (id, value) => { get(id).textContent = value }
+  function element(tag, value, className) {
+    const node = document.createElement(tag)
+    node.textContent = value
+    if (className) node.className = className
+    return node
+  }
+  function showMessage(value, error = false) {
+    get('message').dataset.error = String(error)
+    text('message', value)
+  }
+
+  function restore(saved) {
+    if (saved?.schema_version !== 1 || saved.report_sha256 !== review.report_sha256
+      || typeof saved.reviewer?.name !== 'string' || !Array.isArray(saved.cases)) {
+      throw new Error('Choose a VEGA review JSON for this exact report.')
+    }
+    const byId = new Map(cases.map(entry => [entry.item.case_id, entry]))
+    const entries = new Map()
+    for (const item of saved.cases) {
+      if (!item || entries.has(item.case_id) || !byId.has(item.case_id) || typeof item.rationale !== 'string'
+        || (item.label !== null && !Object.hasOwn(labels, item.label))
+        || (item.label === 'correct' && !canMarkCorrect(byId.get(item.case_id)))) {
+        throw new Error('The saved review contains invalid ratings or case IDs.')
+      }
+      entries.set(item.case_id, item)
+    }
+    review.reviewer.name = saved.reviewer.name
+    for (const { item } of cases) {
+      const previous = entries.get(item.case_id)
+      item.label = previous?.label ?? null
+      item.rationale = previous?.rationale ?? ''
+    }
+  }
+
+  function saveDraft() {
+    if (!storageAvailable) return
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(review))
+    } catch {
+      storageAvailable = false
+      showMessage('This browser could not save the draft. Download your review before closing this page.', true)
+    }
+  }
+
+  function renderQueue() {
+    const rows = matching().map(entry => {
+      const { item } = entry
+      const row = element('li', '')
+      const button = element('button', '')
+      button.type = 'button'
+      if (entry === selected) button.setAttribute('aria-current', 'true')
+      const state = isComplete(item) ? labels[item.label] : item.label ? 'Reasoning needed' : 'Unreviewed'
+      const flag = entry.flags ? ' · Automated flag' : ''
+      button.append(element('small', [entry.display.country, state].filter(Boolean).join(' · ') + flag),
+        element('span', item.question, 'question-preview'))
+      button.addEventListener('click', () => {
+        openCase(entry)
+        get('case-title').focus()
+      })
+      row.append(button)
+      return row
+    })
+    get('queue').replaceChildren(...rows)
+    text('progress', `${cases.filter(({ item }) => isComplete(item)).length}/${cases.length} reviewed`)
+    const previous = matching().some(entry => entry.index < (selected?.index ?? 0))
+    const next = matching().some(entry => entry.index > (selected?.index ?? 0))
+    get('previous').disabled = !previous
+    get('next').disabled = !next
+  }
+
+  function sourceLink(source, label) {
+    if (typeof source?.url === 'string' && /^https?:\/\//i.test(source.url)) {
+      const link = element('a', label)
+      link.href = source.url
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      return link
+    }
+    return element('span', label)
+  }
+
+  function renderAnswer(entry) {
+    const sources = Array.isArray(entry.display.sources) ? entry.display.sources.filter(Boolean) : []
+    const answer = entry.item.answer ?? (entry.display.error ? `Request failed. ${entry.display.error}` : 'No reply recorded.')
+    get('answer').replaceChildren(...answer.split(/(\[R\d+\])/gi).map(part => {
+      const id = /^\[(R\d+)\]$/i.exec(part)?.[1].toUpperCase()
+      const matches = id ? sources.filter(source => typeof source.id === 'string' && source.id.toUpperCase() === id) : []
+      return matches.length === 1 ? sourceLink(matches[0], part) : document.createTextNode(part)
+    }))
+    text('source-heading', `Sources (${sources.length})`)
+    get('source-details').hidden = !sources.length
+    get('source-details').open = false
+    get('sources').replaceChildren(...sources.map(source => {
+      const item = element('li', '')
+      const page = source.page ? ` · page ${source.page}` : ''
+      const id = source.id ? `[${source.id}] ` : ''
+      item.append(sourceLink(source, `${id}${source.title || 'Source'}${page}`))
+      if (source.text) item.append(element('p', source.text, 'source-excerpt'))
+      return item
+    }))
+  }
+
+  function openCase(entry) {
+    selected = entry
+    get('case').hidden = !entry
+    get('empty').hidden = Boolean(entry)
+    if (entry) {
+      text('case-title', `Question ${entry.index + 1} of ${cases.length}`)
+      text('case-mode', [entry.display.country, entry.display.mode === 'generated' ? 'Generated reply'
+        : entry.display.mode === 'sources' ? 'Sources mode' : 'Mode unavailable'].filter(Boolean).join(' · '))
+      text('case-flags', `${entry.flags} automated ${entry.flags === 1 ? 'flag' : 'flags'}`)
+      get('case-flags').hidden = !entry.flags
+      text('question', entry.item.question)
+      renderAnswer(entry)
+      const checks = entry.display.checks
+      get('check-details').hidden = !checks.length
+      get('check-details').open = Boolean(entry.flags)
+      text('check-heading', `Automated checks (${checks.length})`)
+      get('checks').replaceChildren(...checks.map(check => {
+        const status = check.passed === false ? 'Flagged' : check.passed === true ? 'Passed' : 'Unrecorded'
+        const item = element('li', `${status} · ${check.description}`)
+        if (check.reference_source) item.append(element('p', check.reference_source, 'source-excerpt'))
+        return item
+      }))
+      for (const radio of radios) {
+        radio.checked = radio.value === (entry.item.label ?? '')
+        radio.disabled = radio.value === 'correct' && !canMarkCorrect(entry)
+      }
+      reason.value = entry.item.rationale
+    }
+    renderQueue()
+  }
+
+  function updateCase() {
+    selected.item.label = radios.find(radio => radio.checked)?.value || null
+    selected.item.rationale = reason.value
+    saveDraft()
+    renderQueue()
+  }
+
+  function downloadReview() {
+    if (!reviewer.value.trim()) {
+      showMessage('Enter your name before downloading the review.', true)
+      reviewer.focus()
+      return
+    }
+    const unfinished = cases.find(({ item }) => item.label && !isComplete(item))
+    if (unfinished) {
+      filter.value = 'all'
+      openCase(unfinished)
+      showMessage('Add reasoning for each rated question before downloading.', true)
+      reason.focus()
+      return
+    }
+    if (!cases.some(({ item }) => isComplete(item))) {
+      showMessage('Rate at least one question and add reasoning before downloading.', true)
+      return
+    }
+    const result = {
+      ...review,
+      reviewer: { name: reviewer.value.trim() },
+      cases: review.cases.filter(item => item.label).map(item => ({ ...item, rationale: item.rationale.trim() })),
+    }
+    const url = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2) + '\n'], { type: 'application/json' }))
+    const link = element('a', '')
+    link.href = url
+    link.download = reportName.replace(/\.json$/i, '') + '-human-review.json'
+    document.body.append(link)
+    link.click()
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    showMessage('Review ready. Share the downloaded JSON to follow up on the feedback.')
+  }
+
+  text('report-name', reportName)
+  get('case-title').tabIndex = -1
+  const flaggedCount = cases.filter(entry => entry.flags).length
+  filter.add(new Option('All questions', 'all'))
+  filter.add(new Option(`Automated flags (${flaggedCount})`, 'flagged'))
+  filter.add(new Option('Awaiting review', 'unreviewed'))
+  let saved
+  try {
+    saved = localStorage.getItem(storageKey)
+  } catch {
+    storageAvailable = false
+    showMessage('This browser could not load a saved draft. Download your review before closing this page.', true)
+  }
+  if (saved) {
+    try { restore(JSON.parse(saved)) }
+    catch { showMessage('The local draft could not be read. You can resume from a downloaded review.', true) }
+  }
+  reviewer.value = review.reviewer.name
+  reviewer.addEventListener('input', () => {
+    review.reviewer.name = reviewer.value
+    saveDraft()
+  })
+  filter.addEventListener('change', () => openCase(matching()[0]))
+  for (const radio of radios) radio.addEventListener('change', updateCase)
+  reason.addEventListener('input', updateCase)
+  get('previous').addEventListener('click', () => openCase(matching().filter(entry => entry.index < selected.index).at(-1)))
+  get('next').addEventListener('click', () => openCase(matching().find(entry => entry.index > selected.index)))
+  get('download').addEventListener('click', downloadReview)
+  get('resume').addEventListener('click', () => get('resume-file').click())
+  get('resume-file').addEventListener('change', async event => {
+    const file = event.target.files[0]
+    if (!file) return
+    try {
+      restore(JSON.parse(await file.text()))
+      reviewer.value = review.reviewer.name
+      filter.value = 'all'
+      openCase(selected ?? cases[0])
+      showMessage('Saved review loaded.')
+      saveDraft()
+    } catch (error) {
+      showMessage(error instanceof SyntaxError ? 'Choose a valid review JSON file.' : error.message, true)
+    } finally {
+      event.target.value = ''
+    }
+  })
+  openCase(selected)
+})()
+</script>
+</body>
+</html>

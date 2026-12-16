@@ -36,6 +36,16 @@ An initial local fallback-only run against the frozen bundled snapshot and evide
 
 ## Human correctness review
 
+To review without editing JSON, create a self-contained browser page from the report:
+
+```powershell
+python app/vega/evaluation/review_eval.py ui --report vega-eval-results.json --output vega-human-review.html
+```
+
+Open the HTML file in a browser. Select a question to read the full VEGA reply, its sources, and any automated flags. Enter your name, select **Correct**, **Not correct**, or **Unverifiable**, and add your reasoning. Download a review JSON at any point to save completed ratings. The page saves a draft when browser storage is available, and **Resume from JSON** restores a downloaded review for the same report. The downloaded JSON works with the `summary` command below.
+
+The page includes the report's questions, answers, and sources for offline review. Keep the HTML with the evaluation outputs that contain the same information.
+
 This separate, offline, standard-library workflow records **human labels**, not LLM grades. First generate a template from the exact report to be reviewed:
 
 ```powershell

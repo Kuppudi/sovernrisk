@@ -80,6 +80,26 @@ def make_template(report, report_sha256):
     }
 
 
+def review_page(report, report_sha256, report_name):
+    review = make_template(report, report_sha256)
+    display = []
+    for case, entry in zip(report["cases"], review["cases"], strict=True):
+        response = case.get("response") or {}
+        display.append({
+            "case_id": case["case_id"],
+            "country": case.get("country"),
+            "mode": response.get("mode"),
+            "sources": response.get("sources") or [],
+            "checks": [{**context, "passed": check.get("passed")}
+                       for context, check in zip(entry["expected_reference_checks"], case["checks"], strict=True)],
+            "error": case.get("error"),
+        })
+    data = json.dumps({"report_name": report_name, "review": review, "display": display},
+                      ensure_ascii=True, allow_nan=False).replace("<", "\\u003c")
+    source = Path(__file__).with_name("review.html").read_text(encoding="utf-8")
+    return source.replace("<!-- REVIEW_DATA -->", data, 1)
+
+
 def summarize_review(report, report_sha256, review):
     cases = report_cases(report)
     if not isinstance(review, dict) or set(review) != {"schema_version", "report_sha256", "reviewer", "cases"}:
@@ -140,6 +160,9 @@ def main(argv=None):
     template = subparsers.add_parser("template", help="Create a blank human review")
     template.add_argument("--report", type=Path, required=True)
     template.add_argument("--output", type=Path, required=True)
+    ui = subparsers.add_parser("ui", help="Create a self-contained browser review page")
+    ui.add_argument("--report", type=Path, required=True)
+    ui.add_argument("--output", type=Path, required=True)
     summary = subparsers.add_parser("summary", help="Validate and summarize a completed or partial review")
     summary.add_argument("--report", type=Path, required=True)
     summary.add_argument("--review", type=Path, required=True)
@@ -148,12 +171,17 @@ def main(argv=None):
     try:
         raw, report = read_json(args.report)
         digest = hashlib.sha256(raw).hexdigest()
-        if args.command == "template":
+        if args.command == "ui":
+            page = review_page(report, digest, args.report.name)
+            with args.output.open("x", encoding="utf-8") as output:
+                output.write(page)
+        elif args.command == "template":
             result = make_template(report, digest)
+            write_json(args.output, result)
         else:
             _, review = read_json(args.review)
             result = summarize_review(report, digest, review)
-        write_json(args.output, result)
+            write_json(args.output, result)
     except (OSError, UnicodeError, ValueError, TypeError) as exc:
         print(f"Review error: {exc}", file=sys.stderr)
         return 2

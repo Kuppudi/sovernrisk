@@ -200,6 +200,25 @@ class HumanReviewTests(unittest.TestCase):
     def rate(self, index, label, rationale="Evidence checked"):
         self.review["cases"][index].update(label=label, rationale=rationale)
 
+    def test_ui_embeds_exact_template_and_treats_report_content_as_data(self):
+        self.report["cases"][0]["response"]["answer"] = "A literal </script> in the bot reply."
+        self.report["cases"][0]["response"]["sources"] = [{"id": "R1", "title": "Report", "url": "https://example.org"}]
+        with tempfile.TemporaryDirectory() as directory:
+            report_path = Path(directory) / "report.json"
+            page_path = Path(directory) / "review.html"
+            raw = json.dumps(self.report).encode()
+            report_path.write_bytes(raw)
+            args = ["ui", "--report", str(report_path), "--output", str(page_path)]
+            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                self.assertEqual(reviewer.main(args), 0)
+                self.assertEqual(reviewer.main(args), 2)
+            html = page_path.read_text(encoding="utf-8")
+        marker = '<script type="application/json" id="review-data">'
+        payload = json.loads(html.split(marker, 1)[1].split("</script>", 1)[0])
+        self.assertEqual(payload["review"], reviewer.make_template(self.report, hashlib.sha256(raw).hexdigest()))
+        self.assertIn("\\u003c/script>", html)
+        self.assertEqual(payload["display"][0]["sources"][0]["title"], "Report")
+
     def test_template_does_not_infer_correctness_and_copies_reference_checks(self):
         template = reviewer.make_template(self.report, self.digest)
         self.assertEqual(template["reviewer"], {"name": ""})
