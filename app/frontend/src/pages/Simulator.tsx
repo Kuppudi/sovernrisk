@@ -48,6 +48,6 @@ export function Simulator() {
       <CountryDebtPanel country={country} name={countryName} peerGroup={peerGroup} alternateGroup={alternateGroup}
         year={bundle.outlook_year - 1} assessed={bundle.assessed} />
     </div>}
-    {bundle && <CountryResearchChat key={countryCode} iso3={countryCode} country={countryName} available={Boolean(country)} />}
+    {bundle && <CountryResearchChat key={countryCode} iso3={countryCode} country={countryName} available={Boolean(country)} bundle={bundle} />}
   </div>
 }

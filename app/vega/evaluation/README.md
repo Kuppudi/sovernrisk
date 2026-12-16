@@ -30,7 +30,7 @@ Project-list checks compare the returned rows with the declared query filters an
 
 ## Chat confidence display
 
-The API reports `quality.confidence` as `null` and the UI displays **Answer confidence: not calibrated**. The citation reference percentage measures how many recognized inline citation occurrences resolve to exactly one returned source. A value of 100% can accompany an incomplete or irrelevant answer. Project lists cite each row with an operation URL. A response with no inline citations has no citation reference percentage.
+The API reports `quality.confidence` as `null` and the UI shows **Answer confidence uncalibrated**. For structured replies, the chat also shows how many evidence checks passed and lists each check. The browser compares snapshot facts with the snapshot displayed in the simulator. For project replies, it checks the returned filters, count, limit disclosure, and per-record source links. Generated prose can show resolved citation links while structured evidence checks are unavailable. These checks measure consistency with the returned evidence.
 
 An initial local fallback-only run against the frozen bundled snapshot and evidence passed all automated checks for 8 of 10 draft cases. The Brazil debt-pressure case missed the weak-primary-balance pattern and the unsupported-grant case missed the abstention pattern. These are review leads, not verified error rates; this run did not use a generated answer, external evidence, or a human correctness review.
 

@@ -1,12 +1,30 @@
 import { useEffect, useRef, useState } from 'react'
 import { request } from '../services/api'
+import { citationLinkCheck, findChatSource, structuredEvidenceChecks } from '../services/vegaChatEvidence'
+import type { ChatAnswer } from '../services/vegaChatEvidence'
+import type { RiskBundle } from '../types/vega'
 
-type Source = { id: string; title: string; url: string; page?: number; date?: string }
-type Quality = { confidence: number | null; confidence_status: 'not_calibrated'; citation_reference_score: number | null; citation_references: number; resolved_citation_references: number }
-type Answer = { answer: string; sources: Source[]; mode: 'generated' | 'sources'; quality?: Quality }
-type Turn = { question: string; answer?: Answer; error?: string }
+type Turn = { question: string; answer?: ChatAnswer; error?: string }
 
-export function CountryResearchChat({ iso3, country, available }: { iso3: string; country: string; available: boolean }) {
+export function ChatAnswerChecks({ answer, iso3, bundle }: { answer: ChatAnswer; iso3: string; bundle: RiskBundle }) {
+  const checks = structuredEvidenceChecks(answer, iso3, bundle)
+  const passed = checks.filter(check => check.passed).length
+  const links = citationLinkCheck(answer)
+  const failed = passed < checks.length || links.resolved < links.total
+  const scope = answer.structured_evidence?.kind === 'snapshot_facts' ? 'Snapshot' : 'Project'
+  return <div className={`vega-chat-quality${failed ? ' vega-chat-quality-review' : ''}`}>
+    <strong>{checks.length ? `${scope} evidence checks · ${passed}/${checks.length} passed` : 'Structured evidence checks unavailable'}</strong>
+    <p>{links.total ? `Citation links · ${links.resolved}/${links.total} resolved` : 'No inline citations'} · Answer confidence uncalibrated</p>
+    {checks.length > 0 && <details open={failed}>
+      <summary>Evidence check details</summary>
+      <ul>{checks.map(check => <li key={check.label}>{check.passed ? 'Passed' : 'Needs review'} · {check.label}</li>)}</ul>
+    </details>}
+  </div>
+}
+
+export function CountryResearchChat({ iso3, country, available, bundle }: {
+  iso3: string; country: string; available: boolean; bundle: RiskBundle
+}) {
   const [draft, setDraft] = useState('')
   const [turns, setTurns] = useState<Turn[]>([])
   const [pending, setPending] = useState(false)
@@ -29,17 +47,12 @@ export function CountryResearchChat({ iso3, country, available }: { iso3: string
       {turns.map((turn, index) => <div className="vega-chat-turn" key={index}>
         <p className="vega-chat-question">{turn.question}</p>
         {turn.answer && <div className="vega-chat-answer">
-          <p>{turn.answer.answer.split(/(\[R\d+\])/).map((part, i) => {
-            const source = turn.answer?.sources.find(item => `[${item.id}]` === part)
+          <p>{turn.answer.answer.split(/(\[R\d+\])/i).map((part, i) => {
+            const citation = /^\[(R\d+)\]$/i.exec(part)?.[1]
+            const source = citation && findChatSource(turn.answer?.sources ?? [], citation)
             return source ? <a key={i} href={source.url} target="_blank" rel="noreferrer" title={source.title}>{part}</a> : part
           })}</p>
-          <div className="vega-chat-quality">
-            <strong>Answer confidence: not calibrated</strong>
-            {turn.answer.quality?.citation_reference_score != null && <span> · Citation reference check: {turn.answer.quality.citation_reference_score}% ({turn.answer.quality.resolved_citation_references}/{turn.answer.quality.citation_references})</span>}
-              {turn.answer.quality && turn.answer.quality.citation_reference_score == null && <span> · Citation reference check: unavailable (no inline citations)</span>}
-              {!turn.answer.quality && <span> · Citation reference check: unavailable</span>}
-            <p>This checks citation IDs only, not whether sources support the answer or whether it is correct. Review the sources.</p>
-          </div>
+          <ChatAnswerChecks answer={turn.answer} iso3={iso3} bundle={bundle} />
           {turn.answer.sources.length > 0 && <details>
             <summary>{turn.answer.mode === 'sources' ? 'Source-backed summary · ' : ''}Sources ({turn.answer.sources.length})</summary>
             <ul>{turn.answer.sources.map(source => <li key={source.id}>
@@ -66,7 +79,7 @@ export function CountryResearchChat({ iso3, country, available }: { iso3: string
       setDraft('')
       setPending(true)
       try {
-        const answer = await request<Answer>(`/api/vega/countries/${encodeURIComponent(iso3)}/chat`, {
+        const answer = await request<ChatAnswer>(`/api/vega/countries/${encodeURIComponent(iso3)}/chat`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ question, previous_question: turns.at(-1)?.question ?? '' }),
         })
