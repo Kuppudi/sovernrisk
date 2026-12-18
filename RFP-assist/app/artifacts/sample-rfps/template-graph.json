@@ -1,0 +1,29 @@
+[
+  {
+    "country_code": "VNM",
+    "country_name": "Vietnam",
+    "category": "civil_works",
+    "template_id": "northbank-civil",
+    "version": 1,
+    "title": "Northbank Road and Drainage Works",
+    "file": "northbank-road-and-drainage.docx"
+  },
+  {
+    "country_code": "PHL",
+    "country_name": "Philippines",
+    "category": "building_renovation",
+    "template_id": "alder-renovation",
+    "version": 1,
+    "title": "Alder Civic Center Renovation",
+    "file": "alder-civic-center-renovation.docx"
+  },
+  {
+    "country_code": "IDN",
+    "country_name": "Indonesia",
+    "category": "electrical_works",
+    "template_id": "harborpoint-electrical",
+    "version": 1,
+    "title": "Harborpoint Standby Power Upgrade",
+    "file": "harborpoint-electrical-upgrade.docx"
+  }
+]

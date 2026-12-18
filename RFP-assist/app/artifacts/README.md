@@ -22,3 +22,7 @@ pricing schedule, and invoice requirements.
 
 The Northbank Word sample uses the same fictional setting as the local demo.
 Its reference, RFP-NC-01, identifies a separate sample from the demo's RFB-NC-01.
+
+[Template graph fixture](sample-rfps/template-graph.json) links the fictional
+Word examples to local country and category test cases. Vietnam (`VNM`) is
+the pilot lookup. Every mapping in this fixture is for demo use.

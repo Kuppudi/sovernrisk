@@ -28,6 +28,9 @@ and [the resource map](../RFP-assist/TECH_STACK.md). Use the
 contract when implementing chatbot routes. Follow its clarification loop when
 the intent or an input is missing.
 
+For the partner JSON API and Vietnam template graph pilot, use the separate
+[RFP agent handoff](COPILOT_RFP_AGENT.md).
+
 ```powershell
 py -3.13 -m venv RFP-assist/.venv
 & .\RFP-assist\.venv\Scripts\python.exe -m pip install -r RFP-assist/app/backend/requirements.txt

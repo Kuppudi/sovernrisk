@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from agent import router as agent_router
 from schemas import Answer, Bootstrap, Citation, Question, WorkspaceView
 from workspace import DemoWorkspace, Grant
 
@@ -79,6 +80,7 @@ def ask(question: Question, grant: Access) -> Answer:
 
 
 app.include_router(router)
+app.include_router(agent_router)
 app.mount("/assets", StaticFiles(directory=DIST / "assets", check_dir=False), name="rfp-assets")
 
 
