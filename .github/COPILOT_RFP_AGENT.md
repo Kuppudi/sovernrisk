@@ -1,11 +1,13 @@
 # Copilot handoff for the Vietnam RFP agent demo
 
-Attach this file and the client’s graph schema in Copilot Agent mode. Paste
-the following prompt.
+Attach this file, the
+[captured Vietnam API walkthrough](../RFP-assist/app/artifacts/vietnam-rfp-api-walkthrough.json),
+and the client’s graph schema in Copilot Agent mode. Paste the following prompt.
 
-> Run the local RFP Assist REST demo and verify the five intent routes. Then
-> use the graph schema I provide to connect the read-only template lookup for
-> Vietnam (VNM). Keep the JSON contract below. Verify template selection and
+> Run the local RFP Assist REST demo, verify the five intent routes, and replay
+> the captured Vietnam walkthrough with the conversation IDs returned at runtime.
+> Then use the graph schema I provide to connect the read-only template lookup
+> for Vietnam (VNM). Keep the JSON contract below. Verify template selection and
 > draft creation, and show me the template ID, version, and source returned
 > by the graph. Ask me about missing graph fields or approval rules. Keep
 > the demo on loopback.
@@ -26,6 +28,11 @@ to `POST /api/rfp/agent/turn`. The launcher binds to loopback and the demo
 uses fictional data without a sign-in flow.
 
 ## Request and response examples
+
+The [captured walkthrough](../RFP-assist/app/artifacts/vietnam-rfp-api-walkthrough.json)
+includes the full JSON for template lookup, draft creation, and clarification
+that reroutes to a different intent. Use the port from the launcher when
+replaying the requests. The capture ran on port 8022.
 
 Send this to retrieve a reusable template reference.
 

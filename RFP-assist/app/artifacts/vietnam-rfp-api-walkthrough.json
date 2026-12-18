@@ -1,0 +1,337 @@
+{
+  "captured_at": "2026-12-18",
+  "base_url": "http://127.0.0.1:8022",
+  "environment": "Local demo using the fictional template graph",
+  "notes": [
+    "Request and response bodies contain the actual JSON values sent and received, formatted for reading.",
+    "Replay from the first turn and use the conversation_id from the running API for subsequent turns. Recorded IDs are local to this run.",
+    "Word download metadata describes the binary response. Draft creation returns JSON."
+  ],
+  "template_lookup": {
+    "step": "Template lookup",
+    "request": {
+      "method": "POST",
+      "path": "/api/rfp/agent/turn",
+      "body": {
+        "intent": "create_template",
+        "message": "Return the reusable road works template for Vietnam.",
+        "country_code": "VNM",
+        "category": "civil_works"
+      }
+    },
+    "response": {
+      "status_code": 200,
+      "body": {
+        "conversation_id": "784a8f9e-75f1-4b93-b94c-be160ea03975",
+        "status": "completed",
+        "intent": "create_template",
+        "message": "Selected Northbank Road and Drainage Works, version 1. Open fields are marked in the template.",
+        "template": {
+          "template_id": "northbank-civil",
+          "version": 1,
+          "country_code": "VNM",
+          "category": "civil_works",
+          "title": "Northbank Road and Drainage Works",
+          "download_path": "/api/rfp/agent/templates/northbank-civil/versions/1",
+          "fictional": true
+        },
+        "template_options": [],
+        "artifact": {
+          "artifact_id": "7169b352-5f30-4a13-8eb2-64d0d2df9040",
+          "version": 1,
+          "kind": "template",
+          "template": {
+            "template_id": "northbank-civil",
+            "version": 1,
+            "country_code": "VNM",
+            "category": "civil_works",
+            "title": "Northbank Road and Drainage Works",
+            "download_path": "/api/rfp/agent/templates/northbank-civil/versions/1",
+            "fictional": true
+          },
+          "section_titles": [
+            "1. Scope of work",
+            "2. Procurement timetable",
+            "3. Proposal instructions",
+            "4. Evaluation and award",
+            "5. Bill of quantities",
+            "6. Billing, certification, and closeout"
+          ],
+          "sections": {
+            "project": "[Enter the buyer, project and lot reference.]",
+            "scope": "[Describe the work, deliverables, and acceptance evidence.]",
+            "schedule": "[Enter the issue date, proposal deadline, and completion period.]",
+            "bidder_instructions": "[List the response files and required bidder evidence.]",
+            "evaluation": "[Set qualification checks, scoring weights, and opening rules.]",
+            "pricing": "[Specify the pricing form, units, quantities, or milestones.]",
+            "billing": "[Specify the supporting records, certification, and payment terms.]"
+          },
+          "unresolved_sections": [
+            "project",
+            "scope",
+            "schedule",
+            "bidder_instructions",
+            "evaluation",
+            "pricing",
+            "billing"
+          ]
+        },
+        "change": null,
+        "citations": [],
+        "waiting_for": null
+      }
+    }
+  },
+  "template_download": {
+    "method": "GET",
+    "path": "/api/rfp/agent/templates/northbank-civil/versions/1",
+    "status_code": 200,
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "bytes": 40267,
+    "sha256": "43ef5df84a5a14a3ce28478e2456e9ae4234fdf0007b68cc0c07e8369d6314f1"
+  },
+  "draft_creation": {
+    "step": "Draft creation",
+    "request": {
+      "method": "POST",
+      "path": "/api/rfp/agent/turn",
+      "body": {
+        "intent": "draft_rfp",
+        "message": "Prepare a project draft from this description.",
+        "country_code": "VNM",
+        "category": "civil_works",
+        "project_name": "Lot 2 Access Road",
+        "project_description": "Resurface the access road and replace three culverts.",
+        "draft_sections": {
+          "schedule": "Allow 100 calendar days from notice to proceed.",
+          "bidder_instructions": "Submit technical and financial files separately. Include two road rehabilitation references and a traffic staging plan.",
+          "evaluation": "Check required documents first. Score technical merit out of 60 and price out of 40. Open price files after technical screening.",
+          "pricing": "Quote USD unit rates for milling, resurfacing, and culvert replacement.",
+          "billing": "Invoice monthly against accepted field quantities. Attach measurement sheets and reference the contract or PO and any approved changes."
+        }
+      }
+    },
+    "response": {
+      "status_code": 200,
+      "body": {
+        "conversation_id": "ca9bebc0-f582-4a5a-8c3b-16fc7ffdf6e8",
+        "status": "completed",
+        "intent": "draft_rfp",
+        "message": "Selected Northbank Road and Drainage Works, version 1. Open fields are marked in the draft.",
+        "template": {
+          "template_id": "northbank-civil",
+          "version": 1,
+          "country_code": "VNM",
+          "category": "civil_works",
+          "title": "Northbank Road and Drainage Works",
+          "download_path": "/api/rfp/agent/templates/northbank-civil/versions/1",
+          "fictional": true
+        },
+        "template_options": [],
+        "artifact": {
+          "artifact_id": "43110a5d-48ca-4975-a056-df70e589a0f0",
+          "version": 1,
+          "kind": "draft",
+          "template": {
+            "template_id": "northbank-civil",
+            "version": 1,
+            "country_code": "VNM",
+            "category": "civil_works",
+            "title": "Northbank Road and Drainage Works",
+            "download_path": "/api/rfp/agent/templates/northbank-civil/versions/1",
+            "fictional": true
+          },
+          "section_titles": [
+            "1. Scope of work",
+            "2. Procurement timetable",
+            "3. Proposal instructions",
+            "4. Evaluation and award",
+            "5. Bill of quantities",
+            "6. Billing, certification, and closeout"
+          ],
+          "sections": {
+            "project": "Lot 2 Access Road",
+            "scope": "Resurface the access road and replace three culverts.",
+            "schedule": "Allow 100 calendar days from notice to proceed.",
+            "bidder_instructions": "Submit technical and financial files separately. Include two road rehabilitation references and a traffic staging plan.",
+            "evaluation": "Check required documents first. Score technical merit out of 60 and price out of 40. Open price files after technical screening.",
+            "pricing": "Quote USD unit rates for milling, resurfacing, and culvert replacement.",
+            "billing": "Invoice monthly against accepted field quantities. Attach measurement sheets and reference the contract or PO and any approved changes."
+          },
+          "unresolved_sections": []
+        },
+        "change": null,
+        "citations": [],
+        "waiting_for": null
+      }
+    }
+  },
+  "clarification_loop": [
+    {
+      "step": "Clarify the request",
+      "request": {
+        "method": "POST",
+        "path": "/api/rfp/agent/turn",
+        "body": {
+          "message": "Make me an RFP"
+        }
+      },
+      "response": {
+        "status_code": 200,
+        "body": {
+          "conversation_id": "13fd9813-5ee4-4c7b-95c6-150a65bdbd72",
+          "status": "needs_clarification",
+          "intent": null,
+          "message": "Do you want a reusable template, a project RFP draft, a revision, or an answer to a question?",
+          "template": null,
+          "template_options": [],
+          "artifact": null,
+          "change": null,
+          "citations": [],
+          "waiting_for": "intent"
+        }
+      }
+    },
+    {
+      "step": "Choose a project draft",
+      "request": {
+        "method": "POST",
+        "path": "/api/rfp/agent/turn",
+        "body": {
+          "conversation_id": "13fd9813-5ee4-4c7b-95c6-150a65bdbd72",
+          "message": "A draft RFP for road works in Vietnam."
+        }
+      },
+      "response": {
+        "status_code": 200,
+        "body": {
+          "conversation_id": "13fd9813-5ee4-4c7b-95c6-150a65bdbd72",
+          "status": "needs_clarification",
+          "intent": "draft_rfp",
+          "message": "What is the project name?",
+          "template": {
+            "template_id": "northbank-civil",
+            "version": 1,
+            "country_code": "VNM",
+            "category": "civil_works",
+            "title": "Northbank Road and Drainage Works",
+            "download_path": "/api/rfp/agent/templates/northbank-civil/versions/1",
+            "fictional": true
+          },
+          "template_options": [],
+          "artifact": null,
+          "change": null,
+          "citations": [],
+          "waiting_for": "project_name"
+        }
+      }
+    },
+    {
+      "step": "Supply the project name",
+      "request": {
+        "method": "POST",
+        "path": "/api/rfp/agent/turn",
+        "body": {
+          "conversation_id": "13fd9813-5ee4-4c7b-95c6-150a65bdbd72",
+          "message": "East Canal Access Road"
+        }
+      },
+      "response": {
+        "status_code": 200,
+        "body": {
+          "conversation_id": "13fd9813-5ee4-4c7b-95c6-150a65bdbd72",
+          "status": "needs_clarification",
+          "intent": "draft_rfp",
+          "message": "What work should the draft cover?",
+          "template": {
+            "template_id": "northbank-civil",
+            "version": 1,
+            "country_code": "VNM",
+            "category": "civil_works",
+            "title": "Northbank Road and Drainage Works",
+            "download_path": "/api/rfp/agent/templates/northbank-civil/versions/1",
+            "fictional": true
+          },
+          "template_options": [],
+          "artifact": null,
+          "change": null,
+          "citations": [],
+          "waiting_for": "project_description"
+        }
+      }
+    },
+    {
+      "step": "Change the request and reroute",
+      "request": {
+        "method": "POST",
+        "path": "/api/rfp/agent/turn",
+        "body": {
+          "conversation_id": "13fd9813-5ee4-4c7b-95c6-150a65bdbd72",
+          "message": "Actually, I want a reusable road template for Vietnam."
+        }
+      },
+      "response": {
+        "status_code": 200,
+        "body": {
+          "conversation_id": "13fd9813-5ee4-4c7b-95c6-150a65bdbd72",
+          "status": "completed",
+          "intent": "create_template",
+          "message": "Selected Northbank Road and Drainage Works, version 1. Open fields are marked in the template.",
+          "template": {
+            "template_id": "northbank-civil",
+            "version": 1,
+            "country_code": "VNM",
+            "category": "civil_works",
+            "title": "Northbank Road and Drainage Works",
+            "download_path": "/api/rfp/agent/templates/northbank-civil/versions/1",
+            "fictional": true
+          },
+          "template_options": [],
+          "artifact": {
+            "artifact_id": "94931fcf-5d39-4713-96a1-92253ce052d8",
+            "version": 1,
+            "kind": "template",
+            "template": {
+              "template_id": "northbank-civil",
+              "version": 1,
+              "country_code": "VNM",
+              "category": "civil_works",
+              "title": "Northbank Road and Drainage Works",
+              "download_path": "/api/rfp/agent/templates/northbank-civil/versions/1",
+              "fictional": true
+            },
+            "section_titles": [
+              "1. Scope of work",
+              "2. Procurement timetable",
+              "3. Proposal instructions",
+              "4. Evaluation and award",
+              "5. Bill of quantities",
+              "6. Billing, certification, and closeout"
+            ],
+            "sections": {
+              "project": "[Enter the buyer, project and lot reference.]",
+              "scope": "[Describe the work, deliverables, and acceptance evidence.]",
+              "schedule": "[Enter the issue date, proposal deadline, and completion period.]",
+              "bidder_instructions": "[List the response files and required bidder evidence.]",
+              "evaluation": "[Set qualification checks, scoring weights, and opening rules.]",
+              "pricing": "[Specify the pricing form, units, quantities, or milestones.]",
+              "billing": "[Specify the supporting records, certification, and payment terms.]"
+            },
+            "unresolved_sections": [
+              "project",
+              "scope",
+              "schedule",
+              "bidder_instructions",
+              "evaluation",
+              "pricing",
+              "billing"
+            ]
+          },
+          "change": null,
+          "citations": [],
+          "waiting_for": null
+        }
+      }
+    }
+  ]
+}
