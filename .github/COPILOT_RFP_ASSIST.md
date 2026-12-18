@@ -23,7 +23,10 @@ prompt.
 From the repository root in PowerShell, use Node 22.12+ and Python 3.13 or a
 compatible Python 3.12+ environment. Reuse an existing virtual environment if
 it contains the required packages. Read [RFP Assist](../RFP-assist/README.md)
-and [the resource map](../RFP-assist/TECH_STACK.md).
+and [the resource map](../RFP-assist/TECH_STACK.md). Use the
+[intent routing diagram](../RFP-assist/app/artifacts/intent-routing.md) as the
+contract when implementing chatbot routes. Follow its clarification loop when
+the intent or an input is missing.
 
 ```powershell
 py -3.13 -m venv RFP-assist/.venv
