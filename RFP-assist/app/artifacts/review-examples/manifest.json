@@ -1,0 +1,23 @@
+[
+  {
+    "id": "synthetic-supported",
+    "project_id": "P131558",
+    "label": "Synthetic · evidence referenced",
+    "description": "Completed demo response with explicitly fictional appendix references; tests evidence-grounded answers.",
+    "expected_behavior": "No unfilled matrix answers; cited fictional evidence is in the DOCX. It is not independently verified."
+  },
+  {
+    "id": "synthetic-unsupported",
+    "project_id": "P131558",
+    "label": "Synthetic · unsupported claims",
+    "description": "Completed demo response containing intentionally unsupported fictional credentials and experience claims.",
+    "expected_behavior": "Tests whether the model flags unsupported credentials/experience. All bidder claims are invented test data."
+  },
+  {
+    "id": "synthetic-incomplete",
+    "project_id": "P131558",
+    "label": "Synthetic · partly blank",
+    "description": "A response with two answered requirements and two intentionally blank rows.",
+    "expected_behavior": "Tests missing-answer detection and verifies the model still checks answered rows."
+  }
+]

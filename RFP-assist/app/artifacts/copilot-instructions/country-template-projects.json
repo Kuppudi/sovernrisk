@@ -1,0 +1,82 @@
+[
+  {
+    "country_code": "VNM", "project_id": "P169954", "approval_date": "2024-06-21",
+    "title": "Southern Waterway Corridors and Logistics Development Project",
+    "package": "Waterway channel and riverbank works",
+    "scope": "Develop a package for channel improvements, riverbank protection and safe passage through the work zone.",
+    "approach": "Survey channel geometry and bank condition; agree navigation windows with the buyer; stage channel and bank works to maintain passage. Survey completed reaches before handover.",
+    "evidence": "Baseline and completion bathymetry, bank-protection inspection logs, and a navigation and sediment-control plan."
+  },
+  {
+    "country_code": "VNM", "project_id": "P173716", "approval_date": "2024-01-13",
+    "title": "Binh Duong Province's Water Environment Improvement Project",
+    "package": "Wastewater collection and pumping works",
+    "scope": "Develop a package for sewer connections, pumping facilities and restoration of affected streets.",
+    "approach": "Confirm utility crossings and connection levels; stage trench works with property access; test pipelines and demonstrate pumping operation before staged tie-in.",
+    "evidence": "Utility survey, pipeline test records, pump commissioning sheets and restoration sign-off."
+  },
+  {
+    "country_code": "VNM", "project_id": "P166656", "approval_date": "2020-06-30",
+    "title": "Vietnam University Development of VNU-Hanoi, VNU-HCM, and UD",
+    "package": "Campus learning facility construction",
+    "scope": "Develop a package for academic building construction, building services, accessible circulation and commissioning.",
+    "approach": "Agree interfaces between structure and building services; separate construction traffic from campus users; inspect concealed work before closure and demonstrate integrated services at handover.",
+    "evidence": "Coordinated drawings, concealed-work inspection records, accessibility walkthrough and commissioning results."
+  },
+  {
+    "country_code": "VNM", "project_id": "P152309", "approval_date": "2015-12-15",
+    "title": "Vietnam Dam Rehabilitation and Safety Improvement Project",
+    "package": "Dam and spillway rehabilitation works",
+    "scope": "Develop a package for condition surveys, repairs to dam and spillway elements, instrumentation and restoration.",
+    "approach": "Verify existing conditions with the buyer's engineer; sequence repairs around approved reservoir operations; record repair hold points and instrument baselines before closeout.",
+    "evidence": "Condition survey, approved staging plan, concrete repair inspections and instrument baseline readings."
+  },
+  {
+    "country_code": "VNM", "project_id": "P131558", "approval_date": "2014-08-07",
+    "title": "Transmission Efficiency Project (TEP)",
+    "package": "Transmission substation civil and electrical works",
+    "scope": "Develop a package for equipment foundations, cable routes, earthing and associated electrical installation.",
+    "approach": "Coordinate foundation and equipment interfaces; agree outage and isolation boundaries with the operator; finish civil inspections before installation and stage testing before energization.",
+    "evidence": "Foundation acceptance, earthing test records, protection checks and operator commissioning sign-off."
+  },
+  {
+    "country_code": "IND", "project_id": "P178581", "approval_date": "2024-03-01",
+    "title": "Assam Resilient Rural Bridges Program",
+    "package": "Rural bridge and approach-road works",
+    "scope": "Develop a package for bridge structures, approach roads, drainage and maintenance of local access.",
+    "approach": "Verify surveys and river conditions; review work windows and temporary access with the buyer; inspect substructure and superstructure stages before opening approaches.",
+    "evidence": "Survey baseline, temporary access plan, structural inspection register and approach drainage checks."
+  },
+  {
+    "country_code": "IND", "project_id": "P174732", "approval_date": "2021-11-05",
+    "title": "Shimla-Himachal Pradesh Water Supply and Sewerage Services Improvement Program (PforR)",
+    "package": "Water supply network rehabilitation",
+    "scope": "Develop a package for water main replacement, control chambers, customer reconnections and reinstatement.",
+    "approach": "Locate live services and verify pressure zones; stage isolation and temporary supply; document pressure and water-quality checks before reconnecting each segment.",
+    "evidence": "Isolation schedule, pressure-test record, water-quality clearance and as-built network drawings."
+  },
+  {
+    "country_code": "IND", "project_id": "P170590", "approval_date": "2021-11-29",
+    "title": "West Bengal Electricity Distribution Grid Modernization Project",
+    "package": "Distribution feeder and transformer site upgrades",
+    "scope": "Develop a package for feeder infrastructure, transformer site improvements and safe reconnection.",
+    "approach": "Verify feeder routing and site access; agree outage windows; inspect civil supports and clearances before installation and demonstrate protection settings and restoration with the operator.",
+    "evidence": "Feeder survey, equipment inspection sheets, test results and operator restoration record."
+  },
+  {
+    "country_code": "IND", "project_id": "P175728", "approval_date": "2022-11-22",
+    "title": "Gujarat Resilient Cities Partnership: Ahmedabad City Resilience Project",
+    "package": "Urban stormwater drainage works",
+    "scope": "Develop a package for stormwater conveyance, inlets and outfalls with utility coordination and surface restoration.",
+    "approach": "Survey invert levels and outfall constraints; sequence work to preserve drainage and access; inspect links and demonstrate continuous flow paths before reinstatement.",
+    "evidence": "Level survey, temporary drainage plan, installed alignment checks and outfall inspection record."
+  },
+  {
+    "country_code": "IND", "project_id": "P179337", "approval_date": "2023-06-26",
+    "title": "Assam State Secondary Healthcare Initiative for Service Delivery Transformation (ASSIST) Project",
+    "package": "Healthcare facility rehabilitation",
+    "scope": "Develop a package for staged building and services upgrades while minimizing disruption to clinical activities.",
+    "approach": "Phase work around agreed clinical operations; maintain emergency routes and agree infection-control measures; test retrofitted building services and obtain phased handover sign-off.",
+    "evidence": "Phasing and infection-control plans, emergency-access checks, service test records and handover checklist."
+  }
+]

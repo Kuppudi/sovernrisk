@@ -1,0 +1,586 @@
+{
+  "checker_version": 1,
+  "model_used": null,
+  "deployment": null,
+  "evidence_limit": "Only project ID, ISO3 country, project title and approval date were independently compared with the supplied catalog. The catalog contains no procurement-document passages.",
+  "document_count": 20,
+  "project_pair_count": 10,
+  "deterministic_checks_passed": 190,
+  "deterministic_checks_total": 190,
+  "overall_status": "passed",
+  "readiness": "incomplete_templates_have_missing_fields",
+  "unfilled_field_count": 170,
+  "pairs": [
+    {
+      "project_id": "P131558",
+      "country_code": "VNM",
+      "project_title": "Transmission Efficiency Project (TEP)",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": null,
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P152309",
+      "country_code": "VNM",
+      "project_title": "Vietnam Dam Rehabilitation and Safety Improvement Project",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": null,
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P166656",
+      "country_code": "VNM",
+      "project_title": "Vietnam University Development of VNU-Hanoi, VNU-HCM, and UD",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": null,
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P169954",
+      "country_code": "VNM",
+      "project_title": "Southern Waterway Corridors and Logistics Development Project",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": null,
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P170590",
+      "country_code": "IND",
+      "project_title": "West Bengal Electricity Distribution Grid Modernization Project",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": null,
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P173716",
+      "country_code": "VNM",
+      "project_title": "Binh Duong Province's Water Environment Improvement Project",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": null,
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P174732",
+      "country_code": "IND",
+      "project_title": "Shimla-Himachal Pradesh Water Supply and Sewerage Services Improvement Program (PforR)",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": null,
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P175728",
+      "country_code": "IND",
+      "project_title": "Gujarat Resilient Cities Partnership: Ahmedabad City Resilience Project",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": null,
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P178581",
+      "country_code": "IND",
+      "project_title": "Assam Resilient Rural Bridges Program",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": null,
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P179337",
+      "country_code": "IND",
+      "project_title": "Assam State Secondary Healthcare Initiative for Service Delivery Transformation (ASSIST) Project",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": null,
+      "requires_human_review": true
+    }
+  ],
+  "checked_at": "2026-12-18T19:30:31.432972+00:00"
+}

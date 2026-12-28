@@ -10,6 +10,7 @@ __pycache__/
 node_modules/
 dist/
 *.tsbuildinfo
+RFP-assist/app/review-output/
 data/
 *.db
 *.db-*

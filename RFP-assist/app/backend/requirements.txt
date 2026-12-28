@@ -1,3 +1,8 @@
 fastapi>=0.115,<1
 pydantic>=2.10,<3
 uvicorn>=0.34,<1
+azure-cosmos>=4.17,<5
+azure-storage-blob>=12.31,<13
+httpx>=0.28,<1
+python-dotenv>=1.2,<2
+python-docx>=1.1,<2

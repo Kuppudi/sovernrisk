@@ -65,6 +65,10 @@ Import and review state reset when the server restarts.
 For Windows setup and wiring the shared Azure services, use the
 [Copilot handoff](../.github/COPILOT_RFP_ASSIST.md).
 
+The opt-in local Foundry drafting adapter and two-agent role boundaries are
+documented in [Foundry agent notes](FOUNDRY_AGENT_NOTES.md). It uses the
+repository-root `.env` and stays disabled unless `RFP_FOUNDRY_ENABLED=true`.
+
 ## Workspace layout
 
 - `app/frontend/` — React and TypeScript workspace

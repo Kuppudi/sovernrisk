@@ -32,12 +32,10 @@ repository-documented facts, not a live Azure inventory from this workspace.
 | Blob account `sovernriskaiv1` | Store RFPs, addenda, bidder submissions, evidence, and generated packages in a private, RFP-specific container or prefix. | Existing private container names, retention/version settings, allowed file size, and key-backed connectivity. |
 | ADLS Gen2 account `sovernriskai` | Keep its existing data-lake role; it is not required for the first RFP document workflow. | Use only if a documented data-lake need arises. |
 | Cosmos DB NoSQL account `wbgpoc-cosmosdb` | Store RFP workflow records and a separate rebuildable graph projection in an isolated database/container design. | Confirm API, databases, containers, partition keys, vector capability, throughput, and private endpoint access. Do not reuse VEGA or invoice containers. |
-| PostgreSQL Flexible Server `sovernriskai-server` | Not selected for RFP Assist records; the current migration handoff selected no PostgreSQL runtime for that application path. | Preserve it for existing legacy routes that still depend on SQL. Do not change or disconnect those routes as part of RFP Assist. |
 | Existing Document Intelligence integration | Extract text/layout and OCR from RFP and invoice documents through the existing invoice adapter. | Confirm the configured endpoint, supported model/format limits, and App Service connectivity. Do not create a second OCR resource. |
 | Foundry resource `wbgpoc-foundry` | Candidate for grounded chat and document drafting if its existing model deployment is available. | Confirm endpoint, deployment name/version, access, quota, and network path. Repository notes say it is not yet an active application dependency. |
 | Application Insights `sovernriskAI` | Reuse for operational telemetry if it is connected to the app. | Confirm current connection and ensure bid, invoice, and personal content is redacted. |
 | Key Vault `wbgpocrgsovdiv6922738757` | Reuse only through the App Service's already configured secret references, if present. | Preserve the current secret-delivery setup; do not require new role assignments or migrate keys as part of this step. |
-| Azure ML workspace `sovernriskAI-diviml` | No role in the first RFP Assist runtime. | Revisit only for a specific offline evaluation/training need. |
 
 The repository documents existing access keys/connection strings and private
 endpoints as the current data-service pattern. Use ignored local configuration

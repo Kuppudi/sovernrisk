@@ -2,6 +2,7 @@ import unittest
 from uuid import uuid4
 from zipfile import ZipFile
 from io import BytesIO
+from unittest.mock import patch
 
 from httpx import ASGITransport, AsyncClient
 
@@ -46,6 +47,39 @@ class AgentApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("evaluation", artifact["unresolved_sections"])
         self.assertNotIn("schedule", artifact["unresolved_sections"])
         self.assertNotIn("Northbank", artifact["sections"]["scope"])
+
+    async def test_draft_accepts_context_from_other_agent_tools(self):
+        class FakeFiller:
+            async def fill(self, *, sections, **kwargs):
+                self.context = list(kwargs["tool_context"])
+                sections["schedule"] = "Allow 100 calendar days. [NEEDS INPUT: proposal deadline]"
+                return sections, {"schedule": ["plan-123"]}
+
+        filler = FakeFiller()
+        with patch("agent.template_filler", filler):
+            result = await self.turn(
+                "Prepare the RFP using the project information.",
+                intent="draft_rfp", country_code="VNM", category="civil_works",
+                project_name="Lot 2 Access Road", project_description="Replace three culverts.",
+                agent_context=[{"agent": "project_planner", "source_id": "plan-123", "data": {"days": 100}}],
+            )
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(
+            result["artifact"]["sections"]["schedule"],
+            "Allow 100 calendar days. [NEEDS INPUT: proposal deadline]",
+        )
+        self.assertIn("schedule", result["artifact"]["unresolved_sections"])
+        self.assertEqual(result["artifact"]["section_sources"], {"schedule": ["plan-123"]})
+        self.assertEqual(filler.context[0]["agent"], "project_planner")
+
+    async def test_agent_status_does_not_expose_secrets(self):
+        response = await self.client.get("/api/rfp/agent/status")
+        self.assertEqual(response.status_code, 200)
+        status = response.json()
+        self.assertIn("template_finder", status["agents"])
+        self.assertIn("template_filler", status["agents"])
+        self.assertIn("api_key_present", status["foundry"])
+        self.assertNotIn("api_key_value", status["foundry"])
 
     async def test_revision_increments_the_version_and_returns_the_change(self):
         initial = await self.turn("Create a reusable template for building renovation in the Philippines.")

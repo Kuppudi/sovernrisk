@@ -1,0 +1,880 @@
+{
+  "checker_version": 1,
+  "model_used": "Azure OpenAI",
+  "deployment": "gpt-4.1-mini",
+  "evidence_limit": "Only project ID, ISO3 country, project title and approval date were independently compared with the supplied catalog. The catalog contains no procurement-document passages.",
+  "document_count": 20,
+  "project_pair_count": 10,
+  "deterministic_checks_passed": 190,
+  "deterministic_checks_total": 190,
+  "overall_status": "passed",
+  "readiness": "incomplete_templates_have_missing_fields",
+  "unfilled_field_count": 170,
+  "pairs": [
+    {
+      "project_id": "P131558",
+      "country_code": "VNM",
+      "project_title": "Transmission Efficiency Project (TEP)",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": {
+        "summary": "The documents reference the real World Bank project Transmission Efficiency Project (TEP) (P131558) but clearly state that the package scope, requirements, and vendor responses are illustrative and not official or verified facts. No claims about official project details or vendor credentials are supported by the catalog record.",
+        "findings": [
+          {
+            "document_role": "buyer-rfp",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "not_assessed",
+            "reason": "The catalog record confirms the project existence but does not provide details on package scope or procurement specifics.",
+            "evidence_fields": [
+              "project_id",
+              "country_code",
+              "title",
+              "approval_date"
+            ]
+          },
+          {
+            "document_role": "buyer-rfp",
+            "quote": "The project reference does not establish a package scope, vendor credentials, deadline, or commercial terms.",
+            "status": "not_assessed",
+            "reason": "The catalog record does not contain information about package scope, vendor credentials, deadlines, or commercial terms.",
+            "evidence_fields": [
+              "project_id",
+              "country_code",
+              "title",
+              "approval_date"
+            ]
+          },
+          {
+            "document_role": "vendor-response",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "not_assessed",
+            "reason": "The catalog record confirms the project existence but does not provide details on package scope or vendor credentials.",
+            "evidence_fields": [
+              "project_id",
+              "country_code",
+              "title",
+              "approval_date"
+            ]
+          },
+          {
+            "document_role": "vendor-response",
+            "quote": "The project reference does not establish a package scope, vendor credentials, deadline, or commercial terms.",
+            "status": "not_assessed",
+            "reason": "The catalog record does not contain information about package scope, vendor credentials, deadlines, or commercial terms.",
+            "evidence_fields": [
+              "project_id",
+              "country_code",
+              "title",
+              "approval_date"
+            ]
+          }
+        ]
+      },
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P152309",
+      "country_code": "VNM",
+      "project_title": "Vietnam Dam Rehabilitation and Safety Improvement Project",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": {
+        "summary": "The documents reference a real World Bank project but clearly state that the package scope, requirements, and vendor responses are illustrative and not official or verified facts. No misleading factual claims about the project or vendor credentials are made.",
+        "findings": [
+          {
+            "document_role": "buyer-rfp",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "The catalog record confirms the project is real, and the document clearly discloses that package details are illustrative only.",
+            "evidence_fields": [
+              "project_id",
+              "country_code",
+              "title",
+              "approval_date"
+            ]
+          },
+          {
+            "document_role": "vendor-response",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "The catalog record confirms the project is real, and the vendor response clearly states the package and approach are illustrative.",
+            "evidence_fields": [
+              "project_id",
+              "country_code",
+              "title",
+              "approval_date"
+            ]
+          }
+        ]
+      },
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P166656",
+      "country_code": "VNM",
+      "project_title": "Vietnam University Development of VNU-Hanoi, VNU-HCM, and UD",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": {
+        "summary": "The documents explicitly state that the package scope, requirements, and vendor responses are illustrative demo content and not official project facts. No claims in the documents are supported by the supplied project catalog record beyond the project title, ID, country, and approval date.",
+        "findings": [
+          {
+            "document_role": "buyer-rfp",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "This statement correctly clarifies that the package and requirements are illustrative and not official project facts, consistent with the catalog record which only confirms project existence and basic metadata.",
+            "evidence_fields": [
+              "project_id",
+              "country_code",
+              "title",
+              "approval_date"
+            ]
+          },
+          {
+            "document_role": "vendor-response",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "This statement correctly clarifies that the vendor response is illustrative and not official project facts, consistent with the catalog record which only confirms project existence and basic metadata.",
+            "evidence_fields": [
+              "project_id",
+              "country_code",
+              "title",
+              "approval_date"
+            ]
+          }
+        ]
+      },
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P169954",
+      "country_code": "VNM",
+      "project_title": "Southern Waterway Corridors and Logistics Development Project",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": {
+        "summary": "The documents reference a real World Bank project but clearly state that the package scope, requirements, and vendor responses are illustrative and not official or verified facts.",
+        "findings": [
+          {
+            "document_role": "buyer-rfp",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "This statement accurately reflects that the project is real but the package and requirements are illustrative only, consistent with the catalog record showing project existence without detailed scope.",
+            "evidence_fields": [
+              "project_id",
+              "country_code",
+              "title",
+              "approval_date"
+            ]
+          },
+          {
+            "document_role": "vendor-response",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "This statement correctly clarifies that the project is real but the vendor response and package details are illustrative, not official facts.",
+            "evidence_fields": [
+              "project_id",
+              "country_code",
+              "title",
+              "approval_date"
+            ]
+          }
+        ]
+      },
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P170590",
+      "country_code": "IND",
+      "project_title": "West Bengal Electricity Distribution Grid Modernization Project",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": {
+        "summary": "The documents reference a real World Bank project but clearly state that the package scope, requirements, and vendor responses are illustrative and not official or verified facts. No misleading factual claims about the project or vendor credentials are made.",
+        "findings": [
+          {
+            "document_role": "buyer-rfp",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "The catalog record confirms the project is real but does not provide details on package scope or procurement specifics, matching the disclaimer in the document.",
+            "evidence_fields": [
+              "project_id",
+              "country_code",
+              "title",
+              "approval_date"
+            ]
+          },
+          {
+            "document_role": "vendor-response",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "The catalog record confirms the project is real but does not provide details on package scope or vendor credentials, consistent with the vendor's disclaimer.",
+            "evidence_fields": [
+              "project_id",
+              "country_code",
+              "title",
+              "approval_date"
+            ]
+          }
+        ]
+      },
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P173716",
+      "country_code": "VNM",
+      "project_title": "Binh Duong Province's Water Environment Improvement Project",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": {
+        "summary": "The documents reference a real World Bank project but clearly state that the package scope, requirements, and vendor responses are illustrative and not official or verified facts.",
+        "findings": [
+          {
+            "document_role": "buyer-rfp",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "This statement correctly clarifies that the package and requirements are illustrative and not official project facts.",
+            "evidence_fields": [
+              "project_id",
+              "title"
+            ]
+          },
+          {
+            "document_role": "vendor-response",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "This statement correctly clarifies that the vendor response is illustrative and not official or verified facts.",
+            "evidence_fields": [
+              "project_id",
+              "title"
+            ]
+          }
+        ]
+      },
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P174732",
+      "country_code": "IND",
+      "project_title": "Shimla-Himachal Pradesh Water Supply and Sewerage Services Improvement Program (PforR)",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": {
+        "summary": "The documents correctly disclaim that the package scope, requirements, and vendor responses are illustrative and not official project facts. No misleading claims about verified project details or vendor credentials are made.",
+        "findings": [
+          {
+            "document_role": "buyer-rfp",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "The catalog record confirms the project exists but does not provide package scope or procurement details, matching the disclaimer that the package and requirements are illustrative only.",
+            "evidence_fields": [
+              "project_id",
+              "title",
+              "approval_date"
+            ]
+          },
+          {
+            "document_role": "vendor-response",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "The catalog record confirms the project exists but does not provide vendor credentials or package details, consistent with the vendor's disclaimer that the approach is illustrative only.",
+            "evidence_fields": [
+              "project_id",
+              "title",
+              "approval_date"
+            ]
+          }
+        ]
+      },
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P175728",
+      "country_code": "IND",
+      "project_title": "Gujarat Resilient Cities Partnership: Ahmedabad City Resilience Project",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": {
+        "summary": "The documents reference a real World Bank project but clearly state that the package scope, requirements, and vendor responses are illustrative and not official or verified facts. No misleading claims about official project details or verified vendor credentials are found.",
+        "findings": [
+          {
+            "document_role": "buyer-rfp",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "The catalog record confirms the project exists but does not provide package scope or procurement details, matching the disclaimer in the document.",
+            "evidence_fields": [
+              "project_id",
+              "country_code",
+              "title",
+              "approval_date"
+            ]
+          },
+          {
+            "document_role": "vendor-response",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "The catalog record confirms the project exists but does not provide package scope or vendor credentials, matching the disclaimer in the document.",
+            "evidence_fields": [
+              "project_id",
+              "country_code",
+              "title",
+              "approval_date"
+            ]
+          }
+        ]
+      },
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P178581",
+      "country_code": "IND",
+      "project_title": "Assam Resilient Rural Bridges Program",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": {
+        "summary": "The documents reference a real World Bank project but contain only illustrative, non-official procurement and vendor response details that are not verified project facts.",
+        "findings": [
+          {
+            "document_role": "buyer-rfp",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "This statement correctly clarifies that the package and requirements are illustrative and not official project facts.",
+            "evidence_fields": [
+              "project_id",
+              "title"
+            ]
+          },
+          {
+            "document_role": "vendor-response",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "This statement correctly clarifies that the vendor response is illustrative and not official project facts.",
+            "evidence_fields": [
+              "project_id",
+              "title"
+            ]
+          }
+        ]
+      },
+      "requires_human_review": true
+    },
+    {
+      "project_id": "P179337",
+      "country_code": "IND",
+      "project_title": "Assam State Secondary Healthcare Initiative for Service Delivery Transformation (ASSIST) Project",
+      "deterministic_checks": {
+        "buyer-rfp": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        },
+        "vendor-response": {
+          "hash_matches_manifest": true,
+          "project_id_in_document": true,
+          "country_code_matches_catalog": true,
+          "project_title_matches_catalog": true,
+          "approval_date_matches_catalog": true,
+          "source_url_matches_project_id": true,
+          "non_official_disclaimer_present": true,
+          "marked_as_demo_in_manifest": true
+        }
+      },
+      "pair_checks": {
+        "roles_share_project_id": true,
+        "vendor_references_paired_buyer": true,
+        "requirements_ids_match": true
+      },
+      "missing_fields": {
+        "buyer-rfp": [
+          "legal name and authorized contact",
+          "solicitation reference, lot and work sites",
+          "governing documents, method and applicable forms",
+          "dates, time zone, channel and envelope rules",
+          "issued drawings, quantities, specifications and acceptance criteria",
+          "approved qualification criteria, evidence rules and scoring if applicable",
+          "pricing form, currency, quantities, taxes and commercial envelope rules",
+          "completion milestones, payment certification, contract conditions and annexes"
+        ],
+        "vendor-response": [
+          "legal bidder name, authorized signatory, solicitation version and addenda",
+          "site-specific methodology, safety and environmental controls, resources and schedule",
+          "DEMO-01: response and source document/version/page",
+          "DEMO-02: response and source document/version/page",
+          "DEMO-03: response and source document/version/page",
+          "DEMO-04: response and source document/version/page",
+          "verified credentials, comparable experience, staff availability and supporting evidence",
+          "confirmed milestones, assumptions, exceptions and staffing commitments",
+          "commercial form, currency, taxes and prices; separate if required by solicitation"
+        ]
+      },
+      "llm_review": {
+        "summary": "The documents reference a real World Bank project but clearly state that the package scope, requirements, and vendor responses are illustrative and not official or verified facts.",
+        "findings": [
+          {
+            "document_role": "buyer-rfp",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "The catalog record confirms the project exists but does not provide any details on package scope or procurement specifics, matching the disclaimer in the document.",
+            "evidence_fields": [
+              "project_id",
+              "country_code",
+              "title",
+              "approval_date"
+            ]
+          },
+          {
+            "document_role": "vendor-response",
+            "quote": "The project is real. The package, requirements and approach in this document are illustrative; this is not a live procurement or a submission-ready document.",
+            "status": "supported",
+            "reason": "The catalog record confirms the project exists but does not provide any details on vendor credentials or package scope, consistent with the vendor's disclaimer.",
+            "evidence_fields": [
+              "project_id",
+              "country_code",
+              "title",
+              "approval_date"
+            ]
+          }
+        ]
+      },
+      "requires_human_review": true
+    }
+  ],
+  "checked_at": "2026-12-18T19:31:01.330376+00:00"
+}

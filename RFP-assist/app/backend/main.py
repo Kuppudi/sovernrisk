@@ -11,11 +11,15 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from agent import router as agent_router
+from azure_adapter import RfpAzureAdapter
+from review_api import router as review_router
+
 from schemas import Answer, Bootstrap, Citation, Question, WorkspaceView
 from workspace import DemoWorkspace, Grant
 
 DIST = Path(__file__).resolve().parents[1] / "frontend" / "dist"
 workspace = DemoWorkspace()
+azure = RfpAzureAdapter()
 app = FastAPI(title="RFP Assist · Local demo")
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 router = APIRouter(prefix="/api/rfp/projects/{project_id}/procurements/{procurement_id}/lots/{lot_id}")
@@ -79,8 +83,23 @@ def ask(question: Question, grant: Access) -> Answer:
     return workspace.answer(grant, question.text)
 
 
+@app.get("/api/rfp/azure/status")
+def azure_status():
+    status = azure.status()
+    return {
+        "enabled": status.enabled,
+        "configured": status.configured,
+        "missing": list(status.missing),
+        "blob": status.blob,
+        "cosmos": status.cosmos,
+        "document_intelligence": status.document_intelligence,
+        "openai": status.openai,
+    }
+
+
 app.include_router(router)
 app.include_router(agent_router)
+app.include_router(review_router)
 app.mount("/assets", StaticFiles(directory=DIST / "assets", check_dir=False), name="rfp-assets")
 
 

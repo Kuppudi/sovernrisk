@@ -36,7 +36,7 @@ QUESTION_WORDS = re.compile(r"\w+")
 
 class DemoWorkspace:
     def __init__(self):
-        fixture = Path(__file__).resolve().parents[1] / "artifacts" / "fictional-works-package.json"
+        fixture = Path(__file__).resolve().parents[1] / "artifacts" / "copilot-instructions" / "fictional-works-package.json"
         self.sample = Sample.model_validate_json(fixture.read_text(encoding="utf-8"))
         lot = self.sample.lot.id
         grants = (

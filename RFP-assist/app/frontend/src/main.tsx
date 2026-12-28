@@ -2,13 +2,29 @@ import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { request, type Answer, type Citation, type Demo, type Workspace } from './api'
 import './styles.css'
+import { GuidedDraft } from './GuidedDraft'
+import { AGENTS, AGENT_ORDER, IntakeChat, type Agent } from './IntakeChat'
+import { ReviewPage } from './ReviewPage'
 
 type Exchange = { question: string; answer: Answer }
+type Page = 'workspace' | Agent
+const SHOW_WORKSPACE_DOCUMENTS = false
 
 function App() {
   const [demo, setDemo] = useState<Demo>()
   const [persona, setPersona] = useState('')
+  const [page, setPage] = useState<Page>('workspace')
   const [error, setError] = useState('')
+  const content = useRef<HTMLDivElement>(null)
+  const handoff = useRef(false)
+
+  useEffect(() => {
+    if (!handoff.current) return
+    handoff.current = false
+    const heading = content.current?.querySelector<HTMLElement>(':scope > div:not([hidden]) h1')
+    heading?.setAttribute('tabindex', '-1')
+    heading?.focus()
+  }, [page])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -21,23 +37,40 @@ function App() {
   return <>
     <header className="topbar">
       <div className="topbar-inner">
-        <div className="brand"><span className="brand-mark" aria-hidden="true">R</span>RFP Assist</div>
-        {demo && <label className="role">Demo persona
+        <div className="brand"><span className="brand-mark" aria-hidden="true">R</span>RFP Assistant</div>
+        {demo && (page === 'workspace' || page === 'research') && <label className="role">Demo persona
           <select value={persona} onChange={event => setPersona(event.target.value)}>
             {demo.personas.map(entry => <option key={entry.id} value={entry.id}>{entry.label}</option>)}
           </select>
         </label>}
       </div>
     </header>
-    {/* Start fresh on a persona change so the last bidder's view can't carry over. */}
-    {demo ? <ProjectWorkspace key={persona} path={demo.path} persona={persona} />
-      : <main className="shell"><p role={error ? 'alert' : 'status'}>{error || 'Loading workspace…'}</p></main>}
+    <div className="app-layout">
+      <nav className="sidebar" aria-label="Workspace navigation">
+        <button className="workspace-link" aria-current={page === 'workspace' ? 'page' : undefined}
+          onClick={() => setPage('workspace')}>Procurement Workspace</button>
+        <ul>{AGENT_ORDER.map(agent => <li key={agent}>
+          <button aria-current={page === agent ? 'page' : undefined} onClick={() => setPage(agent)}>{AGENTS[agent].name}</button>
+        </li>)}</ul>
+      </nav>
+      <div className="app-content" ref={content}>
+        <div hidden={page !== 'workspace' && page !== 'research'}>
+          {/* Reset source and chat state when switching persona. */}
+          {demo ? <ProjectWorkspace key={persona} path={demo.path} persona={persona} research={page === 'research'}
+            onOpenAgent={agent => { handoff.current = true; setPage(agent) }} />
+            : <main className="shell"><p role={error ? 'alert' : 'status'}>{error || 'Loading workspace…'}</p></main>}
+        </div>
+        <div hidden={page !== 'draft'}><GuidedDraft /></div>
+        <div hidden={page !== 'review'}><ReviewPage /></div>
+      </div>
+    </div>
   </>
 }
 
-function ProjectWorkspace({ path, persona }: { path: string; persona: string }) {
+function ProjectWorkspace({ path, persona, research, onOpenAgent }: {
+  path: string; persona: string; research: boolean; onOpenAgent: (agent: Agent) => void
+}) {
   const [workspace, setWorkspace] = useState<Workspace>()
-  const [view, setView] = useState<'requirements' | 'bids'>('requirements')
   const [change, setChange] = useState('')
   const [workspaceError, setWorkspaceError] = useState('')
   const [chatError, setChatError] = useState('')
@@ -115,22 +148,20 @@ function ProjectWorkspace({ path, persona }: { path: string; persona: string }) 
 
   return <main className="shell">
     <div className="context">
-      <div>
-        <p className="reference">{workspace.procurement_reference} <span>·</span> Fictional project</p>
-        <h1>{workspace.project.title}</h1>
-        <p className="lot">{workspace.lot.title}</p>
-      </div>
-      <span className="stage">{workspace.stage}</span>
+      {research ? <>
+        <div>
+          <p className="reference">{workspace.procurement_reference} <span>·</span> Fictional project</p>
+          <h1>Research Agent</h1>
+          <p className="lot">{workspace.project.title} · {workspace.lot.title}</p>
+        </div>
+        <span className="stage">{workspace.stage}</span>
+      </> : <h1>Welcome to the Procurement Workspace</h1>}
     </div>
 
-    <div className="layout">
-      <section className="panel workspace" aria-label="Procurement workspace">
-        <nav className="tabs" aria-label="Workspace views">
-          <button aria-pressed={view === 'requirements'} onClick={() => setView('requirements')}>Requirements</button>
-          <button aria-pressed={view === 'bids'} onClick={() => setView('bids')}>Bid responses</button>
-        </nav>
+    <div hidden={research}><IntakeChat onOpenAgent={onOpenAgent} /></div>
+    {!research && SHOW_WORKSPACE_DOCUMENTS && <div className="layout">
+      <section className="panel workspace" aria-label="Requirements">
         {workspaceError && <p className="alert" role="alert">{workspaceError}</p>}
-        {view === 'requirements' ? <>
           <div className="section-head">
             <div><h2>Solicitation</h2><p>{workspace.source_title}</p></div>
             {workspace.can_review && !workspace.imported &&
@@ -158,8 +189,9 @@ function ProjectWorkspace({ path, persona }: { path: string; persona: string }) 
           {!workspace.requirements.length && <p className="empty">
             {workspace.can_review ? 'Import the sample to review its source requirements.' : 'Reviewed solicitation requirements will appear here.'}
           </p>}
-        </> : <>
-          <div className="section-head"><div><h2>Submissions</h2><p>Responses available to your current persona</p></div></div>
+      </section>
+      <section className="panel workspace" aria-label="Bid responses">
+          <div className="section-head"><div><h2>Bid responses</h2><p>Responses available to your current persona</p></div></div>
           <ul className="rows">
             {workspace.responses.map(row => <li key={row.id}>
               <div className="row-meta">{row.envelope} envelope</div>
@@ -174,16 +206,30 @@ function ProjectWorkspace({ path, persona }: { path: string; persona: string }) 
             </li>)}
           </ul>
           {!workspace.responses.length && <p className="empty">No bid responses are available to this persona at this stage.</p>}
-        </>}
       </section>
-
-      <section className="panel assistant" aria-label="Knowledge assistant">
+    </div>}
+    {research && <section className="panel assistant" aria-label="Procurement research chat">
         <div className="section-head">
-          <div><h2>Knowledge assistant</h2><p>Answers from sources available to your persona</p></div>
+          <div><h2>Ask about this procurement</h2><p>Answers from workspace sources available to your persona</p></div>
         </div>
+        {!SHOW_WORKSPACE_DOCUMENTS && workspace.can_review && (!workspace.imported || workspace.requirements.some(row => row.status === 'Pending review')) &&
+          <details>
+            <summary>Prepare sample research sources</summary>
+            {workspaceError && <p className="alert" role="alert">{workspaceError}</p>}
+            {!workspace.imported ? <button className="secondary" disabled={!!change} onClick={() => void saveRequirement()}>
+              {change === 'import' ? 'Importing…' : 'Import sample'}
+            </button> : <ul>
+              {workspace.requirements.filter(row => row.status === 'Pending review').map(row => <li key={row.id}>
+                <button className="source" onClick={() => void openSource(row.citation)}>{row.title}</button>{' '}
+                <button className="secondary" disabled={!!change} onClick={() => void saveRequirement(row.id)}>
+                  {change === row.id ? 'Saving…' : 'Mark reviewed'}
+                </button>
+              </li>)}
+            </ul>}
+          </details>}
         <div className="conversation" aria-live="polite">
           {!exchanges.length && !pendingQuestion && <p className="chat-empty">
-            {workspace.suggested_questions.length ? 'Ask a question or use a suggestion below.' : 'Review a requirement to make its source available for questions.'}
+            {workspace.suggested_questions.length ? 'Ask a question or use a suggestion below.' : 'No suggested questions yet. Ask a question or have the procurement lead prepare the sample sources.'}
           </p>}
           {exchanges.map((item, i) => <div className="exchange" key={i}>
             <p className="user-message">{item.question}</p>
@@ -210,8 +256,7 @@ function ProjectWorkspace({ path, persona }: { path: string; persona: string }) 
             {pendingQuestion ? 'Checking…' : 'Ask'}
           </button>
         </form>
-      </section>
-    </div>
+      </section>}
 
     <dialog ref={dialog} aria-labelledby="source-title">
       {source && <>

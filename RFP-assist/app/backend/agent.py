@@ -1,8 +1,8 @@
 """Loopback API for exercising the five RFP routes with fictional data."""
 
+import asyncio
 import re
 from dataclasses import dataclass, field
-from threading import Lock
 from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
@@ -10,7 +10,9 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from agent_catalog import SAMPLE_DIR, TEMPLATES, Category, Template, find_templates, read_sections
+from agent_catalog import SAMPLE_DIR, TEMPLATES, Category, Template, read_sections
+from foundry_model import FoundryConfigurationError, FoundryInvocationError
+from rfp_agents import AgentContextTooLarge, InvalidDraftOutput, template_filler, template_finder
 
 Intent = Literal["create_template", "draft_rfp", "revision", "research_question", "general_chat"]
 Section = Literal["project", "scope", "schedule", "bidder_instructions", "evaluation", "pricing", "billing"]
@@ -41,6 +43,7 @@ class AgentRequest(BaseModel):
     country_code: str | None = Field(default=None, pattern=r"^[A-Za-z]{3}$")
     category: Category | None = None
     template_id: str | None = Field(default=None, max_length=64)
+    agent_context: list[dict[str, object]] = Field(default_factory=list, max_length=10)
     project_name: str | None = Field(default=None, min_length=1, max_length=200)
     project_description: str | None = Field(default=None, min_length=1, max_length=4000)
     draft_sections: dict[DraftSection, Annotated[str, Field(min_length=1, max_length=4000)]] = Field(default_factory=dict)
@@ -66,6 +69,7 @@ class Artifact(BaseModel):
     section_titles: list[str]
     sections: dict[Section, str]
     unresolved_sections: list[Section]
+    section_sources: dict[Section, list[str]] = Field(default_factory=dict)
 
 
 class Citation(BaseModel):
@@ -102,10 +106,12 @@ class Conversation:
     waiting_for: str | None = None
     question: str = ""
     artifact: Artifact | None = None
+    agent_context: list[dict[str, object]] = field(default_factory=list)
+    turn_lock: asyncio.Lock = field(default_factory=asyncio.Lock, repr=False)
 
 
 conversations: dict[UUID, Conversation] = {}
-lock = Lock()
+conversations_lock = asyncio.Lock()
 
 
 def detect_intent(message: str) -> Intent | None:
@@ -166,9 +172,24 @@ def download_template(template_id: str, version: int):
     raise HTTPException(404, "Sample template version unavailable.")
 
 
+@router.get("/status")
+def agent_status() -> dict[str, object]:
+    return {
+        "agents": {
+            "template_finder": {"available": True, "mode": "local_fixture", "uses_model": False},
+            "template_filler": {
+                "available": template_filler.model.enabled and template_filler.model.status()["configured"],
+                "mode": "foundry" if template_filler.model.enabled else "fixture_only",
+                "uses_model": template_filler.model.enabled,
+            },
+        },
+        "foundry": template_filler.model.status(),
+    }
+
+
 @router.post("/turn")
-def agent_turn(request: AgentRequest) -> AgentResponse:
-    with lock:
+async def agent_turn(request: AgentRequest) -> AgentResponse:
+    async with conversations_lock:
         conversation_id = request.conversation_id or uuid4()
         if request.conversation_id and conversation_id not in conversations:
             raise HTTPException(404, "Conversation unavailable. Start a new turn without its ID.")
@@ -177,10 +198,11 @@ def agent_turn(request: AgentRequest) -> AgentResponse:
         if len(conversations) >= 128:
             conversations.pop(next(iter(conversations)))
         conversations[conversation_id] = state
-        return run_turn(request, conversation_id, state)
+    async with state.turn_lock:
+        return await run_turn(request, conversation_id, state)
 
 
-def run_turn(request: AgentRequest, conversation_id: UUID, state: Conversation) -> AgentResponse:
+async def run_turn(request: AgentRequest, conversation_id: UUID, state: Conversation) -> AgentResponse:
     message = request.message
     detected = request.intent or detect_intent(message)
     awaiting = state.waiting_for
@@ -191,13 +213,18 @@ def run_turn(request: AgentRequest, conversation_id: UUID, state: Conversation) 
         state.inputs.clear()
         state.draft_sections.clear()
         state.question = ""
+        state.agent_context.clear()
         awaiting = None
     intent: Intent | None = detected or state.intent
     if not intent and request.project_description:
         intent = "draft_rfp"
     state.intent = intent
     response = AgentResponse(conversation_id=conversation_id, status="completed", intent=intent, message="")
-    fields = request.model_dump(exclude={"message", "conversation_id", "intent", "draft_sections"}, exclude_none=True)
+    fields = request.model_dump(
+        exclude={"message", "conversation_id", "intent", "draft_sections", "agent_context"},
+        exclude_none=True,
+    )
+    state.agent_context.extend(request.agent_context)
     if intent in (None, "draft_rfp"):
         state.draft_sections.update(request.draft_sections)
     if "country_code" in fields:
@@ -265,7 +292,7 @@ def run_turn(request: AgentRequest, conversation_id: UUID, state: Conversation) 
     elif "category" not in inputs:
         waiting_for, reply = "category", "What kind of work is this: civil works, building renovation, or electrical works?"
     else:
-        matches = find_templates(inputs["country_code"], inputs["category"], inputs.get("template_id"))
+        matches = template_finder.find(inputs["country_code"], inputs["category"], inputs.get("template_id"))
         references = {
             row.template_id: TemplateReference(
                 **row.model_dump(exclude={"file", "country_name"}), download_path=row.download_path,
@@ -295,13 +322,35 @@ def run_turn(request: AgentRequest, conversation_id: UUID, state: Conversation) 
                 waiting_for, reply = "project_description", "What work should the draft cover?"
             else:
                 sections = BLUEPRINT.copy()
+                project_facts = {}
+                section_sources: dict[str, list[str]] = {}
                 if intent == "draft_rfp":
+                    project_facts = {
+                        "project_name": inputs["project_name"],
+                        "project_description": inputs["project_description"],
+                    }
                     sections.update(project=inputs["project_name"], scope=inputs["project_description"])
                     sections.update(state.draft_sections)
+                    try:
+                        sections, section_sources = await template_filler.fill(
+                            sections=sections,
+                            placeholders=BLUEPRINT,
+                            project_facts=project_facts | {"provided_sections": state.draft_sections},
+                            tool_context=state.agent_context,
+                        )
+                    except AgentContextTooLarge as error:
+                        raise HTTPException(413, str(error)) from error
+                    except (FoundryConfigurationError, FoundryInvocationError, InvalidDraftOutput) as error:
+                        status = 503 if isinstance(error, FoundryConfigurationError) else 502
+                        raise HTTPException(status, str(error)) from error
                 artifact = Artifact(
                     artifact_id=uuid4(), version=1, kind="draft" if intent == "draft_rfp" else "template",
                     template=reference, section_titles=list(read_sections(template)), sections=sections,
-                    unresolved_sections=[key for key, value in sections.items() if value == BLUEPRINT[key]],
+                    unresolved_sections=[
+                        key for key, value in sections.items()
+                        if value == BLUEPRINT[key] or "[NEEDS INPUT:" in value
+                    ],
+                    section_sources=section_sources,
                 )
                 state.artifact = response.artifact = artifact
                 reply = f"Selected {template.title}, version {template.version}. Open fields are marked in the {artifact.kind}."
@@ -317,5 +366,6 @@ def run_turn(request: AgentRequest, conversation_id: UUID, state: Conversation) 
         state.intent = None
         state.inputs.clear()
         state.draft_sections.clear()
+        state.agent_context.clear()
         state.question = ""
     return response
